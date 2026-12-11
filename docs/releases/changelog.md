@@ -1,0 +1,74 @@
+# Changelog
+
+All notable changes to Pet Café Tycoon are recorded here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versioning rules: [versioning.md](versioning.md).
+
+## [Unreleased]
+
+## [0.5.1] - 2026-12-12
+### Changed
+- Upgraded to Capacitor 9 (needs Node 26). The Android project was regenerated:
+  it now needs JDK 21 and Android SDK 37, and runs on Android 8.0 (API 26) or
+  newer.
+- App id is now `com.chincai.petcafe.tycoon`.
+- Asset licences confirmed for commercial release; name candidates added to the
+  decision log.
+- The dev server ignores generated folders (`android/`, `dist/`, `resources/`),
+  which were causing endless page reloads.
+
+### Added
+- Git repository for the game folder (`pet-cafe-tycoon/`).
+
+## [0.5.0] - 2026-12-12
+First playable version, covering Milestones 1–5 in one go. Tested in the browser
+at phone size and with scripted full runs; **not yet tested on a real phone**
+(see 🧪 items in [features.md](../planning/features.md)).
+
+### Added
+- **Café day:** pets arrive, order with icon bubbles, wait with a patience ring,
+  eat, pay and tip. 100-second days, closing time, 4 → 9 tables, 2 → 4 tray
+  slots, 9 dishes across 2 rows of kitchen stations.
+- **Tutorial:** guided first day with Ribbit the frog.
+- **Day Report** in the journal: served, angry, tips, coins, reputation, new
+  pets, rent.
+- **Shop** with Upgrades, Menu, Staff and Decor tabs.
+- **Weekly rent**, game over, a 4-week win and Endless mode.
+- **All 50 pets**, unlocking over 17 days, with 15 quirks (dragons burn tables,
+  cats nap on stations, raccoons dine and dash, the skunk spoils the mood, the
+  Imp steals, Sir Onion makes everyone cry, and more).
+- **Pet Album:** 50 cards, 7 sets with stone medals, +5% coins per finished set,
+  pet detail pages.
+- **9 staff hires** (profession badges) and **8 decorations**.
+- **Reputation stars** that change how busy the café gets.
+- Main menu, pause screen, settings for sound, music and vibration.
+- Synthesised sound effects and café music; vibration feedback.
+- Pause when the app or tab goes to the background; Android back button.
+- Autosave after every day and purchase.
+- Capacitor Android project (portrait), app icon and splash screens.
+- Tools in `../scripts/`: `export_assets.py`, `make_app_art.py`.
+
+### Changed
+- Design docs updated to match the built game (numbers, quirks, layout).
+- Touch-target rule corrected: 48 dp is about 138 game px, not 120.
+
+### Fixed
+- Days after the first never ended, because a scene flag was not reset between
+  days.
+
+## [0.0.2] - 2026-12-12
+### Added
+- Project `README.md` and a docs index (`docs/README.md`).
+- Decision log (`docs/planning/decisions.md`) and tech notes (`docs/tech/architecture.md`).
+
+### Changed
+- Docs reorganised into `design/`, `planning/`, `releases/` and `tech/` folders.
+  The single design doc is split into overview, pets, mobile UX and assets pages.
+- `CLAUDE.md` updated for the new docs layout; it and the README are now part of
+  the docs that must be kept current.
+
+## [0.0.1] - 2026-12-12
+### Added
+- Mobile-first game design plan (now in [design/](../design/)).
+- Documentation set: features list, changelog, versioning rules.
+- `CLAUDE.md` with project rules for development.

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pet Café Tycoon</string>
+    <string name="title_activity_main">Pet Café Tycoon</string>
+    <string name="package_name">com.chincai.petcafe.tycoon</string>
+    <string name="custom_url_scheme">com.chincai.petcafe.tycoon</string>
+</resources>

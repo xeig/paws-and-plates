@@ -1,0 +1,8 @@
+{
+  "appId": "com.chincai.petcafe.tycoon",
+  "appName": "Pet Café Tycoon",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#3b2a20"
+  }
+}

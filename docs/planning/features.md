@@ -1,0 +1,74 @@
+# Features
+
+Living list of every game feature and its status. Update this whenever a feature
+is planned, started, finished, changed or cut.
+
+**Status key:** 📋 Planned · 🚧 In progress · ✅ Done · 🧪 Done, needs device testing · ❌ Cut
+
+This file is also the roadmap: features are grouped by milestone, in build
+order. The **Version** column is the release a feature shipped in (see
+[changelog](../releases/changelog.md)). Version numbers per milestone are in
+[versioning](../releases/versioning.md#pre-10-plan).
+
+## Milestone 1 — Playable core (browser, phone-sized)
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| Project setup (Phaser 3 + Vite) | ✅ | 0.5.0 | |
+| Asset export script (WebP) | ✅ | 0.5.0 | `../scripts/export_assets.py`, 1.5 MB. Plain images, no atlases (not needed at this size) |
+| Portrait layout, scales to any phone | ✅ | 0.5.0 | Base 1080×1920, FIT scaling |
+| HUD: coins, day, stars, closing timer | ✅ | 0.5.0 | |
+| Pets arrive and sit at tables (4 tables) | ✅ | 0.5.0 | |
+| Order bubbles (icons) | ✅ | 0.5.0 | |
+| Kitchen stations + tray (2 slots) | ✅ | 0.5.0 | Tap a tray dish to throw it away |
+| Tap station → tap table serving | ✅ | 0.5.0 | |
+| Patience ring and angry leave | ✅ | 0.5.0 | |
+| Payment, tips, reputation | ✅ | 0.5.0 | |
+| 8 starter pets | ✅ | 0.5.0 | |
+| Day Report in the journal page | ✅ | 0.5.0 | |
+
+## Milestone 2 — On a real phone
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| Capacitor Android project | 🧪 | 0.5.0 | Capacitor 9 since 0.5.1, portrait-locked. APK not built: needs JDK 21 + SDK 37 on this PC |
+| Pause on background, resume | 🧪 | 0.5.0 | Works in the browser (tab hidden). Native pause event wired, untested on device |
+| Android back button | 🧪 | 0.5.0 | Untested on device |
+| Autosave after each day | ✅ | 0.5.0 | localStorage |
+| Touch tuning (48 dp targets) | 🧪 | 0.5.0 | Touch areas ≥ 138 game px; needs a feel check on a phone |
+| Performance check on mid-range device | 📋 | — | |
+
+## Milestone 3 — Progression
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| Shop between days (4 tabs) | ✅ | 0.5.0 | |
+| Upgrades: tables, tray slots, stoves | ✅ | 0.5.0 | |
+| New menu items (5) | ✅ | 0.5.0 | |
+| Weekly rent and game over | ✅ | 0.5.0 | 600 / 1,500 / 3,000 / 5,000 |
+| 4-week run + Endless mode | ✅ | 0.5.0 | |
+| Main menu, continue, new café | ✅ | 0.5.0 | |
+
+## Milestone 4 — Depth
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| All 50 pets with traits | ✅ | 0.5.0 | Unlock over days 1–17 |
+| Special quirks (15 kinds) | ✅ | 0.5.0 | Each tested by script |
+| Pet Album + set bonuses | ✅ | 0.5.0 | 7 sets, +5% coins each |
+| Staff hires (9 profession badges) | ✅ | 0.5.0 | |
+| Decorations that attract species | ✅ | 0.5.0 | 8 decorations |
+
+## Milestone 5 — Polish
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| Animations (arrivals, hops, coin flights, banners) | ✅ | 0.5.0 | |
+| Sound effects and music | ✅ | 0.5.0 | Synthesised, no audio files |
+| Haptics | 🧪 | 0.5.0 | Web vibrate works; native haptics untested |
+| Settings: sound, music, vibration | ✅ | 0.5.0 | |
+| Guided first-day tutorial | ✅ | 0.5.0 | |
+| App icon and splash screen | ✅ | 0.5.0 | `../scripts/make_app_art.py` |
+| Balancing pass | ✅ | 0.5.0 | Bot-simulated; needs real playtests |
+
+## Milestone 6 — Release
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| Store listing and screenshots | 📋 | — | |
+| Play Store internal test | 📋 | — | |
+| iOS build | 📋 | — | Needs a Mac or cloud build |

@@ -1,0 +1,24 @@
+# Documentation
+
+| Folder | Page | What it covers |
+|---|---|---|
+| **design/** | [overview.md](design/overview.md) | Pitch, core loop, shop, rent, menu |
+| | [pets.md](design/pets.md) | Pet traits and quirks, Pet Album, staff |
+| | [mobile-ux.md](design/mobile-ux.md) | Mobile principles, screen layout, testing |
+| | [assets.md](design/assets.md) | Art mapping, missing art, optimisation, licensing |
+| **planning/** | [features.md](planning/features.md) | Every feature and its status, grouped by milestone (the roadmap) |
+| | [decisions.md](planning/decisions.md) | Decided and open design/tech questions |
+| **releases/** | [changelog.md](releases/changelog.md) | What changed in each version |
+| | [versioning.md](releases/versioning.md) | Version rules and release steps |
+| **tech/** | [architecture.md](tech/architecture.md) | Tech stack, platforms, code structure |
+
+## Where does a change go?
+| You changed… | Update |
+|---|---|
+| Anything in the game | `releases/changelog.md` (under Unreleased) |
+| A feature's progress | `planning/features.md` status |
+| How the game plays | the matching `design/` page |
+| A decision | `planning/decisions.md` |
+| Tech stack or code layout | `tech/architecture.md` |
+| Project rules or layout | `../CLAUDE.md` and `../README.md` |
+| A new doc page | add it to this index |

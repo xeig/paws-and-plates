@@ -30,7 +30,7 @@ Mythic guests (dragons, Imp) only visit once you own the **Dragon Hearth**.
 ## Pet Album
 - First visit (or first nap) adds the pet's card. Tap a card for its loved
   dishes, quirk and set.
-- 7 sets, each with a stone medal from `assets/coinsicons`:
+- 7 sets, each with a stone medal from `assets/icons/coinsicons`:
 
 | Set | Medal | Pets | Decor that attracts it |
 |---|---|---|---|

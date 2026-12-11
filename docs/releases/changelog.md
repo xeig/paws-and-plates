@@ -9,6 +9,9 @@ Versioning rules: [versioning.md](versioning.md).
 - `CLAUDE.md` now points to the new workspace-level `../CLAUDE.md`.
 - The Android debug APK now builds (JDK 21 and SDK 37 installed); build and
   install steps added to the tech docs.
+- Asset docs use the new category paths of the workspace art library
+  (e.g. `icons/strategygameicons`, `characters/petscards`). The exported art is
+  unchanged.
 
 ## [0.5.1] - 2026-12-12
 ### Changed

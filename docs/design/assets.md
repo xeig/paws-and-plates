@@ -14,11 +14,11 @@ Run both again whenever the chosen art changes (`make_app_art.py` after
 ## Mapping
 | Source | In game |
 |---|---|
-| `petscards` (50 pets, card background) | Customers, album cards, app icon (Tabby), splash |
-| `strategygameicons` | Food (fish 52, carrot 162, berries 56, tea 64, milk 131, grain 62, stew 167, roast 166, potion 28), decor (142, 104, 122, 77, 30, 4, 64, 98), shop icons (gold 59, table 141, tray 145, oven 175, chest 29, café 49, fire 147, …) |
-| `coinsicons/coins` | Album set medals (07 ram, 20 clover, 13 wolf, 09 fish, 04 lion, 11 scarab, 05 dragon) |
-| `questjournal` | Day Report page, divider, hourglass, arrows, ? icon, album book icon |
-| `rpgprofessionalbadges` | All 9 staff |
+| `characters/petscards` (50 pets, card background) | Customers, album cards, app icon (Tabby), splash |
+| `icons/strategygameicons` | Food (fish 52, carrot 162, berries 56, tea 64, milk 131, grain 62, stew 167, roast 166, potion 28), decor (142, 104, 122, 77, 30, 4, 64, 98), shop icons (gold 59, table 141, tray 145, oven 175, chest 29, café 49, fire 147, …) |
+| `icons/coinsicons/coins` | Album set medals (07 ram, 20 clover, 13 wolf, 09 fish, 04 lion, 11 scarab, 05 dragon) |
+| `gui/questjournal` | Day Report page, divider, hourglass, arrows, ? icon, album book icon |
+| `icons/rpgprofessionalbadges` | All 9 staff |
 
 Note: strategy icons 168+ are named `SGI_addons_N.png`; the export script
 handles that.

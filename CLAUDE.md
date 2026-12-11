@@ -3,6 +3,7 @@
 Mobile-first (portrait, one-thumb) café management game where animals are the
 customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9.
 Start with [README.md](README.md) and the docs index [docs/README.md](docs/README.md).
+Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
 **Current version:** 0.5.1 (Milestones 1–5 built; real-device testing pending)
 **App id:** `com.chincai.petcafe.tycoon` (never change it after the first store upload)

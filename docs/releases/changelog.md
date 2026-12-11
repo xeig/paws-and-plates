@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning rules: [versioning.md](versioning.md).
 
 ## [Unreleased]
+### Changed
+- `CLAUDE.md` now points to the new workspace-level `../CLAUDE.md`.
 
 ## [0.5.1] - 2026-12-12
 ### Changed

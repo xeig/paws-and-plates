@@ -65,10 +65,20 @@ Changing the shape of either needs a new key version and a changelog note
 
 ## Building the Android app
 Needs **JDK 21** and **Android SDK platform 37** (Capacitor 9 / AGP 9.4).
-The app supports Android 8.0 (API 26) and newer. This PC currently has JDK 11
-and SDK platforms up to 33, so the APK has not been built yet. After installing
-them (Android Studio bundles a JDK and can install SDK 37): `npm run cap:sync`, then `cd android && gradlew assembleDebug`,
-or open it with `npm run cap:open`. iOS needs a Mac.
+The app supports Android 8.0 (API 26) and newer. Both are installed on the
+dev PC (JDK 21 is `JAVA_HOME`).
+
+```
+npm run cap:sync
+cd android
+gradlew assembleDebug
+```
+
+Output: `android/app/build/outputs/apk/debug/app-debug.apk` (~7.5 MB).
+Install on a USB-connected phone (USB debugging on) with
+`adb install -r app/build/outputs/apk/debug/app-debug.apk`, or open the project
+with `npm run cap:open` and press Run. The first build downloads Gradle 9.8 and
+build-tools 36.0.0 (AGP's default). iOS needs a Mac.
 
 ## Gotchas
 - **Phaser reuses scene objects.** `create()` runs again on the same instance

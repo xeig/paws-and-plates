@@ -29,7 +29,7 @@ order. The **Version** column is the release a feature shipped in (see
 ## Milestone 2 — On a real phone
 | Feature | Status | Version | Notes |
 |---|---|---|---|
-| Capacitor Android project | 🧪 | 0.5.0 | Capacitor 9 since 0.5.1, portrait-locked. APK not built: needs JDK 21 + SDK 37 on this PC |
+| Capacitor Android project | 🧪 | 0.5.0 | Capacitor 9 since 0.5.1, portrait-locked. Debug APK builds (7.5 MB); not yet installed on a phone |
 | Pause on background, resume | 🧪 | 0.5.0 | Works in the browser (tab hidden). Native pause event wired, untested on device |
 | Android back button | 🧪 | 0.5.0 | Untested on device |
 | Autosave after each day | ✅ | 0.5.0 | localStorage |

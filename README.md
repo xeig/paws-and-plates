@@ -13,7 +13,7 @@ collect all 50 pets.
 ## Status
 Milestones 1–5 are built: the café day, tutorial, shop, rent, endless mode, all
 50 pets and quirks, album, staff, decor, sound, haptics, app icon. Next:
-build the APK and test on a real phone, then Milestone 6 (release).
+install the debug APK on a real phone and test, then Milestone 6 (release).
 Per-feature status: [docs/planning/features.md](docs/planning/features.md).
 
 ## Running the game
@@ -32,7 +32,7 @@ Open http://localhost:5173 and switch the browser to a phone size (for example
 same address with your PC's IP on a phone on the same Wi-Fi.
 
 ## Building the Android app
-Needs JDK 21 and Android SDK platform 37 (Android Studio provides both).
+Needs JDK 21 and Android SDK platform 37 (both installed on the dev PC).
 The app runs on Android 8.0 (API 26) and newer.
 
 ```powershell

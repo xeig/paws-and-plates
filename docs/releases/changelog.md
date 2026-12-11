@@ -7,6 +7,8 @@ Versioning rules: [versioning.md](versioning.md).
 ## [Unreleased]
 ### Changed
 - `CLAUDE.md` now points to the new workspace-level `../CLAUDE.md`.
+- The Android debug APK now builds (JDK 21 and SDK 37 installed); build and
+  install steps added to the tech docs.
 
 ## [0.5.1] - 2026-12-12
 ### Changed

@@ -66,4 +66,4 @@ added), this policy will be updated before that version is released, and the
 date above will change.
 
 ## Contact
-Questions about this policy: *[contact email]*
+Questions about this policy: [customer_service@chincai.com](mailto:customer_service@chincai.com)

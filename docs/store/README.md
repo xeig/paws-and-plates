@@ -15,26 +15,23 @@ Store): listing text, privacy policy, data-safety answers and the art.
 | [make-screenshots.ps1](make-screenshots.ps1) | Re-captures the screenshots |
 
 ## Hosting on chincai.com (Vercel)
-The privacy policy and `app-ads.txt` are hosted on the owner's site
-`chincai.com` (deployed with Vercel; the site's project is outside this repo).
-Copy into that project's static folder (`public/` for Next.js / Vite):
+The privacy policy and `app-ads.txt` live in the **chincai-portal** repo
+(`../../chincai-portal/`, `git@github.com:xeig/chincai-portal.git`, Next.js 15
+on Vercel). Pushing its `main` branch deploys chincai.com.
 
-| From this repo | To the site's static folder | Public URL |
+| Here (source) | In chincai-portal | Public URL |
 |---|---|---|
-| `docs/store/privacy-policy.html` | `paws-and-plates/privacy/index.html` | https://chincai.com/paws-and-plates/privacy |
-| `docs/store/app-ads.txt` | `app-ads.txt` (site root) | https://chincai.com/app-ads.txt |
+| `docs/store/privacy-policy.md` | `src/app/paws-and-plates/privacy/page.tsx` (same text as a page) | https://chincai.com/paws-and-plates/privacy |
+| `docs/store/app-ads.txt` | `public/app-ads.txt` | https://chincai.com/app-ads.txt |
 
-Then deploy, open both URLs to check, and use them:
-- Privacy policy URL → Play Console (App content → Privacy policy, and the
-  store listing), AdMob (app settings and the GDPR message).
-- Website `https://chincai.com` → Play Console store listing contact
-  details (AdMob reads `app-ads.txt` from that domain's root).
+Use them in:
+- Play Console: App content → Privacy policy, and the store listing
+  (website `https://chincai.com`, email `customer_service@chincai.com`).
+- AdMob: app settings and the GDPR consent message.
 
-If `chincai.com/app-ads.txt` already exists for other apps, **add** the line
-instead of replacing the file (one line per AdMob publisher id; this one is
-the same publisher, so it may already be there).
-
-Whenever the policy changes, copy the HTML again and redeploy.
+**When the policy changes:** edit `privacy-policy.md`, regenerate the HTML
+copy, update `page.tsx` in chincai-portal with the same text, then push
+chincai-portal so Vercel redeploys.
 
 ## Remaking the art
 - **Screenshots:** start `npm run dev`, then
@@ -65,7 +62,8 @@ Whenever the policy changes, copy the HTML again and redeploy.
 - [ ] For the Supporter Pack (step 3): merchant profile, `supporter_pack`
       product, license testers.
 - [ ] Play Console developer account created (owner).
-- [ ] Contact email filled in, then the privacy policy hosted at
+- [x] Contact email filled in (customer_service@chincai.com).
+- [ ] chincai-portal pushed, so the privacy policy is live at
       https://chincai.com/paws-and-plates/privacy (see "Hosting" above).
 - [ ] Release build signed with an upload key (keep the keystore out of git
       and backed up), as an `.aab`: `npx cap build android` or Android Studio

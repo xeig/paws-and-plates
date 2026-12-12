@@ -47,7 +47,7 @@ Earn pawprints every run and spend them on lasting perks and new café colours.
 - Tags: Tycoon, Cooking, Time management, Animals, Casual, Offline
 
 ## Contact details
-- Email: *(owner to fill in; required)*
+- Email: customer_service@chincai.com
 - Website: https://chincai.com (AdMob looks for `app-ads.txt` here)
 - Privacy policy URL: https://chincai.com/paws-and-plates/privacy
 

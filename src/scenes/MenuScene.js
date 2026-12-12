@@ -8,6 +8,7 @@ import { exitApp } from '../systems/lifecycle.js';
 import { text, panel, button, fit } from '../ui.js';
 import { settingsToggles } from '../settingsUI.js';
 import { supporterBadge } from '../supporterUI.js';
+import { initMonetise, privacyOptions } from '../systems/monetise.js';
 import pkg from '../../package.json';
 
 export const GAME_NAME = 'Paws & Plates';
@@ -23,6 +24,11 @@ export default class MenuScene extends Phaser.Scene {
     this.add.image(0, 150, 'wall').setOrigin(0);
     this.add.rectangle(0, 0, W, 150, 0x2e1c12).setOrigin(0);
     supporterBadge(this, W - 200, 75, () => this.scene.restart());
+    // Ad consent form (only where required) and ad loading start here, once.
+    initMonetise().then(() => {
+      if (!this.sys.isActive() || !privacyOptions.required()) return;
+      button(this, 200, 75, 330, 110, 'Privacy', () => privacyOptions.show(), { color: C.blueHex, size: 40 });
+    });
 
     // title sign
     panel(this, W / 2, 520, 940, 300, 0x2e1c12, { border: C.goldHex, r: 50 });

@@ -4,4 +4,7 @@
     <string name="title_activity_main">Paws &amp; Plates</string>
     <string name="package_name">com.chincai.pawandplate</string>
     <string name="custom_url_scheme">com.chincai.pawandplate</string>
+    <!-- AdMob APPLICATION id. This is Google's demo app id (test ads only).
+         Replace with the real one from AdMob before a release; see docs/planning/monetisation.md. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

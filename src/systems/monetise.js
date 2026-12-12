@@ -1,19 +1,31 @@
-// Rewarded ads and the Supporter Pack. This is the only file that will talk
-// to the ad and billing plugins (see docs/planning/monetisation.md).
+// Rewarded ads and the Supporter Pack. This is the only file that talks to
+// the ad and billing plugins (see docs/planning/monetisation.md).
 //
-// For now only the FAKE provider exists: a 3-second "test ad" overlay and a
-// test purchase dialog, drawn in plain HTML over the game (like a native ad
-// covers the WebView). Ownership of the fake pack is kept in localStorage,
-// standing in for Google Play. The AdMob and Play Billing providers come
-// in steps 2 and 3; the game code only uses `ads`, `store` and `claimReward`.
+// Ad providers:   Android app → AdMob (@capacitor-community/admob)
+//                 dev server  → FAKE (3-second "test ad" overlay)
+//                 web release → none
+// Store providers: dev server → FAKE (test purchase dialog, kept in localStorage)
+//                 everything else → none, until Play Billing (plan step 3)
+// The game code only uses `ads`, `store`, `claimReward`, `rewardAvailable`,
+// `initMonetise` and `privacyOptions`.
+import { Capacitor } from '@capacitor/core';
 import { state, saveMeta } from './state.js';
 import { grantSupporter, revokeSupporter } from '../sim/rules.js';
 import { SUPPORTER } from '../data/perks.js';
 import { audio } from './audio.js';
 
 const FAKE_KEY = 'pawsplates.fake-store';
+const NATIVE = Capacitor.isNativePlatform();
+const DEV = !!import.meta.env?.DEV;
 
-// ------------------------------------------------------------------ overlay helper
+// AdMob rewarded ad unit. Google's demo unit (always test ads) unless the
+// build sets VITE_ADMOB_REWARDED (e.g. in .env.production) to the real one.
+// The AdMob APPLICATION id is in android/app/src/main/res/values/strings.xml.
+const DEMO_REWARDED = 'ca-app-pub-3940256099942544/5224354917';
+const REWARDED_ID = import.meta.env?.VITE_ADMOB_REWARDED || DEMO_REWARDED;
+export const ADS_ARE_TEST = REWARDED_ID === DEMO_REWARDED;
+
+// ------------------------------------------------------------------ fake (dev server)
 function overlay(html) {
   const el = document.createElement('div');
   el.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
@@ -25,6 +37,8 @@ function overlay(html) {
 
 const fake = {
   fill: true, // set window.__monetise.fake.fill = false to test "no ad available"
+  privacyRequired: false, // set true to see the Privacy button on the menu
+  init: async () => {},
   adReady: () => fake.fill,
   showAd(placement) {
     return new Promise((resolve) => {
@@ -47,6 +61,7 @@ const fake = {
       el.querySelector('[data-x]').onclick = () => done(false); // closed early: no reward
     });
   },
+  showPrivacy: async () => { alert('Test: the Google privacy options form would open here.'); }, // eslint-disable-line no-alert
   owned: () => localStorage.getItem(FAKE_KEY) === 'owned',
   price: () => 'US$2.99',
   buy() {
@@ -70,26 +85,107 @@ const fake = {
   refund: () => localStorage.removeItem(FAKE_KEY), // dev helper: window.__monetise.fake.refund()
 };
 
-// Release builds have no provider yet: no reward buttons, no Supporter Pack
-// button, and the save's supporter flag is left alone. This keeps the store
-// docs (no ads, no purchases) true until the real plugins are added.
+// ------------------------------------------------------------------ none
 const none = {
+  init: async () => {},
   adReady: () => false,
   showAd: async () => false,
+  privacyRequired: false,
+  showPrivacy: async () => {},
   owned: async () => { throw new Error('no store'); },
   price: () => '',
   buy: async () => false,
 };
 
-const provider = import.meta.env?.DEV ? fake : none;
+// ------------------------------------------------------------------ AdMob (Android app)
+// Flow: consent (Google UMP form, shown only where the law needs it, e.g.
+// EU/UK) → initialize → keep one rewarded ad loaded. A failed load retries
+// with a growing delay; while nothing is loaded the reward buttons stay hidden.
+const admob = {
+  plugin: null,
+  loaded: false,
+  loading: false,
+  canRequest: false,
+  privacyRequired: false,
+  retry: 0,
+  async init() {
+    const { AdMob, AdmobConsentStatus, PrivacyOptionsRequirementStatus, MaxAdContentRating } = await import('@capacitor-community/admob');
+    admob.plugin = AdMob;
+    try {
+      let info = await AdMob.requestConsentInfo();
+      if (info.isConsentFormAvailable && info.status === AdmobConsentStatus.REQUIRED) info = await AdMob.showConsentForm();
+      admob.privacyRequired = info.privacyOptionsRequirementStatus === PrivacyOptionsRequirementStatus.REQUIRED;
+      admob.canRequest = info.canRequestAds;
+    } catch {
+      // Consent service unreachable (offline): Google allows ads only if a
+      // previous session already gathered consent, which canRequestAds tells us.
+      admob.canRequest = false;
+    }
+    if (!admob.canRequest) return;
+    await AdMob.initialize({
+      tagForChildDirectedTreatment: false,
+      tagForUnderAgeOfConsent: false,
+      maxAdContentRating: MaxAdContentRating.General,
+    });
+    admob.preload();
+  },
+  async preload() {
+    if (!admob.canRequest || admob.loaded || admob.loading) return;
+    admob.loading = true;
+    try {
+      await admob.plugin.prepareRewardVideoAd({ adId: REWARDED_ID, isTesting: ADS_ARE_TEST });
+      admob.loaded = true;
+      admob.retry = 0;
+    } catch {
+      admob.retry = Math.min(admob.retry + 1, 6);
+      setTimeout(() => admob.preload(), 15000 * 2 ** admob.retry); // 30 s … 16 min
+    } finally {
+      admob.loading = false;
+    }
+  },
+  adReady: () => admob.loaded,
+  async showAd() {
+    if (!admob.loaded) return false;
+    admob.loaded = false;
+    try {
+      await admob.plugin.showRewardVideoAd(); // resolves only when the reward was earned
+      return true;
+    } catch {
+      return false; // closed early (REWARDED_AD_CANCELLED) or failed to show
+    } finally {
+      admob.preload();
+    }
+  },
+  async showPrivacy() {
+    if (!admob.plugin) return;
+    try {
+      await admob.plugin.showPrivacyOptionsForm();
+      const info = await admob.plugin.requestConsentInfo();
+      admob.canRequest = info.canRequestAds;
+      if (admob.canRequest) admob.preload();
+    } catch {
+      /* form unavailable */
+    }
+  },
+};
+
+const adProvider = NATIVE ? admob : DEV ? fake : none;
+const storeProvider = DEV && !NATIVE ? fake : none;
 
 // ------------------------------------------------------------------ public API
+let started = null;
+// Call once the first screen is up: consent form (if needed) and ad loading.
+export function initMonetise() {
+  started ||= adProvider.init().catch(() => {});
+  return started;
+}
+
 export const ads = {
-  ready: (placement) => provider.adReady(placement),
+  ready: (placement) => adProvider.adReady(placement),
   async show(placement) {
     audio.suspend();
     try {
-      return await provider.showAd(placement);
+      return await adProvider.showAd(placement);
     } catch {
       return false;
     } finally {
@@ -98,16 +194,22 @@ export const ads = {
   },
 };
 
+// "Privacy options" (change ad consent): needed where the consent form applies.
+export const privacyOptions = {
+  required: () => adProvider.privacyRequired,
+  show: () => adProvider.showPrivacy(),
+};
+
 export const isSupporter = () => !!state.meta.supporter;
 
 export const store = {
-  available: () => provider !== none,
-  price: () => provider.price(SUPPORTER.id),
+  available: () => storeProvider !== none,
+  price: () => storeProvider.price(SUPPORTER.id),
   // Bring the save in step with the store (call at start-up).
   async sync() {
     let owned;
     try {
-      owned = await provider.owned(SUPPORTER.id);
+      owned = await storeProvider.owned(SUPPORTER.id);
     } catch {
       return; // offline or store unavailable: keep what the save says
     }
@@ -119,7 +221,7 @@ export const store = {
   async buy() {
     let ok = false;
     try {
-      ok = await provider.buy(SUPPORTER.id);
+      ok = await storeProvider.buy(SUPPORTER.id);
     } catch {
       ok = false;
     }
@@ -145,4 +247,4 @@ export function claimReward(placement) {
 // Should a reward button be shown at all? (Hidden when no ad is loaded.)
 export const rewardAvailable = (placement) => isSupporter() || ads.ready(placement);
 
-if (import.meta.env?.DEV) window.__monetise = { fake, store, ads }; // console helpers while developing
+if (DEV) window.__monetise = { fake, store, ads, privacyOptions }; // console helpers while developing

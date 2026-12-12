@@ -26,6 +26,7 @@ design or tech page.
 | 2026-12-12 | Monetisation: optional rewarded ads (3 placements) + one-time Supporter Pack; free download, no forced ads | Fits a cozy game; ads stay a small opt-in bonus; the pack gives the same bonuses without ads plus cosmetics. Plan: `monetisation.md` | Planned (0.7.0) |
 | 2026-12-12 | Rewards: bonus tips +15%, rent help ≤ 50% of rent, double pawprints | +50% bonus tips let slow players win every run; +15% keeps Classic a challenge | Built (0.7.0-a); tune after playtests |
 | 2026-12-12 | Release builds have no ad / store provider until the real plugins are in | Fake ads must never ship; store docs stay true meanwhile | Built |
+| 2026-12-12 | Ads: rewarded only, content rating G, not child-directed; consent via Google UMP; Privacy button on the menu when required | Store and EU rules; fits a 13+ cozy game | Built (0.7.0-b), untested on device |
 | 2026-12-12 | Plugins: `@capacitor-community/admob` + `@capgo/native-purchases` | Both support Capacitor 9; Play Billing directly, no backend. RevenueCat is the fallback | Planned |
 | 2026-12-12 | Git repo is `pet-cafe-tycoon/` only | Owner's choice: each game in the workspace gets its own repo. `../assets/` and `../scripts/` stay outside version control; the exported art is committed so the game builds alone | Accepted |
 

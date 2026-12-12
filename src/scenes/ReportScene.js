@@ -99,6 +99,10 @@ export default class ReportScene extends Phaser.Scene {
     }
     this.actions = this.add.container(0, 0);
     this.drawActions();
+    // An ad may finish loading just after the page opens: look again for 10 s.
+    this.time.addEvent({ delay: 1000, repeat: 9, callback: () => {
+      if (!this.rewardShown && !this.busy && this.rewardWanted && this.rewardWanted()) this.drawActions();
+    } });
   }
 
   // Bottom of the page: the optional reward (R1 bonus tips, or R2 rent help
@@ -108,13 +112,17 @@ export default class ReportScene extends Phaser.Scene {
     this.actions.removeAll(true);
     const add = (o) => this.actions.add(o);
     const BY = 1790;
+    this.rewardShown = false;
+    this.rewardWanted = null;
     if (this.outcome === 'lose') {
       const help = rentHelpAmount(run, this.rent);
+      this.rewardWanted = help ? () => rewardAvailable('rent_help') : null;
       if (help && rewardAvailable('rent_help')) add(this.rewardButton('rent_help', `Rent help +${help}`, () => this.takeRentHelp()));
       add(button(this, W / 2, BY, 600, 140, 'Continue', () => this.go('End', { result: this.outcome }), { color: help ? C.redHex : C.greenHex }));
       return;
     }
     const tips = bonusTipsAmount(run, this.stats, this.endDay);
+    this.rewardWanted = tips && state.meta.tutorialDone ? () => rewardAvailable('bonus_tips') : null;
     if (tips && state.meta.tutorialDone && rewardAvailable('bonus_tips')) {
       add(this.rewardButton('bonus_tips', `Bonus tips +${tips}`, () => this.takeBonusTips()));
     }
@@ -125,6 +133,7 @@ export default class ReportScene extends Phaser.Scene {
   }
 
   rewardButton(placement, label, onEarned) {
+    this.rewardShown = true;
     const icon = isSupporter() ? 'paw' : 'ad_play';
     const b = button(this, W / 2, 1630, 760, 130, label, async () => {
       if (this.busy) return;

@@ -6,18 +6,23 @@ Versioning rules: [versioning.md](versioning.md).
 
 ## [Unreleased]
 ### Added
-- Optional rewards (shown only on the dev server until ads are added):
+- Optional rewards:
   **Bonus tips** (+15% of the day's coins) on the Day Report, **Rent help**
   when you're short on rent (once per café) and **Double pawprints** at the end.
 - **Supporter Pack**: every bonus with no ads, the Golden Hour café theme, a
   gold Supporter badge and +30 pawprints. Test store only for now.
 - Balance bot: `npm run balance -- --rewards` plays as if every reward is taken.
+- Android: optional rewarded ads through Google AdMob (Google's test ads for
+  now), with Google's consent form where the law needs it and a **Privacy**
+  button on the main menu to change your choice.
 - Monetisation plan (`docs/planning/monetisation.md`): optional rewarded ads for small bonuses and a one-time
   Supporter Pack. Planned for 0.7.0; nothing is built yet.
 
 ### Changed
 - App id is now `com.chincai.pawandplate` (was `com.chincai.petcafe.tycoon`) to match the new name. A test build
   already on a phone installs as a separate app; uninstall the old one.
+- Privacy policy, data-safety answers and store listing now describe the
+  optional ads.
 - Saves are now version 3 (rewards used, Supporter Pack). Older saves upgrade
   on load.
 

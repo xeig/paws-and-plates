@@ -12,6 +12,7 @@
     "balance": "node tests/balance.mjs"
   },
   "dependencies": {
+    "@capacitor-community/admob": "9.0.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "@capacitor/haptics": "^9.0.0",

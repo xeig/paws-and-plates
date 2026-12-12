@@ -23,6 +23,7 @@ export default class EndScene extends Phaser.Scene {
     const win = this.result === 'win';
     const run = state.run;
     this.busy = false;
+    this.doubleShown = false;
     this.add.image(0, 0, 'floor').setOrigin(0).setScale(1, 2);
     this.add.rectangle(0, 0, W, H, win ? 0x1e3a1b : 0x2a0f0a, 0.65).setOrigin(0);
     panel(this, W / 2, 1000, 980, 1560, 0x2e1c12, { border: C.goldHex });
@@ -48,8 +49,13 @@ export default class EndScene extends Phaser.Scene {
     ];
     lines.forEach((l, i) => text(this, W / 2, 840 + i * 74, l, 44, C.cream));
     const pawText = text(this, W / 2, 1160, `+${paw} pawprints  (you have ${state.meta.pawprints})`, 44, C.gold);
-    // R3: double the pawprints (ad, or free for supporters)
-    if (canDoublePaw(run, paw) && rewardAvailable('double_paw')) {
+    const hint = text(this, W / 2, 1230, 'Spend them on Perks in the main menu.', 34, C.cream, { bold: false });
+    // R3: double the pawprints (ad, or free for supporters). An ad may load a
+    // moment after the screen opens, so look again for 10 s.
+    const offer = () => {
+      if (this.doubleShown || !canDoublePaw(run, paw) || !rewardAvailable('double_paw')) return;
+      this.doubleShown = true;
+      hint.setVisible(false);
       const b = button(this, W / 2, 1265, 760, 120, `Double pawprints +${paw}`, async () => {
         if (this.busy) return;
         this.busy = true;
@@ -67,7 +73,9 @@ export default class EndScene extends Phaser.Scene {
         floatText(this, W / 2, 1200, `+${extra}`, C.gold, 60);
         b.destroy();
       }, { color: C.goldHex, icon: isSupporter() ? 'paw' : 'ad_play', size: 44 });
-    } else text(this, W / 2, 1230, 'Spend them on Perks in the main menu.', 34, C.cream, { bold: false });
+    };
+    offer();
+    this.time.addEvent({ delay: 1000, repeat: 9, callback: offer });
 
     if (win) {
       text(this, W / 2, 1380, 'Endless mode unlocked!', 46, C.gold);

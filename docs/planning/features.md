@@ -95,9 +95,9 @@ Plan: [monetisation.md](monetisation.md).
 | Supporter Pack (`supporter_pack`, ~US$2.99) | 🧪 | 0.7.0 | Rewards without ads, Golden Hour theme, badge, +30 pawprints. Works with the fake store; real billing in step 3 |
 | Restore purchases + start-up ownership check | 🧪 | 0.7.0 | Fake store: restore, refund removes theme and badge |
 | Balance bot `--rewards` flag | ✅ | 0.7.0 | |
-| AdMob plugin, test ids, UMP consent, privacy options | 📋 | — | `@capacitor-community/admob` 9.x |
+| AdMob plugin, test ids, UMP consent, privacy options | 🧪 | 0.7.0 | `@capacitor-community/admob` 9.0.0; debug APK builds; not yet run on a phone |
 | Play Billing plugin | 📋 | — | `@capgo/native-purchases` 9.x; testable only on a Play test track |
-| Store docs for ads and purchases | 📋 | — | Privacy policy, data safety, listing, app-ads.txt |
+| Store docs for ads and purchases | 🚧 | 0.7.0 | Ads done (privacy policy, data safety, listing); purchases and app-ads.txt to do |
 
 ## Milestone 6 — Release
 | Feature | Status | Version | Notes |

@@ -8,6 +8,7 @@
 | Node | 26 | Capacitor 9 needs Node ≥ 24 |
 | Capacitor | 9.2 | Android wrapper (AGP 9.4, Gradle 9.8, compile/target SDK 37, min SDK 26) |
 | @capacitor/app, @capacitor/haptics | 9 | Background pause, back button, vibration |
+| @capacitor-community/admob | 9.0.0 (exact) | Rewarded ads + UMP consent. Android: Google Mobile Ads Next-Gen 1.2.1, UMP 4.0.0 |
 
 ## Code structure
 ```
@@ -43,7 +44,7 @@ pet-cafe-tycoon/
     ├── systems/
     │   ├── state.js      run + meta state, localStorage save/load, migrations
     │   ├── monetise.js   rewarded ads + Supporter Pack: the only code that talks to
-    │   │                 ad / billing providers (fake one in dev, none in release for now)
+    │   │                 ad / billing providers (AdMob on Android, fake on the dev server)
     │   ├── audio.js      synthesised sound effects and music
     │   ├── haptics.js    native haptics / navigator.vibrate
     │   └── lifecycle.js  background pause, Android back button
@@ -94,9 +95,10 @@ the old version to both tables if needed, and note it in the changelog.
   kept in localStorage (`pawsplates.fake-store`). Console helpers:
   `__monetise.fake.fill = false` (no ad available), `__monetise.fake.refund()`
   then `__monetise.store.sync()`.
-- **Release builds:** none yet. No reward buttons, no Support button, so the
-  store docs (no ads, no purchases) stay true. AdMob and Play Billing come
-  in plan steps 2 and 3 (`docs/planning/monetisation.md`).
+- **Android app:** AdMob for ads (consent, initialize, preload; details in
+  `docs/planning/monetisation.md`). No store yet: no Support button until Play
+  Billing (plan step 3).
+- **Web release build:** no provider; no reward or Support buttons.
 
 The game only calls `claimReward()`, `rewardAvailable()`, `isSupporter()`
 and `store.*`; rules for each reward are pure functions in `src/sim/rules.js`

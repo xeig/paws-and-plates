@@ -6,7 +6,7 @@ Store): listing text, privacy policy, data-safety answers and the art.
 | File | What it is |
 |---|---|
 | [listing.md](listing.md) | Title, short and full description, category, tags, content rating answers |
-| [privacy-policy.md](privacy-policy.md) | Privacy policy (the game collects no data). [privacy-policy.html](privacy-policy.html) is the same text as a page to host |
+| [privacy-policy.md](privacy-policy.md) | Privacy policy (we collect nothing; the optional AdMob ads do, as described). [privacy-policy.html](privacy-policy.html) is the same text as a page to host |
 | [data-safety.md](data-safety.md) | Answers for Play Console's Data safety form and the App Store privacy labels |
 | `feature-graphic.png` | Play feature graphic, 1024×500 |
 | `icon-512.png` | Play hi-res icon, 512×512 |
@@ -28,11 +28,18 @@ Store): listing text, privacy policy, data-safety answers and the art.
 
 ## Release checklist
 - [x] Monetisation decided: rewarded ads + Supporter Pack, planned for 0.7.0
-      (`docs/planning/monetisation.md`). Until 0.7.0 ships, the store docs
-      describe the free build with no ads or purchases.
-- [ ] For 0.7.0: AdMob account and ad units, UMP consent message,
-      `app-ads.txt`, merchant profile, `supporter_pack` product, license
-      testers; then update the privacy policy, data safety and listing.
+      (`docs/planning/monetisation.md`).
+- [x] Privacy policy, data safety and listing describe the optional AdMob
+      ads (0.7.0). Purchases get added with the Supporter Pack (step 3).
+- [ ] AdMob (owner): account, app entry for `com.chincai.pawandplate`, one
+      **rewarded** ad unit, GDPR consent message (Privacy & messaging).
+      Then put the real **app id** in `android/app/src/main/res/values/strings.xml`
+      and the real **ad unit id** in `.env.production` as
+      `VITE_ADMOB_REWARDED=...` (until then builds show Google's test ads).
+- [ ] `app-ads.txt` on the developer website listed in Play Console (AdMob
+      shows the exact line).
+- [ ] For the Supporter Pack (step 3): merchant profile, `supporter_pack`
+      product, license testers.
 - [ ] Play Console developer account created (owner).
 - [ ] Privacy policy hosted at a public URL (e.g. GitHub Pages from
       `privacy-policy.html`) and the contact email filled in.

@@ -40,7 +40,7 @@ Earn pawprints every run and spend them on lasting perks and new café colours.
 - Daily goals for bonus coins
 - Combos, tips and surprise eggs
 - Works offline, no account needed
-- No ads, no in-app purchases, no data collected
+- Optional ads only: watch one for a bonus if you like, never forced
 
 ## Category and tags
 - Category: **Games → Simulation** (alternative: Casual)
@@ -56,14 +56,16 @@ Earn pawprints every run and spend them on lasting perks and new café colours.
   (dragons can scorch a table, shown as a cartoon flame, no harm to anyone).
 - User interaction / chat / user-generated content: **no**
 - Shares location or personal info: **no**
-- Digital purchases: **no** (update if monetisation changes)
+- Digital purchases: **no** until the Supporter Pack ships (plan step 3), then **yes**
+- Ads: the game shows ads (rewarded, opt-in; content rating G). Play Store
+  shows "Contains ads".
 - Expected rating: Everyone / PEGI 3.
 
 ## Target audience
 Ages 13+ is the simple choice. Choosing under-13 brings in Google Play's
 Families policy (and COPPA): no ads SDKs that aren't Families-certified, a
-kid-appropriate policy, and teacher-approved review. The game itself would
-qualify today because it collects nothing, so this can be widened later.
+kid-appropriate policy, and teacher-approved review. With AdMob in the game,
+stay at **13+** unless the ads are switched to Families-certified settings.
 
 ## Screenshot captions (optional, for marketing art)
 1. Serve a café full of animal guests
@@ -71,4 +73,4 @@ qualify today because it collects nothing, so this can be widened later.
 3. Daily goals and a café journal
 4. Collect 50 pets in your album
 5. Lasting perks and café themes
-6. Free, offline, no ads
+6. Free, plays offline, ads only if you want a bonus

@@ -1,6 +1,6 @@
 # Monetisation plan: rewarded ads + Supporter Pack
 
-Status: **step 1 built** (web, fake provider); steps 2–5 to do. Target version: **0.7.0**.
+Status: **steps 1–2 built** (rewards + AdMob with test ads; untested on a phone); steps 3–5 to do. Target version: **0.7.0**.
 
 ## Principles
 - **Free to download and fully playable without paying or watching ads.**
@@ -71,6 +71,25 @@ shop.restore()                // Promise<void>
 - `src/sim/` stays plugin-free. Rewards are plain functions (`applyBonusTips`,
   `applyRentHelp`, `doublePawprints`) so the balance bot can use them.
 
+## AdMob details (step 2)
+- Plugin `@capacitor-community/admob` 9.0.0 (exact version); Android uses
+  Google Mobile Ads **Next-Gen** SDK 1.2.1 and UMP 4.0.0.
+- Start-up (first time the menu opens): consent info → consent form if
+  required → `initialize` (G content rating, not child-directed) → preload
+  one rewarded ad. A failed load retries after 30 s, doubling up to 16 min.
+- `showRewardVideoAd` resolves only when the reward is earned; closing early
+  rejects (`REWARDED_AD_CANCELLED`), so no reward. The next ad preloads after
+  each show.
+- Report and End screens look for a loaded ad for 10 s after opening.
+- Ids: Google's demo app id is in `android/.../values/strings.xml`
+  (`admob_app_id`); the rewarded unit is Google's demo unit unless
+  `VITE_ADMOB_REWARDED` is set at build time. With the demo unit,
+  `isTesting` is on.
+- **Never tap real ads on your own phone.** Use the demo ids, or add the phone
+  as a test device in AdMob, until release.
+- The debug APK grew from 7.5 MB to 20.3 MB (debug builds aren't shrunk;
+  the ads SDK is most of it). Check the release `.aab` size later.
+
 ## Balance checks
 Add `--rewards` to `npm run balance`, so the bot takes R1 and R2 every time
 they're offered. Targets:
@@ -108,8 +127,9 @@ Supporter Pack can only be tested on a phone after the first internal-test uploa
    Supporter Pack screen, Golden Hour theme, `SAVE_VERSION = 3`, the bot
    `--rewards` flag and the balance pass. The fake provider runs only on the
    dev server; release builds have no provider until step 2.
-2. **0.7.0-b, ads:** AdMob plugin with test ids, UMP consent and the privacy
-   options button. Test on a phone.
+2. ✅ **0.7.0-b, ads:** AdMob plugin with Google's demo ids, UMP consent and the
+   Privacy button on the menu (shown only where required). Store docs updated
+   for ads. **Still to do: test on a phone** (no device or API 26+ emulator here).
 3. **0.7.0-c, purchases:** native-purchases plugin, buy and restore. Test on
    the internal test track with a license tester.
 4. **Store docs:** privacy policy, data safety, listing, app-ads.txt.

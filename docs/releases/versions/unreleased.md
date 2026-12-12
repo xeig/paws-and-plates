@@ -52,6 +52,8 @@ Welcome to Paws & Plates, a cozy café where animals are the customers!
 - Android: optional rewarded ads through Google AdMob (Google's test ads for
   now), with Google's consent form where the law needs it and a **Privacy**
   button on the main menu to change your choice.
+- Android: the app now uses the game's own AdMob app id (ads still Google's
+  test ads until the real ad unit is set).
 - Monetisation plan: [monetisation.md](../../planning/monetisation.md).
 
 ### Changed

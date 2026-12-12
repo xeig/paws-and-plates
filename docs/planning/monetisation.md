@@ -72,6 +72,9 @@ shop.restore()                // Promise<void>
   `applyRentHelp`, `doublePawprints`) so the balance bot can use them.
 
 ## AdMob details (step 2)
+- AdMob reward settings (amount 1, item "Reward") are left at the defaults:
+  the game decides the prize itself and only checks the ad was finished.
+  No server-side verification.
 - Plugin `@capacitor-community/admob` 9.0.0 (exact version); Android uses
   Google Mobile Ads **Next-Gen** SDK 1.2.1 and UMP 4.0.0.
 - Start-up (first time the menu opens): consent info → consent form if
@@ -81,8 +84,8 @@ shop.restore()                // Promise<void>
   rejects (`REWARDED_AD_CANCELLED`), so no reward. The next ad preloads after
   each show.
 - Report and End screens look for a loaded ad for 10 s after opening.
-- Ids: Google's demo app id is in `android/.../values/strings.xml`
-  (`admob_app_id`); the rewarded unit is Google's demo unit unless
+- Ids: the real AdMob app id (`ca-app-pub-7347397887924841~6133530909`) is in
+  `android/.../values/strings.xml` (`admob_app_id`); the rewarded unit is Google's demo unit unless
   `VITE_ADMOB_REWARDED` is set at build time. With the demo unit,
   `isTesting` is on.
 - **Never tap real ads on your own phone.** Use the demo ids, or add the phone

@@ -31,11 +31,13 @@ Store): listing text, privacy policy, data-safety answers and the art.
       (`docs/planning/monetisation.md`).
 - [x] Privacy policy, data safety and listing describe the optional AdMob
       ads (0.7.0). Purchases get added with the Supporter Pack (step 3).
-- [ ] AdMob (owner): account, app entry for `com.chincai.pawandplate`, one
-      **rewarded** ad unit, GDPR consent message (Privacy & messaging).
-      Then put the real **app id** in `android/app/src/main/res/values/strings.xml`
-      and the real **ad unit id** in `.env.production` as
-      `VITE_ADMOB_REWARDED=...` (until then builds show Google's test ads).
+- [x] AdMob app created (not yet linked to a store; "No" at creation).
+      App id is in `android/app/src/main/res/values/strings.xml`.
+- [ ] AdMob **rewarded** ad unit id into `.env.production` as
+      `VITE_ADMOB_REWARDED=...` (until then builds show Google's test ads),
+      and the GDPR consent message (Privacy & messaging).
+- [ ] After the Play listing is live: AdMob → App settings → link to the
+      store listing (starts AdMob's app review; real ads are limited until then).
 - [ ] `app-ads.txt` on the developer website listed in Play Console (AdMob
       shows the exact line).
 - [ ] For the Supporter Pack (step 3): merchant profile, `supporter_pack`

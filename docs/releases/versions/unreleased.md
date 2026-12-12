@@ -56,6 +56,8 @@ Welcome to Paws & Plates, a cozy café where animals are the customers!
   release builds). `npm run cap:sync:testads` builds with Google's test ads
   for development.
 - Monetisation plan: [monetisation.md](../../planning/monetisation.md).
+- Store: `app-ads.txt` and hosting steps for the privacy policy on
+  chincai.com (`https://chincai.com/paws-and-plates/privacy`).
 
 ### Changed
 - The changelog is now one page per version (`docs/releases/versions/`), each

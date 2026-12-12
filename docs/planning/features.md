@@ -78,7 +78,7 @@ order. The **Version** column is the release a feature shipped in (see
 | Juice: hearts, hops, steam, dish flights, angry puffs | ✅ | 0.6.0 | |
 | Café decorates itself with reputation | ✅ | 0.6.0 | Lights at 3★, plants at 4★ |
 | Sushi-kit buttons and toggles | ✅ | 0.6.0 | Panels stay drawn in code |
-| Rename to Paws & Plates | ✅ | 0.6.0 | Folder, package and app id unchanged |
+| Rename to Paws & Plates | ✅ | 0.6.0 | Folder and npm package unchanged; app id `com.chincai.pawandplate` (unreleased) |
 | Game rules split from drawing (`src/sim/`) | ✅ | 0.6.0 | CafeScene split into `scenes/cafe/*` |
 | Balance bot as a repo script | ✅ | 0.6.0 | `npm run balance` |
 | Save-data versioning and migrations | ✅ | 0.6.0 | Old saves upgrade instead of resetting |

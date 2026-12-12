@@ -6,8 +6,8 @@ Start with [README.md](README.md) and the docs index [docs/README.md](docs/READM
 Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
 **Current version:** 0.6.0 (Milestones 1–5 plus goals, combos, perks and store docs; real-device testing pending)
-**Folder / package name:** `pet-cafe-tycoon` (kept after the rename)
-**App id:** `com.chincai.petcafe.tycoon` (never change it after the first store upload)
+**Folder / npm package name:** `pet-cafe-tycoon` (kept after the rename)
+**App id:** `com.chincai.pawandplate` (never change it after the first store upload)
 
 ## Folder layout
 ```

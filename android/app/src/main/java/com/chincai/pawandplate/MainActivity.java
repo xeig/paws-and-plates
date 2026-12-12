@@ -1,4 +1,4 @@
-package com.chincai.petcafe.tycoon;
+package com.chincai.pawandplate;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

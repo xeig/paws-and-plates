@@ -14,7 +14,7 @@
 pet-cafe-tycoon/
 ├── index.html            viewport, safe areas, #game
 ├── vite.config.js        base './', polling file watcher (ignores android/, dist/, resources/)
-├── capacitor.config.json appId com.chincai.petcafe.tycoon, webDir dist
+├── capacitor.config.json appId com.chincai.pawandplate, webDir dist
 ├── public/assets/        exported art (from ../scripts/export_assets.py)
 ├── resources/            icon / splash masters (from ../scripts/make_app_art.py)
 ├── android/              Capacitor Android project (portrait-locked)

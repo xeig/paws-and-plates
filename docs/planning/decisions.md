@@ -12,13 +12,13 @@ design or tech page.
 | 2026-12-12 | Real-time pace, 100 s days | Suits a tycoon game; quirks pay off more | Built; needs owner playtest |
 | 2026-12-12 | Phaser 3 + Vite, wrapped with Capacitor | Fast browser iteration; one codebase for Android and iOS | Built |
 | 2026-12-12 | Capacitor 9 (Node 26) | Owner installed Node 26; was Capacitor 7 on Node 22 in 0.5.0 | Built (0.5.1) |
-| 2026-12-12 | App id `com.chincai.petcafe.tycoon` | Owner's choice | Accepted. Never change it after the first store upload |
+| 2026-12-12 | App id `com.chincai.pawandplate` (was `com.chincai.petcafe.tycoon`) | Owner's choice, to match the new name before the first upload | Accepted. Never change it after the first store upload |
 | 2026-12-12 | Asset packs may be used commercially | Owner confirmed all packs allow commercial release | Accepted |
 | 2026-12-12 | Synthesised sound and music (Web Audio) | No audio assets exist; keeps the download small | Built; replace with real audio if wanted |
 | 2026-12-12 | Café room drawn in code | No room art in the packs | Built |
 | 2026-12-12 | Rent 700 / 2,000 / 4,500 / 7,500 (endless +3,000/week), base patience 26 s | Queues, goals and combos made 0.5 too easy; bot: average player wins with ~2,300 spare, slow player loses week 3 | Built (0.6.0); tune after playtests |
 | 2026-12-12 | Save in localStorage, not the Preferences plugin | Simple, works on web and in the app WebView | Built |
-| 2026-12-12 | Name: **Paws & Plates** | Owner picked it from the candidate list | Built (0.6.0). Folder, npm package and app id keep `pet-cafe-tycoon` / `petcafe` |
+| 2026-12-12 | Name: **Paws & Plates** | Owner picked it from the candidate list | Built (0.6.0). Folder and npm package keep `pet-cafe-tycoon`; app id changed to match after 0.6.0 |
 | 2026-12-12 | Game rules in pure JS (`src/sim/`), scenes only draw | Lets the balance bot run the real rules in Node; smaller scene files | Built (0.6.0) |
 | 2026-12-12 | Save versioning with migrations (`SAVE_VERSION`), keys stay `.v1` | Updates must not wipe progress; newer or broken saves are backed up, not deleted | Built (0.6.0) |
 | 2026-12-12 | Meta currency (pawprints) for perks and themes | Gives a reason to start another run; small permanent boosts | Built (0.6.0) |

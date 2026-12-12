@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning rules: [versioning.md](versioning.md).
 
 ## [Unreleased]
+### Changed
+- App id is now `com.chincai.pawandplate` (was `com.chincai.petcafe.tycoon`) to match the new name. A test build
+  already on a phone installs as a separate app; uninstall the old one.
 
 ## [0.6.0] - 2026-12-12
 The game is now called **Paws & Plates**.

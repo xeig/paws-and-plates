@@ -11,7 +11,7 @@ The project folder and npm package are still called `pet-cafe-tycoon`.
 
 **Current version:** 0.6.0 (playable; not yet tested on a real phone)
 **Platform:** Android first, then iOS (portrait, one-thumb, offline)
-**Tech:** Phaser 3 + Vite, packaged with Capacitor 9 (app id `com.chincai.petcafe.tycoon`)
+**Tech:** Phaser 3 + Vite, packaged with Capacitor 9 (app id `com.chincai.pawandplate`)
 
 ## Status
 Milestones 1–5 are built: the café day, tutorial, shop, rent, endless mode, all

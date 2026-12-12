@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.chincai.petcafe.tycoon"
+    namespace = "com.chincai.pawandplate"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.chincai.petcafe.tycoon"
+        applicationId "com.chincai.pawandplate"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 7
         versionName "0.6.0"

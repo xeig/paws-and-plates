@@ -48,8 +48,8 @@ Earn pawprints every run and spend them on lasting perks and new café colours.
 
 ## Contact details
 - Email: customer_service@chincai.com
-- Website: https://chincai.com (AdMob looks for `app-ads.txt` here)
-- Privacy policy URL: https://chincai.com/paws-and-plates/privacy
+- Website: https://www.chincai.com (AdMob looks for `app-ads.txt` here)
+- Privacy policy URL: https://www.chincai.com/paws-and-plates/privacy
 
 ## Content rating questionnaire (IARC)
 - Violence, fear, sex, language, drugs, gambling: **none**

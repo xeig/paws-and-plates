@@ -57,7 +57,7 @@ Welcome to Paws & Plates, a cozy café where animals are the customers!
   for development.
 - Monetisation plan: [monetisation.md](../../planning/monetisation.md).
 - Store: privacy policy contact (customer_service@chincai.com), hosted as a
-  page in the chincai-portal site at `https://chincai.com/paws-and-plates/privacy`,
+  page in the chincai-portal site at `https://www.chincai.com/paws-and-plates/privacy`,
   plus `app-ads.txt` at the site root.
 
 ### Changed

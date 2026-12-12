@@ -10,17 +10,35 @@ upgrade the café, and collect all 50 pets in your Pet Album.
 1. A pet walks in from the door and sits at a free table.
 2. A bubble shows its order: 1 dish on days 1–2, up to 2 from day 3, up to 3
    from day 14. Hungry pets order one extra.
-3. Tap a kitchen station → the dish cooks (1.2–3 s) → it lands on your tray.
-   The tray holds 2 dishes (upgradable to 4); tap a tray dish to throw it away.
+3. Tap a kitchen station → the dish cooks (1.2–3 s) → it flies onto your tray.
+   Tap a busy station again to **queue** another of the same dish (a red `+N`
+   badge shows the queue); it starts as soon as the first one is done. The
+   tray holds 2 dishes (upgradable to 4), and dishes cooking or queued count
+   towards that limit. Tap a tray dish to throw it away.
 4. Tap the pet's table → every matching dish on the tray is served at once.
 5. A patience ring drains green → yellow → red (26 s for an average pet).
    Empty = the pet leaves angry.
 6. When the timer runs out the café closes: no new guests, finish serving.
 7. The **Day Report** opens in the quest-journal page: served, angry, tips,
-   coins, reputation, new pets, rent.
+   best combo, goals, coins, reputation, new pets, rent.
 
 The first day is a guided tutorial (the clock is frozen until you have served
-Ribbit the frog once).
+Ribbit the frog once). After that, the first time a pet with a quirk visits, a
+blue-bordered tip explains what it does and what to do about it (once per
+quirk, remembered between runs).
+
+**Combos:** each guest you start serving within 5 s of the previous one adds
+to a combo (shown as "Combo ×N!"). Each step adds +5% to that guest's
+payment, up to +20% (×5). An angry guest, or one served with less than half
+their patience left, breaks the combo.
+
+**Daily goals:** from day 2, two goals appear under the top bar, e.g. serve
+N guests, earn N coins, collect N in tips, reach a ×3/×4 combo, serve 3 pets
+of one album set, or (from day 3) no angry guests all day. Each pays
+10 + 3 × day coins when completed.
+
+**The café livens up with reputation:** fairy lights at 3 stars, potted
+plants by the counter at 4. Served pets hop and send up hearts.
 
 **Paying:** price of the dishes × the pet's tip multiplier (dragons ×3), plus a
 tip of up to 50% that shrinks with waiting time. Album set bonuses and the
@@ -42,11 +60,34 @@ dine-and-dash (−0.1) lower it. More stars = guests arrive more often.
 
 | Week | 1 | 2 | 3 | 4 | Endless week 5+ |
 |---|---|---|---|---|---|
-| Rent | 600 | 1,500 | 3,000 | 5,000 | +2,500 each week |
+| Rent | 700 | 2,000 | 4,500 | 7,500 | +3,000 each week |
 
 Can't pay = the café closes (run over; the album is kept). Paying week 4 wins
 the run and unlocks **Endless**, which you can keep playing or start fresh from
 the menu.
+
+## Game modes
+| Mode | Rules |
+|---|---|
+| Classic | As above: 4 weeks of rent, can lose |
+| Relaxed | Rent you can't pay takes all your coins instead of closing the café. Guests are 40% more patient. Earns half the pawprints |
+| Endless | Unlocked by a Classic win. Rent keeps rising every week |
+
+## Between runs: pawprints, perks, themes
+Every run earns **pawprints**: 1 per day played, 3 per rent paid, 15 for a win
+(half in Relaxed). Spend them in **Perks** on the main menu. They last for
+every future café.
+
+| Perk | Effect | Cost (per level) |
+|---|---|---|
+| Nest Egg | +60 starting coins per level | 5, 10, 15 |
+| Cozy Chairs | +5% guest patience per level | 8, 14, 20 |
+| Famous Recipes | +4% coins from every sale per level | 10, 16, 24 |
+| Dairy Deal | Start with Frothy Milk on the menu | 12 |
+| Bigger Room | Start with 5 tables instead of 4 | 20 |
+
+**Café themes** change the wallpaper and floor colours: Mint (free), Rose (6),
+Sunny (8), Night (10). Numbers live in `src/data/perks.js`.
 
 ## Menu
 | Dish | Price | Cook | Unlock cost |
@@ -65,16 +106,18 @@ Pets only order dishes they love that are on your menu; if none are, they order
 any menu dish.
 
 ## Balance (simulated)
-A bot played full 4-week runs with one tap at a time:
+`npm run balance` plays full Classic runs with a bot through the real game
+rules (`src/sim/`), 12 runs per speed, no perks (0.6.0):
 
 | Player speed | Result |
 |---|---|
-| Fast (≈1.75 taps/s) | Wins with ~4,600 coins spare |
-| Average (≈1.25 taps/s) | Wins with ~1,400 spare |
-| Slow (≈0.75 taps/s) | Loses at week 3 rent |
+| Fast (≈1.75 taps/s) | Wins 92%, ~3,900 coins spare |
+| Average (≈1.25 taps/s) | Wins 100%, ~2,300 spare |
+| Slow (≈0.75 taps/s) | Loses around day 17–18 (week 3 rent); Relaxed lets them finish |
 
 Real players also misread orders and plan worse than a bot, so expect it to
-feel harder. Re-check with real playtests.
+feel harder. Perks make later runs easier. Re-check with real playtests and
+re-run the bot after changing any number.
 
 ## Related
 - Customers, quirks, album, staff, decor: [pets.md](pets.md)

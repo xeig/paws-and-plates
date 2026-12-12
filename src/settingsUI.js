@@ -1,25 +1,43 @@
-// Sound / music / vibration toggles, used by the menu and the pause screen.
+// Sound / music / vibration toggles (sushi-kit icon buttons), used by the
+// menu and the pause screen.
 import { C } from './config.js';
 import { state, saveMeta } from './systems/state.js';
 import { audio } from './systems/audio.js';
-import { button } from './ui.js';
+import { buzz } from './systems/haptics.js';
+import { text, MIN_TOUCH } from './ui.js';
 
-const LABELS = { sound: 'Sound', music: 'Music', haptics: 'Vibration' };
+const TOGGLES = [
+  ['sound', 'tg_sound', 'Sound'],
+  ['music', 'tg_music', 'Music'],
+  ['haptics', 'tg_vibra', 'Vibration'],
+];
+const SIZE = 150;
 
 export function settingsToggles(scene, y, { musicLive = false } = {}) {
-  const keys = Object.keys(LABELS);
-  return keys.map((key, i) => {
-    const x = 540 + (i - 1) * 330;
-    const label = () => `${LABELS[key]}: ${state.meta.settings[key] ? 'On' : 'Off'}`;
-    const b = button(scene, x, y, 310, 120, label(), () => {
-      state.meta.settings[key] = !state.meta.settings[key];
+  return TOGGLES.map(([key, tex, name], i) => {
+    const x = 540 + (i - 1) * 240;
+    const on = () => state.meta.settings[key];
+    const img = scene.add.image(x, y, `ui_${tex}`);
+    const paint = () => {
+      img.setTexture(`ui_${tex}${on() ? '' : '_off'}`);
+      img.setScale(SIZE / img.width);
+    };
+    paint();
+    const label = text(scene, x, y + SIZE / 2 + 30, name, 30, C.cream, { bold: false });
+    img.setInteractive({ useHandCursor: true, hitArea: undefined });
+    img.input.hitArea.setSize(Math.max(img.width, MIN_TOUCH / img.scaleX), Math.max(img.height, MIN_TOUCH / img.scaleY));
+    img.on('pointerup', () => {
+      state.meta.settings[key] = !on();
       saveMeta();
-      b.label.setText(label());
+      paint();
+      scene.tweens.add({ targets: img, scale: img.scale * 0.9, duration: 60, yoyo: true });
+      audio.play('tap');
+      if (key === 'haptics' && on()) buzz('light');
       if (key === 'music' && musicLive) {
-        if (state.meta.settings.music) audio.startMusic();
+        if (on()) audio.startMusic();
         else audio.stopMusic();
       }
-    }, { color: C.blueHex, size: 38 });
-    return b;
+    });
+    return { img, label };
   });
 }

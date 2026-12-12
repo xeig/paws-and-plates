@@ -16,18 +16,22 @@ design or tech page.
 | 2026-12-12 | Asset packs may be used commercially | Owner confirmed all packs allow commercial release | Accepted |
 | 2026-12-12 | Synthesised sound and music (Web Audio) | No audio assets exist; keeps the download small | Built; replace with real audio if wanted |
 | 2026-12-12 | Café room drawn in code | No room art in the packs | Built |
-| 2026-12-12 | Rent 600 / 1,500 / 3,000 / 5,000, base patience 26 s | Bot balance test: average player wins narrowly, slow player loses week 3 | Built; tune after playtests |
+| 2026-12-12 | Rent 700 / 2,000 / 4,500 / 7,500 (endless +3,000/week), base patience 26 s | Queues, goals and combos made 0.5 too easy; bot: average player wins with ~2,300 spare, slow player loses week 3 | Built (0.6.0); tune after playtests |
 | 2026-12-12 | Save in localStorage, not the Preferences plugin | Simple, works on web and in the app WebView | Built |
+| 2026-12-12 | Name: **Paws & Plates** | Owner picked it from the candidate list | Built (0.6.0). Folder, npm package and app id keep `pet-cafe-tycoon` / `petcafe` |
+| 2026-12-12 | Game rules in pure JS (`src/sim/`), scenes only draw | Lets the balance bot run the real rules in Node; smaller scene files | Built (0.6.0) |
+| 2026-12-12 | Save versioning with migrations (`SAVE_VERSION`), keys stay `.v1` | Updates must not wipe progress; newer or broken saves are backed up, not deleted | Built (0.6.0) |
+| 2026-12-12 | Meta currency (pawprints) for perks and themes | Gives a reason to start another run; small permanent boosts | Built (0.6.0) |
+| 2026-12-12 | UI buttons from the sushi kit; panels stay drawn | Buttons fit the cartoon look; the kit's panels have a Japanese roof | Built (0.6.0) |
 | 2026-12-12 | Git repo is `pet-cafe-tycoon/` only | Owner's choice: each game in the workspace gets its own repo. `../assets/` and `../scripts/` stay outside version control; the exported art is committed so the game builds alone | Accepted |
 
 ## Open
 | Question | Options | Notes |
 |---|---|---|
-| Monetisation | Pay once · free with optional ads · none for now | Affects shop and balancing |
+| Monetisation | Pay once · free with optional ads · none for now | Undecided. Store docs assume free, no ads, no purchases; `docs/store/data-safety.md` lists what changes if ads or purchases are added |
 | Launch platforms | Android first, iOS later · both at launch | iOS needs a Mac or cloud build |
-| Game name | See candidates below. "Pet Café Tycoon" is the working title | Check the Play Store and App Store for clashes before deciding |
 
-### Name candidates (2026-12-12)
+### Name candidates (2026-12-12, Paws & Plates chosen)
 | Name | Feel |
 |---|---|
 | **Paws & Plates** | Short, warm, says "animals + food" instantly |

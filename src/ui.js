@@ -34,27 +34,30 @@ export function panel(scene, x, y, w, h, color = C.creamHex, o = {}) {
 // 48dp on a typical 375dp-wide phone: 1080 / 375 * 48 ≈ 138 game pixels.
 export const MIN_TOUCH = 138;
 
+// Button art from the sushi kit, picked by colour. Each is 128 px tall with
+// rounded ends, so it is 3-sliced: the ends keep their shape, the middle stretches.
+const SKIN = {
+  [C.greenHex]: 'ui_btn_green', [C.goldHex]: 'ui_btn_gold', [C.blueHex]: 'ui_btn_blue',
+  [C.redHex]: 'ui_btn_red', [C.greyHex]: 'ui_btn_grey',
+};
+const CAP = 44; // width of each rounded end in the 128 px art
+
 // Tap button with press feedback, sound and haptics.
 export function button(scene, x, y, w, h, label, onClick, o = {}) {
   const c = scene.add.container(x, y);
-  const g = scene.add.graphics();
-  const draw = (fill) => {
-    g.clear();
-    g.fillStyle(0x000000, 0.3).fillRoundedRect(-w / 2, -h / 2 + 10, w, h, h * 0.3);
-    g.fillStyle(fill, 1).fillRoundedRect(-w / 2, -h / 2, w, h, h * 0.3);
-    g.fillStyle(0xffffff, 0.18).fillRoundedRect(-w / 2 + 8, -h / 2 + 6, w - 16, h * 0.4, h * 0.2);
-    g.lineStyle(5, C.darkHex, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, h * 0.3);
-  };
+  const k = h / 128;
+  const bg = scene.add.nineslice(0, 0, 'ui_btn_green', undefined, w / k, 128, CAP, CAP).setScale(k);
+  const draw = (fill) => bg.setTexture(SKIN[fill] || 'ui_btn_green');
+  c.add(bg);
   const color = o.color ?? C.greenHex;
   draw(color);
-  c.add(g);
   const items = [];
   if (o.icon) {
     const img = scene.add.image(0, 0, o.icon);
     img.setScale((h * 0.62) / Math.max(img.width, img.height));
     items.push(img);
   }
-  const t = text(scene, 0, 0, label, o.size || Math.min(56, h * 0.42), C.cream);
+  const t = text(scene, 0, -h * 0.04, label, o.size || Math.min(56, h * 0.42), C.cream); // art has a lip at the bottom
   items.push(t);
   // lay out icon + label side by side
   const gap = 14;
@@ -62,6 +65,7 @@ export function button(scene, x, y, w, h, label, onClick, o = {}) {
   let cx = -total / 2;
   for (const i of items) {
     i.x = cx + i.displayWidth / 2;
+    i.y = -h * 0.04;
     cx += i.displayWidth + gap;
     c.add(i);
   }

@@ -1,4 +1,5 @@
-// Title screen: continue, new café, album, settings.
+// Title screen: continue, new café (classic / relaxed / endless), album,
+// perks and settings.
 import Phaser from 'phaser';
 import { W, H, C } from '../config.js';
 import { PETS } from '../data/pets.js';
@@ -7,6 +8,8 @@ import { exitApp } from '../systems/lifecycle.js';
 import { text, panel, button, fit } from '../ui.js';
 import { settingsToggles } from '../settingsUI.js';
 import pkg from '../../package.json';
+
+export const GAME_NAME = 'Paws & Plates';
 
 export default class MenuScene extends Phaser.Scene {
   constructor() {
@@ -20,9 +23,10 @@ export default class MenuScene extends Phaser.Scene {
     this.add.rectangle(0, 0, W, 150, 0x2e1c12).setOrigin(0);
 
     // title sign
-    panel(this, W / 2, 520, 900, 300, 0x2e1c12, { border: C.goldHex, r: 50 });
-    text(this, W / 2, 470, 'Pet Café', 120, C.gold);
-    text(this, W / 2, 590, 'TYCOON', 72, C.cream);
+    panel(this, W / 2, 520, 940, 300, 0x2e1c12, { border: C.goldHex, r: 50 });
+    const title = text(this, W / 2, 478, GAME_NAME, 112, C.gold);
+    this.tweens.add({ targets: title, scale: 1.03, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    text(this, W / 2, 592, 'a pet café tycoon', 48, C.cream, { bold: false });
 
     // a little parade of pets
     const known = PETS.filter((p) => state.meta.discovered[p.id] && p.quirk !== 'onion');
@@ -34,18 +38,20 @@ export default class MenuScene extends Phaser.Scene {
       this.tweens.add({ targets: img, y: 850, duration: 380 + i * 50, yoyo: true, repeat: -1, ease: 'Sine.easeOut', delay: i * 120 });
     });
 
-    let y = 1080;
+    let y = 1060;
     if (state.run) {
-      button(this, W / 2, y, 760, 150, `Continue · Day ${state.run.day}`, () => this.continueRun(), { size: 56 });
-      y += 185;
+      const mode = state.run.relaxed ? ' (Relaxed)' : state.run.endless ? ' (Endless)' : '';
+      button(this, W / 2, y, 760, 150, `Continue · Day ${state.run.day}${mode}`, () => this.continueRun(), { size: 50 });
+      y += 180;
     }
     button(this, W / 2, y, 760, 150, 'New café', () => this.newRun(), { color: state.run ? C.goldHex : C.greenHex, size: 56 });
-    y += 185;
-    button(this, W / 2, y, 760, 150, 'Pet Album', () => this.scene.start('Album', { from: 'Menu' }), { color: C.blueHex, size: 56, icon: 'ui_book_icon' });
+    y += 180;
+    button(this, 300, y, 440, 140, 'Album', () => this.scene.start('Album', { from: 'Menu' }), { color: C.blueHex, size: 46, icon: 'ui_book_icon' });
+    button(this, 780, y, 440, 140, `Perks · ${state.meta.pawprints}`, () => this.scene.start('Perks'), { color: C.blueHex, size: 42, icon: 'paw' });
 
-    settingsToggles(this, 1700);
+    settingsToggles(this, 1690);
     const wins = state.meta.wins ? `  ·  Cafés saved: ${state.meta.wins}` : '';
-    text(this, W / 2, 1850, `v${pkg.version}${wins}`, 30, C.cream, { bold: false });
+    text(this, W / 2, 1860, `v${pkg.version}${wins}`, 30, C.cream, { bold: false });
     this.cameras.main.fadeIn(300);
   }
 
@@ -55,27 +61,32 @@ export default class MenuScene extends Phaser.Scene {
   }
 
   newRun() {
-    if (!state.run && !state.meta.endlessUnlocked) {
-      this.begin(false);
-      return;
-    }
     const layer = this.add.container(0, 0).setDepth(100);
     const shade = this.add.rectangle(0, 0, W, H, 0x000000, 0.65).setOrigin(0).setInteractive();
-    layer.add([shade, panel(this, W / 2, 1000, 960, 800, 0x2e1c12, { border: C.goldHex })]);
-    layer.add(text(this, W / 2, 700, 'Start a new café?', 60, C.gold));
-    if (state.run) layer.add(text(this, W / 2, 790, 'Your current café will be lost.', 38, C.cream, { bold: false }));
-    let y = 920;
-    layer.add(button(this, W / 2, y, 700, 140, 'Classic (4 weeks)', () => this.begin(false)));
-    y += 170;
-    if (state.meta.endlessUnlocked) {
-      layer.add(button(this, W / 2, y, 700, 140, 'Endless', () => this.begin(true), { color: C.blueHex }));
-      y += 170;
+    const endless = state.meta.endlessUnlocked;
+    const h = (state.run ? 1000 : 920) + (endless ? 170 : 0);
+    layer.add([shade, panel(this, W / 2, 1000, 980, h, 0x2e1c12, { border: C.goldHex })]);
+    let y = 1000 - h / 2 + 100;
+    layer.add(text(this, W / 2, y, 'Start a new café', 60, C.gold));
+    y += 80;
+    if (state.run) {
+      layer.add(text(this, W / 2, y, 'Your current café will be lost.', 38, C.cream, { bold: false }));
+      y += 80;
     }
-    layer.add(button(this, W / 2, y, 700, 130, 'Cancel', () => layer.destroy(), { color: C.redHex }));
+    y += 60;
+    const opt = (label, sub, mode, color) => {
+      layer.add(button(this, W / 2, y, 760, 140, label, () => this.begin(mode), { color, size: 50 }));
+      layer.add(text(this, W / 2, y + 100, sub, 32, C.cream, { bold: false }));
+      y += 230;
+    };
+    opt('Classic', 'Pay the rent for 4 weeks.', 'classic', C.greenHex);
+    opt('Relaxed', 'Rent never closes your café. Half pawprints.', 'relaxed', C.goldHex);
+    if (endless) opt('Endless', 'Rent keeps rising. How long can you last?', 'endless', C.blueHex);
+    layer.add(button(this, W / 2, y - 20, 500, 120, 'Cancel', () => layer.destroy(), { color: C.redHex }));
   }
 
-  begin(endless) {
-    startRun(endless);
+  begin(mode) {
+    startRun(mode);
     this.cameras.main.fadeOut(250);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Cafe'));
   }

@@ -17,13 +17,17 @@ The game uses **semantic versioning**: `MAJOR.MINOR.PATCH`.
 | `0.3.0` | Milestone 3 — progression |
 | `0.4.0` | Milestone 4 — depth |
 | `0.5.0` | Milestone 5 — polish |
+| `0.6.0` | Deeper play (goals, combos, perks, modes), kit UI, rename, store docs |
 | `1.0.0` | Milestone 6 — store release |
 
 A milestone version may ship with items still marked 🧪 (built, waiting for a
 real-device test). The changelog entry must say so.
 
-Before 1.0, a save-file change only needs a MINOR bump, but it must be noted
-under **Changed** in the changelog with "⚠ save data reset".
+Since 0.6.0 saves are versioned and migrated (see
+[architecture](../tech/architecture.md#save-data)), so a save-shape change
+bumps `SAVE_VERSION` and adds a migration instead of wiping progress. Only a
+change that truly can't be migrated needs "⚠ save data reset" in the
+changelog (and a MAJOR bump after 1.0).
 
 ## Where the version lives
 - `docs/releases/changelog.md` — the release heading (source of truth)

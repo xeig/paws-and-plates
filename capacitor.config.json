@@ -1,6 +1,6 @@
 {
   "appId": "com.chincai.petcafe.tycoon",
-  "appName": "Pet Café Tycoon",
+  "appName": "Paws & Plates",
   "webDir": "dist",
   "android": {
     "backgroundColor": "#3b2a20"

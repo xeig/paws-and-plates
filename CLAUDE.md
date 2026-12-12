@@ -1,11 +1,12 @@
-# Pet Café Tycoon
+# Paws & Plates
 
 Mobile-first (portrait, one-thumb) café management game where animals are the
 customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9.
 Start with [README.md](README.md) and the docs index [docs/README.md](docs/README.md).
 Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
-**Current version:** 0.5.1 (Milestones 1–5 built; real-device testing pending)
+**Current version:** 0.6.0 (Milestones 1–5 plus goals, combos, perks and store docs; real-device testing pending)
+**Folder / package name:** `pet-cafe-tycoon` (kept after the rename)
 **App id:** `com.chincai.petcafe.tycoon` (never change it after the first store upload)
 
 ## Folder layout
@@ -16,7 +17,8 @@ brainstorm/
 └── pet-cafe-tycoon/   The game only (this folder)
     ├── CLAUDE.md      Rules for working on the game (this file)
     ├── README.md      Project front page, run/build commands
-    ├── src/           Game code (scenes/, systems/, data/) — see docs/tech/architecture.md
+    ├── src/           Game code (sim/ rules, scenes/ + scenes/cafe/ view, systems/, data/) — see docs/tech/architecture.md
+    ├── tests/         balance.mjs (balance bot, `npm run balance`)
     ├── public/assets/ Exported art (generated, don't hand-edit)
     ├── resources/     Icon/splash masters (generated)
     ├── android/       Capacitor Android project (regenerate: delete it, `npx cap add android`,
@@ -26,13 +28,15 @@ brainstorm/
         ├── design/            overview, pets, mobile-ux, assets
         ├── planning/          features (roadmap + status), decisions
         ├── releases/          changelog, versioning
+        ├── store/             store listing, privacy policy, data safety, screenshots
         └── tech/              architecture
 ```
 
 ## Commands
 `npm run dev` (http://localhost:5173), `npm run build`, `npm run cap:sync`,
-`npm run cap:open`. Art: `python ../scripts/export_assets.py`,
-`python ../scripts/make_app_art.py`.
+`npm run cap:open`, `npm run balance`. Art: `python ../scripts/export_assets.py`,
+`python ../scripts/make_app_art.py`, `python ../scripts/make_store_art.py`.
+Store screenshots: `docs/store/make-screenshots.ps1` (dev server running).
 
 ## Rules
 - **This folder holds only the game.** Tools and scripts go in `../scripts/`,
@@ -48,8 +52,14 @@ brainstorm/
   at 375×812 before calling them done.
 - The game must pause when the app goes to the background and work offline.
 - **Scenes are reused:** reset every per-day field in `create()`.
-- Changing save data shape (`src/systems/state.js`) needs a new key version and
-  a changelog "⚠ save data reset" note.
+- **Rules live in `src/sim/`** (no Phaser there); scenes only draw sim events.
+  Re-run `npm run balance` after changing any number and update the balance
+  table in `docs/design/overview.md`.
+- **Never wipe saves.** Changing the save shape means bumping `SAVE_VERSION`
+  (`src/sim/rules.js`) and adding a migration in `src/systems/state.js`.
+- **Store docs stay true:** adding ads, purchases, analytics or any SDK that
+  sends data means updating `docs/store/privacy-policy.*`, `data-safety.md`
+  and `listing.md` in the same change.
 
 ## Git
 - The repository is **this folder only** (`pet-cafe-tycoon/`). The workspace

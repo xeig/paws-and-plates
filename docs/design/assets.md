@@ -1,12 +1,13 @@
 # Assets
 
 Source art lives in `../assets/` (outside the game folder) and is never edited.
-Two scripts in `../scripts/` produce everything the game uses:
+Three scripts in `../scripts/` produce everything the game and its store page use:
 
 | Script | Output |
 |---|---|
-| `export_assets.py` | `public/assets/**` — 109 WebP files, ~1.5 MB. Trims transparent margins; pets 320 px, icons 192 px |
-| `make_app_art.py` | `resources/icon.png`, `resources/splash.png`, Android launcher icons and splash screens |
+| `export_assets.py` | `public/assets/**`: 120 WebP files, ~1.5 MB. Trims transparent margins; pets 320 px, icons 192 px; buttons kept at a fixed 128 px height for 3-slicing |
+| `make_app_art.py` | `resources/icon.png`, `resources/splash.png` ("Paws & Plates" title), Android launcher icons and splash screens |
+| `make_store_art.py` | `docs/store/feature-graphic.png` (1024×500) and `docs/store/icon-512.png` |
 
 Run both again whenever the chosen art changes (`make_app_art.py` after
 `npx cap add android`).
@@ -19,19 +20,22 @@ Run both again whenever the chosen art changes (`make_app_art.py` after
 | `icons/coinsicons/coins` | Album set medals (07 ram, 20 clover, 13 wolf, 09 fish, 04 lion, 11 scarab, 05 dragon) |
 | `gui/questjournal` | Day Report page, divider, hourglass, arrows, ? icon, album book icon |
 | `icons/rpgprofessionalbadges` | All 9 staff |
+| `game-kits/sushi-restaurant-game-asset-kit` (`Png/Ui and PopUp`) | Buttons (green, orange, blue, brown-red, slate for disabled), 3-sliced to any width; sound / music / vibration toggle icons and their Off versions. Its popup panel has a pagoda roof, so panels stay drawn in code |
 
 Note: strategy icons 168+ are named `SGI_addons_N.png`; the export script
 handles that.
 
 ## Made in code (no files)
-- Café room: floor planks, wallpaper wall, door, tables, stations, eggs, stars
-  are drawn at start-up (`BootScene.makeTextures`).
+- Café room: floor planks with a rug, themed wallpaper (4 colour themes), door,
+  tables, stations, eggs, stars, hearts, steam puffs, fairy-light bulbs and the
+  pawprint icon are drawn at start-up (`src/art.js`). Switching theme redraws
+  the room textures.
 - Sound effects and music are synthesised with Web Audio (`src/systems/audio.js`).
 - Font: the device's system font (Trebuchet MS / Segoe UI / Roboto).
 
 ## Still missing (nice to have)
-Hand-made café room art, a custom font, real recorded sounds and music, store
-screenshots and feature graphic.
+Hand-made café room art (no pack has a top-down café room), a custom font,
+real recorded sounds and music (would need new audio files).
 
 ## Licensing
 Confirmed by the owner (2026-12-12): all asset packs allow a commercial

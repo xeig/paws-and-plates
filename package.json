@@ -1,14 +1,15 @@
 {
   "name": "pet-cafe-tycoon",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
     "cap:sync": "vite build && cap sync android",
-    "cap:open": "cap open android"
+    "cap:open": "cap open android",
+    "balance": "node tests/balance.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^9.0.2",

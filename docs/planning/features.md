@@ -42,7 +42,7 @@ order. The **Version** column is the release a feature shipped in (see
 | Shop between days (4 tabs) | ✅ | 0.5.0 | |
 | Upgrades: tables, tray slots, stoves | ✅ | 0.5.0 | |
 | New menu items (5) | ✅ | 0.5.0 | |
-| Weekly rent and game over | ✅ | 0.5.0 | 600 / 1,500 / 3,000 / 5,000 |
+| Weekly rent and game over | ✅ | 0.5.0 | 700 / 2,000 / 4,500 / 7,500 since 0.6.0 |
 | 4-week run + Endless mode | ✅ | 0.5.0 | |
 | Main menu, continue, new café | ✅ | 0.5.0 | |
 
@@ -59,16 +59,34 @@ order. The **Version** column is the release a feature shipped in (see
 | Feature | Status | Version | Notes |
 |---|---|---|---|
 | Animations (arrivals, hops, coin flights, banners) | ✅ | 0.5.0 | |
-| Sound effects and music | ✅ | 0.5.0 | Synthesised, no audio files |
+| Sound effects and music | ✅ | 0.5.0 | Synthesised, no audio files. 0.6.0: written café tune with reverb, combo chime |
 | Haptics | 🧪 | 0.5.0 | Web vibrate works; native haptics untested |
-| Settings: sound, music, vibration | ✅ | 0.5.0 | |
+| Settings: sound, music, vibration | ✅ | 0.5.0 | Icon toggles since 0.6.0 |
 | Guided first-day tutorial | ✅ | 0.5.0 | |
 | App icon and splash screen | ✅ | 0.5.0 | `../scripts/make_app_art.py` |
-| Balancing pass | ✅ | 0.5.0 | Bot-simulated; needs real playtests |
+| Balancing pass | ✅ | 0.5.0 | Bot-simulated; needs real playtests. Re-tuned in 0.6.0 |
+
+## Milestone 5.5 — Deeper play and polish (0.6.0)
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| Queue orders at a busy station | ✅ | 0.6.0 | `+N` badge; queued dishes count towards the tray |
+| First-time quirk tips | ✅ | 0.6.0 | Once per quirk, remembered between runs |
+| Relaxed mode | ✅ | 0.6.0 | No game over from rent; half pawprints |
+| Daily goals for bonus coins | ✅ | 0.6.0 | 2 per day from day 2 |
+| Combo streaks | ✅ | 0.6.0 | +5% per step, max +20% |
+| Pawprints, perks and café themes | ✅ | 0.6.0 | 5 perks, 4 themes |
+| Juice: hearts, hops, steam, dish flights, angry puffs | ✅ | 0.6.0 | |
+| Café decorates itself with reputation | ✅ | 0.6.0 | Lights at 3★, plants at 4★ |
+| Sushi-kit buttons and toggles | ✅ | 0.6.0 | Panels stay drawn in code |
+| Rename to Paws & Plates | ✅ | 0.6.0 | Folder, package and app id unchanged |
+| Game rules split from drawing (`src/sim/`) | ✅ | 0.6.0 | CafeScene split into `scenes/cafe/*` |
+| Balance bot as a repo script | ✅ | 0.6.0 | `npm run balance` |
+| Save-data versioning and migrations | ✅ | 0.6.0 | Old saves upgrade instead of resetting |
 
 ## Milestone 6 — Release
 | Feature | Status | Version | Notes |
 |---|---|---|---|
-| Store listing and screenshots | 📋 | — | |
+| Store listing and screenshots | ✅ | 0.6.0 | `docs/store/`: listing, privacy policy, data safety, 6 screenshots, feature graphic |
+| Monetisation decision | 📋 | — | Open; free with no ads for now |
 | Play Store internal test | 📋 | — | |
 | iOS build | 📋 | — | Needs a Mac or cloud build |

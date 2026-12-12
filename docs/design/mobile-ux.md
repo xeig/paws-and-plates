@@ -24,7 +24,8 @@
 y 0     ┌──────────────────────────────┐
         │ 🪙 1250   Day 3 ★★★☆☆  ⏳1:20 ⏸ │ HUD + day timer bar
 y 150   ├──────────────────────────────┤
-        │ [decor] [decor]  🚪  [decor]  │ wall: decorations, door
+        │ ○ goal 1 3/11  ○ goal 2 50/130│ daily goals strip (from day 2)
+y 204   │ [decor] [decor]  🚪  [decor]  │ wall: lights, decorations, door
 y 330   ├──────────────────────────────┤
         │  (table)   (table)   (table)  │ café floor: up to 3 × 3 tables
         │  (table)   (table)   (table)  │ start: 4 (outer columns, rows 1–2)
@@ -38,7 +39,12 @@ y 1920  └───────────────────────
 
 ## Screens
 Menu → Café day → Day Report → Shop → Café day … with Pause (over the café),
-Pet Album (from menu or shop) and End (win / lose).
+Pet Album (from menu or shop), Perks (from the menu) and End (win / lose).
+Starting a new café asks for a mode (Classic, Relaxed, Endless once unlocked).
+
+Settings (menu and pause) are three icon toggles: sound, music, vibration.
+Pop-up banners (new pet, set complete, goal done, quirk tips) queue up so they
+never overlap.
 
 ## Testing
 - Check every UI change at phone size (375 × 812) in the browser.

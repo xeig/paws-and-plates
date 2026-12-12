@@ -43,8 +43,8 @@ export const DECOR = {
 };
 export const DECOR_PATIENCE = 0.04; // each decoration: +4% patience
 
-const RENT = [600, 1500, 3000, 5000];
+const RENT = [700, 2000, 4500, 7500];
 export function rentForWeek(week) {
   if (week <= RUN_WEEKS) return RENT[week - 1];
-  return RENT[RUN_WEEKS - 1] + (week - RUN_WEEKS) * 2500;
+  return RENT[RUN_WEEKS - 1] + (week - RUN_WEEKS) * 3000;
 }

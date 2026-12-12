@@ -22,9 +22,11 @@ to visit.
 | slow | Bao (panda) | 2.5× eating time, 2× pay |
 | royal | Leo (lion) | 2× pay, very impatient |
 | hungry | Truffle, Bruno, Grizz, Bubbles | Always one extra dish |
-| picky | Splash, Waddles, Eucy | Only one loved dish |
+| picky | Splash, Waddles, Eucy | Only one loved dish, and always orders exactly one |
 
 Other pets have plain traits (patient, impatient, fast eater, good tipper).
+The first time each quirk shows up (after the tutorial) the game explains it
+in a tip banner; the lines are in `src/data/tips.js`.
 Mythic guests (dragons, Imp) only visit once you own the **Dragon Hearth**.
 
 ## Pet Album

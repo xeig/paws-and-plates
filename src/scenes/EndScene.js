@@ -2,7 +2,8 @@
 import Phaser from 'phaser';
 import { W, H, C } from '../config.js';
 import { PETS } from '../data/pets.js';
-import { state, clearRun, startRun, discoveredCount } from '../systems/state.js';
+import { state, clearRun, startRun, discoveredCount, saveMeta, saveRun } from '../systems/state.js';
+import { awardPawprints } from '../sim/rules.js';
 import { text, panel, button, fit } from '../ui.js';
 
 export default class EndScene extends Phaser.Scene {
@@ -32,26 +33,32 @@ export default class EndScene extends Phaser.Scene {
       else img.setAngle(-8 + i * 4).setAlpha(0.8);
     });
 
+    const paw = awardPawprints(run, state.meta, win);
+    saveMeta();
+    if (win) saveRun();
     const lines = [
       `Days open: ${this.day}`,
       `Customers served: ${run.totalServed}`,
       `Coins earned: ${run.totalEarned}`,
       `Pets in album: ${discoveredCount()} / ${PETS.length}`,
     ];
-    lines.forEach((l, i) => text(this, W / 2, 870 + i * 80, l, 46, C.cream));
+    lines.forEach((l, i) => text(this, W / 2, 840 + i * 74, l, 44, C.cream));
+    text(this, W / 2, 1160, `+${paw} pawprints  (you have ${state.meta.pawprints})`, 44, C.gold);
+    text(this, W / 2, 1220, 'Spend them on Perks in the main menu.', 34, C.cream, { bold: false });
 
     if (win) {
-      text(this, W / 2, 1230, 'Endless mode unlocked!', 48, C.gold);
-      button(this, W / 2, 1420, 760, 150, 'Keep going (Endless)', () => this.scene.start('Shop'), { size: 52 });
-      button(this, W / 2, 1600, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
+      text(this, W / 2, 1300, 'Endless mode unlocked!', 46, C.gold);
+      button(this, W / 2, 1450, 760, 150, 'Keep going (Endless)', () => this.scene.start('Shop'), { size: 52 });
+      button(this, W / 2, 1620, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
     } else {
+      const mode = run.relaxed ? 'relaxed' : 'classic';
       clearRun();
-      text(this, W / 2, 1230, 'Your album is kept. Try again!', 42, C.cream, { bold: false });
-      button(this, W / 2, 1420, 760, 150, 'Try again', () => {
-        startRun(false);
+      text(this, W / 2, 1300, 'Your album and pawprints are kept.', 40, C.cream, { bold: false });
+      button(this, W / 2, 1450, 760, 150, 'Try again', () => {
+        startRun(mode);
         this.scene.start('Cafe');
       }, { size: 56 });
-      button(this, W / 2, 1600, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
+      button(this, W / 2, 1620, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
     }
     this.cameras.main.fadeIn(400);
   }

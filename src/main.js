@@ -8,6 +8,7 @@ import ReportScene from './scenes/ReportScene.js';
 import ShopScene from './scenes/ShopScene.js';
 import AlbumScene from './scenes/AlbumScene.js';
 import EndScene from './scenes/EndScene.js';
+import PerksScene from './scenes/PerksScene.js';
 import { setupLifecycle } from './systems/lifecycle.js';
 import { audio } from './systems/audio.js';
 
@@ -22,7 +23,7 @@ const game = new Phaser.Game({
     height: H,
   },
   input: { activePointers: 2 },
-  scene: [BootScene, MenuScene, CafeScene, PauseScene, ReportScene, ShopScene, AlbumScene, EndScene],
+  scene: [BootScene, MenuScene, CafeScene, PauseScene, ReportScene, ShopScene, AlbumScene, EndScene, PerksScene],
 });
 
 // Browsers only allow audio after a user gesture.
@@ -30,3 +31,7 @@ window.addEventListener('pointerdown', () => audio.unlock(), { capture: true });
 
 setupLifecycle(game);
 window.__game = game; // handy for debugging in the browser console
+
+// Store screenshots (dev server only): ?shot=menu|cafe|busy|report|album|perks
+const shot = new URLSearchParams(location.search).get('shot');
+if (import.meta.env.DEV && shot) import('./devShots.js').then((m) => m.runShot(game, shot));

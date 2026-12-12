@@ -1,7 +1,7 @@
 // End-of-day journal: results, new pets, rent. Saves the run.
 import Phaser from 'phaser';
-import { W, H, C, DAYS_PER_WEEK, RUN_WEEKS } from '../config.js';
-import { rentForWeek } from '../data/shop.js';
+import { W, H, C } from '../config.js';
+import { settleDay } from '../sim/rules.js';
 import { state, saveRun, saveMeta } from '../systems/state.js';
 import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
@@ -14,6 +14,7 @@ export default class ReportScene extends Phaser.Scene {
 
   init(data) {
     this.stats = data.stats;
+    this.goals = data.goals || [];
   }
 
   create() {
@@ -22,36 +23,10 @@ export default class ReportScene extends Phaser.Scene {
     const day = run.day;
 
     // --- rent (applied once, right here, then saved) ---
-    let outcome = 'next';
-    let rentLine = '';
-    if (day % DAYS_PER_WEEK === 0) {
-      const week = day / DAYS_PER_WEEK;
-      const rent = rentForWeek(week);
-      if (run.coins >= rent) {
-        run.coins -= rent;
-        rentLine = `Week ${week} rent paid: -${rent} coins`;
-        if (week === RUN_WEEKS && !run.endless) {
-          outcome = 'win';
-          run.endless = true;
-          state.meta.endlessUnlocked = true;
-          state.meta.wins++;
-        }
-      } else {
-        outcome = 'lose';
-        rentLine = `Rent due: ${rent} coins. You only have ${run.coins}!`;
-      }
-    } else {
-      const week = Math.floor(day / DAYS_PER_WEEK) + 1;
-      const left = DAYS_PER_WEEK - (day % DAYS_PER_WEEK);
-      rentLine = `Rent ${rentForWeek(week)} coins due in ${left} day${left > 1 ? 's' : ''}`;
-    }
-    state.meta.bestDay = Math.max(state.meta.bestDay, day);
+    const { outcome, rentLine } = settleDay(run, state.meta);
     this.endDay = day;
     this.outcome = outcome;
-    if (outcome !== 'lose') {
-      run.day++;
-      saveRun();
-    }
+    if (outcome !== 'lose') saveRun();
     saveMeta();
 
     // --- draw ---
@@ -71,6 +46,7 @@ export default class ReportScene extends Phaser.Scene {
       s.burnt && ['Tables burnt', s.burnt],
       s.stolen && ['Stolen by the Imp', `-${s.stolen}`],
       s.eggs && ['Eggs found', s.eggs],
+      s.bestCombo >= 2 && ['Best combo', `×${s.bestCombo}`],
       ['Tips', s.tips],
       ['Coins earned', s.earned],
     ].filter(Boolean);
@@ -78,7 +54,14 @@ export default class ReportScene extends Phaser.Scene {
     for (const [label, val] of rows) {
       ink(this, 150, y, label, 42, { ox: 0, bold: false });
       ink(this, 930, y, `${val}`, 46, { ox: 1 });
-      y += 66;
+      y += 62;
+    }
+    // daily goals
+    for (const g of this.goals) {
+      const mark = g.done ? '✔' : '✘';
+      ink(this, 150, y, `${mark}  ${g.text}`, 36, { ox: 0, bold: false, color: g.done ? '#3f7f32' : '#8a6a52' });
+      ink(this, 930, y, g.done ? `+${g.reward}` : '', 40, { ox: 1, color: '#3f7f32' });
+      y += 56;
     }
     // reputation
     y += 10;

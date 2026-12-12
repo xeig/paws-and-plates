@@ -18,24 +18,43 @@ pet-cafe-tycoon/
 ├── public/assets/        exported art (from ../scripts/export_assets.py)
 ├── resources/            icon / splash masters (from ../scripts/make_app_art.py)
 ├── android/              Capacitor Android project (portrait-locked)
+├── tests/balance.mjs     balance bot: plays whole runs with the real rules (npm run balance)
+├── docs/store/           store listing, privacy policy, screenshots (see docs/store/README.md)
 └── src/
-    ├── main.js           Phaser game config, scene list, lifecycle
+    ├── main.js           Phaser game config, scene list, lifecycle, dev ?shot= hook
+    ├── art.js            textures drawn in code: themed room, tables, effects
+    ├── devShots.js       dev-only store-screenshot set-ups (never in release builds)
     ├── config.js         sizes, layout positions, timing constants
-    ├── ui.js             text, panel, button (MIN_TOUCH), floatText, fit
-    ├── settingsUI.js     sound / music / vibration toggles
+    ├── ui.js             text, panel, 3-sliced kit button (MIN_TOUCH), floatText, fit
+    ├── settingsUI.js     sound / music / vibration icon toggles
+    ├── sim/              game rules, no Phaser (also run by the balance bot in Node)
+    │   ├── rules.js      new run, modes, rent / settle day, multipliers, pawprints, SAVE_VERSION
+    │   ├── DaySim.js     one café day: guests, cooking + queues, tray, quirks, combos;
+    │   │                 emits events ('seat', 'cooked', 'pay', 'goalDone'…) for the view
+    │   └── goals.js      daily goals
     ├── data/
     │   ├── foods.js      menu dishes
     │   ├── pets.js       50 pets, quirks, trait text
+    │   ├── perks.js      perks, café themes, pawprint rewards
+    │   ├── tips.js       first-time quirk tips
     │   └── shop.js       upgrades, staff, decor, sets, rent
     ├── systems/
-    │   ├── state.js      run + meta state, localStorage save/load
+    │   ├── state.js      run + meta state, localStorage save/load, migrations
     │   ├── audio.js      synthesised sound effects and music
     │   ├── haptics.js    native haptics / navigator.vibrate
     │   └── lifecycle.js  background pause, Android back button
     └── scenes/
-        ├── BootScene.js    load art, draw generated textures
-        ├── MenuScene.js    title, continue / new café, album, settings
-        ├── CafeScene.js    the day: pets, orders, stations, tray, quirks, tutorial
+        ├── BootScene.js    load art, draw generated textures (art.js)
+        ├── MenuScene.js    title, continue / new café (mode choice), album, perks, settings
+        ├── CafeScene.js    the day: runs DaySim, turns its events into pictures and sound
+        ├── cafe/           the café view, split by area:
+        │   ├── room.js       floor, wall, decor, lights / plants by reputation
+        │   ├── kitchen.js    stations, queue badges, napping cats, tray
+        │   ├── guests.js     tables, pets, bubbles, patience rings, eggs, reactions
+        │   ├── hud.js        top bar, goals strip, banner queue, combo pop-up
+        │   ├── tutorial.js   guided first day
+        │   └── fx.js         hearts, sparkles, puffs, steam, flying dishes
+        ├── PerksScene.js   spend pawprints on perks and themes
         ├── PauseScene.js   overlay over the café
         ├── ReportScene.js  day results, rent, saves the run
         ├── ShopScene.js    4 tabs of purchases
@@ -46,13 +65,21 @@ pet-cafe-tycoon/
 ## Save data
 `localStorage` (kept by the Android WebView until the app's data is cleared):
 - `petcafe.run.v1`: the current run (day, coins, reputation, upgrades, menu,
-  staff, decor, endless flag, totals). Saved after each Day Report and each
-  purchase. Quitting mid-day reloads the last save.
+  staff, decor, mode flags, totals, pawprints already awarded). Saved after
+  each Day Report and each purchase. Quitting mid-day reloads the last save.
 - `petcafe.meta.v1`: permanent progress (discovered pets, tutorial done,
-  endless unlocked, wins, best day, settings).
+  endless unlocked, wins, best day, settings, pawprints, perks, themes, quirk
+  tips seen).
 
-Changing the shape of either needs a new key version and a changelog note
-("⚠ save data reset"), see [versioning](../releases/versioning.md).
+Both carry a version number `v` (`SAVE_VERSION` in `src/sim/rules.js`, now
+**2**). The key names never change. On load, `state.js` runs the migrations
+(`RUN_MIGRATIONS`, `META_MIGRATIONS`) one version at a time, so old saves
+upgrade instead of resetting. A save from a *newer* version is copied to
+`<key>.newer-backup` first; one that can't be read goes to
+`<key>.corrupt-backup`. Unknown pet ids are dropped.
+
+**Changing the save shape:** bump `SAVE_VERSION`, add a migration step for
+the old version to both tables if needed, and note it in the changelog.
 
 ## Commands (run in `pet-cafe-tycoon/`)
 | Command | What it does |
@@ -62,6 +89,8 @@ Changing the shape of either needs a new key version and a changelog note
 | `npm run build` | Production build into `dist/` |
 | `npm run cap:sync` | Build + copy into the Android project |
 | `npm run cap:open` | Open the Android project in Android Studio |
+| `npm run balance` | Balance bot: `-- --runs 12 --skills 0.15,0.25,0.35 --mode classic\|relaxed\|endless` |
+| `docs/store/make-screenshots.ps1` | Store screenshots via headless Edge (dev server must be running) |
 
 ## Building the Android app
 Needs **JDK 21** and **Android SDK platform 37** (Capacitor 9 / AGP 9.4).
@@ -92,3 +121,8 @@ build-tools 36.0.0 (AGP's default). iOS needs a Mac.
   `android/app/build.gradle`, and run `python ../scripts/make_app_art.py`.
 - Phaser tweens run on wall-clock time; `time.delayedCall` and `update` use
   game time.
+- **Keep rules out of scenes.** Anything that changes coins, patience or
+  goals belongs in `src/sim/` so the balance bot sees it; scenes only react
+  to sim events. Re-run `npm run balance` after changing numbers.
+- **Swapping a texture that is on screen** (themes) crashes WebGL rendering:
+  destroy the scene's objects first (see `PerksScene.useTheme`).

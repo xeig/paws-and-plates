@@ -78,7 +78,7 @@ Start at [docs/README.md](docs/README.md). Highlights:
 - [Game overview](docs/design/overview.md): loop, economy, rent, menu
 - [Pets and quirks](docs/design/pets.md)
 - [Mobile UX](docs/design/mobile-ux.md)
-- [Changelog](docs/releases/changelog.md)
+- [Changelog](docs/releases/changelog.md): one page per version, with store release notes
 - [Store release](docs/store/README.md): listing, privacy policy, screenshots
 
 ## Workspace layout

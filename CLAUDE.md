@@ -27,7 +27,7 @@ brainstorm/
         ├── README.md          Docs index + "where does a change go?"
         ├── design/            overview, pets, mobile-ux, assets
         ├── planning/          features (roadmap + status), decisions, monetisation plan
-        ├── releases/          changelog, versioning
+        ├── releases/          changelog index, versions/ (one page per version + store notes), versioning
         ├── store/             store listing, privacy policy, data safety, screenshots
         └── tech/              architecture
 ```
@@ -76,9 +76,11 @@ Store screenshots: `docs/store/make-screenshots.ps1` (dev server running).
 All docs are maintained, **including this file and `README.md`**. Every change
 updates the docs in the same piece of work:
 
-1. **`docs/releases/changelog.md`**: an entry under `## [Unreleased]` in the
-   right group (Added, Changed, Fixed, Removed), written for a player or
-   teammate, not as a code diff. Docs-only changes count too.
+1. **`docs/releases/versions/unreleased.md`**: an entry under **Changes** in
+   the right group (Added, Changed, Fixed, Removed), written for a player or
+   teammate, not as a code diff. Docs-only changes count too. If players would
+   notice the change, update its Play Store **What's new** text too (max 500
+   characters). `docs/releases/changelog.md` is the index of all versions.
 2. **`docs/planning/features.md`**: set the feature's status
    (📋 → 🚧 → ✅ / 🧪 / ❌). Add a row for any new feature in its milestone.
 3. **`docs/design/*`**: update the matching page when gameplay, numbers, pets,
@@ -91,7 +93,7 @@ updates the docs in the same piece of work:
    commands or current version change.
 7. **`docs/README.md`**: add or remove pages from the index when docs move.
 8. **Version bump** when a milestone completes or a release is cut, following
-   `docs/releases/versioning.md` (changelog heading, "Current version" lines
+   `docs/releases/versioning.md` (version page, changelog index, "Current version" lines
    here and in `README.md`, `package.json`, Android `versionName`/`versionCode`
    in `android/app/build.gradle`).
 

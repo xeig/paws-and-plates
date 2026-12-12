@@ -56,4 +56,6 @@ Store): listing text, privacy policy, data-safety answers and the art.
       Families policy work is done (see `listing.md`).
 - [ ] Internal testing track first, then closed testing (new personal
       accounts need 12 testers for 14 days), then production.
-- [ ] Tag the release `vX.Y.Z` and note it in `docs/releases/changelog.md`.
+- [ ] Release name and **What's new** text: copy them from the version's page
+      in `docs/releases/versions/` into Play Console.
+- [ ] Tag the release `vX.Y.Z` and finish its page (see `docs/releases/versioning.md`).

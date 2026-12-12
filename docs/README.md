@@ -9,7 +9,8 @@
 | **planning/** | [features.md](planning/features.md) | Every feature and its status, grouped by milestone (the roadmap) |
 | | [decisions.md](planning/decisions.md) | Decided and open design/tech questions |
 | | [monetisation.md](planning/monetisation.md) | Rewarded ads + Supporter Pack plan, tech, store work, build order |
-| **releases/** | [changelog.md](releases/changelog.md) | What changed in each version |
+| **releases/** | [changelog.md](releases/changelog.md) | Index of versions: date, release name, versionCode, store status |
+| | [versions/](releases/versions/) | One page per version: changes, release name, Play Store "What's new" notes |
 | | [versioning.md](releases/versioning.md) | Version rules and release steps |
 | **tech/** | [architecture.md](tech/architecture.md) | Tech stack, code structure, save format, commands |
 | **store/** | [README.md](store/README.md) | Release checklist, listing text, privacy policy, data safety, screenshots, feature graphic |
@@ -17,7 +18,7 @@
 ## Where does a change go?
 | You changed… | Update |
 |---|---|
-| Anything in the game | `releases/changelog.md` (under Unreleased) |
+| Anything in the game | `releases/versions/unreleased.md` (and its store notes if players notice) |
 | A feature's progress | `planning/features.md` status |
 | How the game plays | the matching `design/` page |
 | A decision | `planning/decisions.md` |

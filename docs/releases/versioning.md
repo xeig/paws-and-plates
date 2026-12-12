@@ -21,16 +21,17 @@ The game uses **semantic versioning**: `MAJOR.MINOR.PATCH`.
 | `1.0.0` | Milestone 6 — store release |
 
 A milestone version may ship with items still marked 🧪 (built, waiting for a
-real-device test). The changelog entry must say so.
+real-device test). The version's page must say so.
 
 Since 0.6.0 saves are versioned and migrated (see
 [architecture](../tech/architecture.md#save-data)), so a save-shape change
 bumps `SAVE_VERSION` and adds a migration instead of wiping progress. Only a
-change that truly can't be migrated needs "⚠ save data reset" in the
-changelog (and a MAJOR bump after 1.0).
+change that truly can't be migrated needs "⚠ save data reset" on the
+version's page and in its store notes (and a MAJOR bump after 1.0).
 
 ## Where the version lives
-- `docs/releases/changelog.md` — the release heading (source of truth)
+- `docs/releases/versions/x.y.z.md` — the version's page (source of truth),
+  listed in `docs/releases/changelog.md`
 - `CLAUDE.md` and `README.md` — the "Current version" line
 - `package.json` → `version` (once the project is set up)
 - Android `versionName` / `versionCode` and iOS `CFBundleShortVersionString` /
@@ -40,9 +41,15 @@ changelog (and a MAJOR bump after 1.0).
 All places must show the same version.
 
 ## Releasing a version
-1. Move entries from `## [Unreleased]` to a new `## [x.y.z] - YYYY-MM-DD` heading.
-2. Update `package.json` (and native project versions once they exist), and the
+1. Rename `docs/releases/versions/unreleased.md` to `x.y.z.md`: set the
+   title, date, versionCode, git tag and store status, and check the release
+   name and **What's new** text (max 500 characters; players see it).
+2. Start a fresh `unreleased.md` (copy the layout, pick the next release
+   name) and update the table in `docs/releases/changelog.md`.
+3. Update `package.json` (and native project versions once they exist), and the
    "Current version" line in `CLAUDE.md` and `README.md`.
-3. Fill the **Version** column for the shipped features in
+4. Fill the **Version** column for the shipped features in
    `docs/planning/features.md`.
-4. If the project is in git: commit, then tag `vx.y.z`.
+5. Commit, then tag `vx.y.z`.
+6. In Play Console use the page's release name (`0.7.0 (8) Tip Jar` style)
+   and paste its **What's new** block.

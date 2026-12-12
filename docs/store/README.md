@@ -27,9 +27,12 @@ Store): listing text, privacy policy, data-safety answers and the art.
   (from `pet-cafe-tycoon/`, or `python scripts/make_store_art.py` from the workspace).
 
 ## Release checklist
-- [ ] Monetisation decided (see `docs/planning/decisions.md`). Today the game is
-      free with no ads or in-app purchases. Adding either changes the listing,
-      the privacy policy and the data-safety answers.
+- [x] Monetisation decided: rewarded ads + Supporter Pack, planned for 0.7.0
+      (`docs/planning/monetisation.md`). Until 0.7.0 ships, the store docs
+      describe the free build with no ads or purchases.
+- [ ] For 0.7.0: AdMob account and ad units, UMP consent message,
+      `app-ads.txt`, merchant profile, `supporter_pack` product, license
+      testers; then update the privacy policy, data safety and listing.
 - [ ] Play Console developer account created (owner).
 - [ ] Privacy policy hosted at a public URL (e.g. GitHub Pages from
       `privacy-policy.html`) and the contact email filled in.

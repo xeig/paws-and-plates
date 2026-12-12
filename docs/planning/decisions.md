@@ -23,12 +23,13 @@ design or tech page.
 | 2026-12-12 | Save versioning with migrations (`SAVE_VERSION`), keys stay `.v1` | Updates must not wipe progress; newer or broken saves are backed up, not deleted | Built (0.6.0) |
 | 2026-12-12 | Meta currency (pawprints) for perks and themes | Gives a reason to start another run; small permanent boosts | Built (0.6.0) |
 | 2026-12-12 | UI buttons from the sushi kit; panels stay drawn | Buttons fit the cartoon look; the kit's panels have a Japanese roof | Built (0.6.0) |
+| 2026-12-12 | Monetisation: optional rewarded ads (3 placements) + one-time Supporter Pack; free download, no forced ads | Fits a cozy game; ads stay a small opt-in bonus; the pack gives the same bonuses without ads plus cosmetics. Plan: `monetisation.md` | Planned (0.7.0) |
+| 2026-12-12 | Plugins: `@capacitor-community/admob` + `@capgo/native-purchases` | Both support Capacitor 9; Play Billing directly, no backend. RevenueCat is the fallback | Planned |
 | 2026-12-12 | Git repo is `pet-cafe-tycoon/` only | Owner's choice: each game in the workspace gets its own repo. `../assets/` and `../scripts/` stay outside version control; the exported art is committed so the game builds alone | Accepted |
 
 ## Open
 | Question | Options | Notes |
 |---|---|---|
-| Monetisation | Pay once · free with optional ads · none for now | Undecided. Store docs assume free, no ads, no purchases; `docs/store/data-safety.md` lists what changes if ads or purchases are added |
 | Launch platforms | Android first, iOS later · both at launch | iOS needs a Mac or cloud build |
 
 ### Name candidates (2026-12-12, Paws & Plates chosen)

@@ -83,10 +83,26 @@ order. The **Version** column is the release a feature shipped in (see
 | Balance bot as a repo script | ✅ | 0.6.0 | `npm run balance` |
 | Save-data versioning and migrations | ✅ | 0.6.0 | Old saves upgrade instead of resetting |
 
+## Milestone 5.6 — Monetisation (0.7.0)
+Plan: [monetisation.md](monetisation.md).
+
+| Feature | Status | Version | Notes |
+|---|---|---|---|
+| `monetise.js` layer with a fake web provider | 📋 | — | Lets the whole flow be built and checked in the browser |
+| R1 Bonus tips (Report, +50% of day coins) | 📋 | — | Once per day; tune with the bot |
+| R2 Rent help (covers up to 50% of rent) | 📋 | — | Once per run |
+| R3 Double pawprints (run end) | 📋 | — | Once per run |
+| Supporter Pack (`supporter_pack`, ~US$2.99) | 📋 | — | Rewards without ads, Golden Hour theme, badge, +30 pawprints |
+| Restore purchases + start-up ownership check | 📋 | — | |
+| Balance bot `--rewards` flag | 📋 | — | |
+| AdMob plugin, test ids, UMP consent, privacy options | 📋 | — | `@capacitor-community/admob` 9.x |
+| Play Billing plugin | 📋 | — | `@capgo/native-purchases` 9.x; testable only on a Play test track |
+| Store docs for ads and purchases | 📋 | — | Privacy policy, data safety, listing, app-ads.txt |
+
 ## Milestone 6 — Release
 | Feature | Status | Version | Notes |
 |---|---|---|---|
 | Store listing and screenshots | ✅ | 0.6.0 | `docs/store/`: listing, privacy policy, data safety, 6 screenshots, feature graphic |
-| Monetisation decision | 📋 | — | Open; free with no ads for now |
+| Monetisation decision | ✅ | — | Rewarded ads + one-time Supporter Pack; plan in `monetisation.md` |
 | Play Store internal test | 📋 | — | |
 | iOS build | 📋 | — | Needs a Mac or cloud build |

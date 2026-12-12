@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning rules: [versioning.md](versioning.md).
 
 ## [Unreleased]
+### Added
+- Monetisation plan (`docs/planning/monetisation.md`): optional rewarded ads for small bonuses and a one-time
+  Supporter Pack. Planned for 0.7.0; nothing is built yet.
+
 ### Changed
 - App id is now `com.chincai.pawandplate` (was `com.chincai.petcafe.tycoon`) to match the new name. A test build
   already on a phone installs as a separate app; uninstall the old one.

@@ -8,6 +8,7 @@
 | | [assets.md](design/assets.md) | Art mapping, missing art, optimisation, licensing |
 | **planning/** | [features.md](planning/features.md) | Every feature and its status, grouped by milestone (the roadmap) |
 | | [decisions.md](planning/decisions.md) | Decided and open design/tech questions |
+| | [monetisation.md](planning/monetisation.md) | Rewarded ads + Supporter Pack plan, tech, store work, build order |
 | **releases/** | [changelog.md](releases/changelog.md) | What changed in each version |
 | | [versioning.md](releases/versioning.md) | Version rules and release steps |
 | **tech/** | [architecture.md](tech/architecture.md) | Tech stack, code structure, save format, commands |

@@ -26,7 +26,7 @@ brainstorm/
     └── docs/
         ├── README.md          Docs index + "where does a change go?"
         ├── design/            overview, pets, mobile-ux, assets
-        ├── planning/          features (roadmap + status), decisions
+        ├── planning/          features (roadmap + status), decisions, monetisation plan
         ├── releases/          changelog, versioning
         ├── store/             store listing, privacy policy, data safety, screenshots
         └── tech/              architecture

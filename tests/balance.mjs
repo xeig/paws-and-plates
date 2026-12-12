@@ -6,8 +6,11 @@
 // Each action is a sensible one: serve a waiting guest whose dish is on the
 // tray, else cook the most urgent missing dish, else wake a cat / grab an egg.
 // Real players make mistakes a bot does not, so treat the bot as optimistic.
+//
+// --rewards: the player takes every optional reward (bonus tips, rent help,
+// double pawprints), as if they watched every ad or own the Supporter Pack.
 import DaySim from '../src/sim/DaySim.js';
-import { newRun, settleDay, awardPawprints } from '../src/sim/rules.js';
+import { newRun, settleDay, awardPawprints, applyBonusTips, applyRentHelp, applyDoublePaw } from '../src/sim/rules.js';
 import { FOODS, FOOD_ORDER } from '../src/data/foods.js';
 import { UPGRADES, STAFF, DECOR } from '../src/data/shop.js';
 import { PETS } from '../src/data/pets.js';
@@ -19,6 +22,7 @@ const args = Object.fromEntries(process.argv.slice(2).join(' ').split('--').filt
 const RUNS = Number(args.runs?.[0] || 12);
 const SKILLS = (args.skills || ['0.15', '0.25', '0.35']).map(Number);
 const MODE = args.mode?.[0] || 'classic';
+const REWARDS = 'rewards' in args;
 
 function mulberry32(seed) {
   return () => {
@@ -122,23 +126,33 @@ function playRun(seed, skill) {
   const rng = mulberry32(seed);
   const meta = freshMeta();
   const run = newRun(MODE, meta);
-  let served = 0, angry = 0, combo = 0, goals = 0;
+  let served = 0, angry = 0, combo = 0, goals = 0, bonus = 0, helped = 0;
   for (;;) {
     const st = playDay(run, meta, rng, skill);
     served += st.served;
     angry += st.angry;
     combo = Math.max(combo, st.bestCombo);
     goals += st.goalCoins;
-    const r = settleDay(run, meta);
-    if (r.outcome === 'lose') return { won: false, day: r.day, coins: run.coins, served, angry, combo, goals, paw: awardPawprints(run, meta, false), pets: Object.keys(meta.discovered).length };
-    if (r.outcome === 'win') return { won: true, day: r.day, coins: run.coins, served, angry, combo, goals, paw: awardPawprints(run, meta, true), pets: Object.keys(meta.discovered).length };
+    let r = settleDay(run, meta);
+    if (REWARDS && r.outcome === 'lose') {
+      const h = applyRentHelp(run, meta, r.rent);
+      if (h) { r = h; helped++; }
+    }
+    if (REWARDS && r.outcome !== 'lose') bonus += applyBonusTips(run, st, r.day);
+    const end = (won) => {
+      let paw = awardPawprints(run, meta, won);
+      if (REWARDS) paw += applyDoublePaw(run, meta, paw);
+      return { won, day: r.day, coins: run.coins, served, angry, combo, goals, bonus, helped, paw, pets: Object.keys(meta.discovered).length };
+    };
+    if (r.outcome === 'lose') return end(false);
+    if (r.outcome === 'win') return end(true);
     shop(run);
   }
 }
 
 const pad = (s, n) => String(s).padStart(n);
-console.log(`Balance bot · mode ${MODE} · ${RUNS} runs per skill level · ${PETS.length} pets`);
-console.log('skill  taps/s  win%  lost-on-day(avg)  coins-left(avg win)  angry/day  best-combo  goal-coins  pawprints');
+console.log(`Balance bot · mode ${MODE}${REWARDS ? ' · takes every reward' : ''} · ${RUNS} runs per skill level · ${PETS.length} pets`);
+console.log('skill  taps/s  win%  lost-on-day(avg)  coins-left(avg win)  angry/day  best-combo  goal-coins  pawprints' + (REWARDS ? '  bonus-tips  rent-helped' : ''));
 for (const skill of SKILLS) {
   const res = [];
   for (let i = 0; i < RUNS; i++) res.push(playRun(1000 + i * 7919, skill));
@@ -150,5 +164,6 @@ for (const skill of SKILLS) {
     pad(losses.length ? avg(losses, (r) => r.day).toFixed(1) : '-', 17), pad(wins.length ? Math.round(avg(wins, (r) => r.coins)) : '-', 20),
     pad(avg(res, (r) => r.angry / r.day).toFixed(1), 10), pad(avg(res, (r) => r.combo).toFixed(1), 11),
     pad(Math.round(avg(res, (r) => r.goals)), 11), pad(Math.round(avg(res, (r) => r.paw)), 10),
+    ...(REWARDS ? [pad(Math.round(avg(res, (r) => r.bonus)), 11), pad(`${Math.round((res.filter((r) => r.helped).length / RUNS) * 100)}%`, 12)] : []),
   ].join(' '));
 }

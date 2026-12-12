@@ -7,6 +7,8 @@ import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
 import { makeRoomTextures } from '../art.js';
 import { text, ink, panel, button, fit, floatText } from '../ui.js';
+import { openSupporter } from '../supporterUI.js';
+import { store } from '../systems/monetise.js';
 
 const TABS = ['Perks', 'Themes'];
 const ROW_H = 170;
@@ -60,6 +62,10 @@ export default class PerksScene extends Phaser.Scene {
       const t = THEMES[id];
       const owned = m.themes.includes(id);
       const active = m.theme === id;
+      if (t.supporter && !owned) {
+        if (!store.available()) return { swatch: t, name: t.name, desc: 'Comes with the Supporter Pack.', status: 'Soon' };
+        return { swatch: t, name: t.name, desc: 'Comes with the Supporter Pack.', get: () => openSupporter(this, () => this.scene.restart()) };
+      }
       return {
         swatch: t, name: t.name, desc: active ? 'Your café looks like this now.' : owned ? 'Tap Use to switch.' : 'A new look for your café.',
         cost: owned ? null : t.cost, status: active ? 'In use' : null,
@@ -82,6 +88,7 @@ export default class PerksScene extends Phaser.Scene {
     items.push(ink(this, 180, y + 2, row.desc, 33, { ox: 0, oy: 0, bold: false, wrap: 560, align: 'left', lineSpacing: 0 }));
     if (row.status) items.push(ink(this, 905, y, row.status, 36, { color: '#3f7f32' }));
     else if (row.use) items.push(button(this, 905, y, 220, 104, 'Use', row.use, { size: 40, color: C.blueHex }));
+    else if (row.get) items.push(button(this, 905, y, 220, 104, 'See', row.get, { size: 40, color: C.goldHex, icon: 'heart' }));
     else {
       const b = button(this, 905, y, 220, 104, `${row.cost}`, () => this.buy(row, b), { icon: 'paw', size: 40 });
       b.setEnabled(this.meta.pawprints >= row.cost);

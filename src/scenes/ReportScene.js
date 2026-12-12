@@ -1,11 +1,12 @@
 // End-of-day journal: results, new pets, rent. Saves the run.
 import Phaser from 'phaser';
 import { W, H, C } from '../config.js';
-import { settleDay } from '../sim/rules.js';
+import { settleDay, bonusTipsAmount, applyBonusTips, rentHelpAmount, applyRentHelp } from '../sim/rules.js';
 import { state, saveRun, saveMeta } from '../systems/state.js';
 import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
-import { ink, button, fit } from '../ui.js';
+import { ink, button, fit, floatText } from '../ui.js';
+import { claimReward, rewardAvailable, isSupporter } from '../systems/monetise.js';
 
 export default class ReportScene extends Phaser.Scene {
   constructor() {
@@ -21,11 +22,13 @@ export default class ReportScene extends Phaser.Scene {
     const run = state.run;
     const s = this.stats;
     const day = run.day;
+    this.busy = false;
 
     // --- rent (applied once, right here, then saved) ---
-    const { outcome, rentLine } = settleDay(run, state.meta);
+    const { outcome, rentLine, rent } = settleDay(run, state.meta);
     this.endDay = day;
     this.outcome = outcome;
+    this.rent = rent;
     if (outcome !== 'lose') saveRun();
     saveMeta();
 
@@ -85,19 +88,79 @@ export default class ReportScene extends Phaser.Scene {
 
     this.add.image(W / 2, y, 'ui_divider').setDisplaySize(700, 50).setTint(0x4a2e1c);
     y += 60;
-    ink(this, W / 2, y, `Coins: ${run.coins}`, 52);
+    this.coinsText = ink(this, W / 2, y, `Coins: ${run.coins}`, 52);
     y += 70;
-    ink(this, W / 2, y, rentLine, 38, { color: outcome === 'lose' ? '#a8321f' : C.ink, wrap: 820 });
+    this.rentText = ink(this, W / 2, y, rentLine, 38, { color: outcome === 'lose' ? '#a8321f' : C.ink, wrap: 820 });
 
-    if (outcome === 'next') {
-      audio.play('discover');
-      button(this, 290, 1720, 400, 150, 'Shop', () => this.go('Shop'), { color: C.blueHex, icon: 'icon_chest' });
-      button(this, 790, 1720, 400, 150, 'Next day', () => this.go('Cafe'));
-    } else {
+    if (outcome === 'next') audio.play('discover');
+    else {
       audio.play(outcome === 'win' ? 'fanfare' : 'fail');
       buzz('heavy');
-      button(this, W / 2, 1720, 600, 150, 'Continue', () => this.go('End', { result: outcome }));
     }
+    this.actions = this.add.container(0, 0);
+    this.drawActions();
+  }
+
+  // Bottom of the page: the optional reward (R1 bonus tips, or R2 rent help
+  // when the rent can't be paid) and the way on.
+  drawActions() {
+    const run = state.run;
+    this.actions.removeAll(true);
+    const add = (o) => this.actions.add(o);
+    const BY = 1790;
+    if (this.outcome === 'lose') {
+      const help = rentHelpAmount(run, this.rent);
+      if (help && rewardAvailable('rent_help')) add(this.rewardButton('rent_help', `Rent help +${help}`, () => this.takeRentHelp()));
+      add(button(this, W / 2, BY, 600, 140, 'Continue', () => this.go('End', { result: this.outcome }), { color: help ? C.redHex : C.greenHex }));
+      return;
+    }
+    const tips = bonusTipsAmount(run, this.stats, this.endDay);
+    if (tips && state.meta.tutorialDone && rewardAvailable('bonus_tips')) {
+      add(this.rewardButton('bonus_tips', `Bonus tips +${tips}`, () => this.takeBonusTips()));
+    }
+    if (this.outcome === 'next') {
+      add(button(this, 290, BY, 400, 140, 'Shop', () => this.go('Shop'), { color: C.blueHex, icon: 'icon_chest' }));
+      add(button(this, 790, BY, 400, 140, 'Next day', () => this.go('Cafe')));
+    } else add(button(this, W / 2, BY, 600, 140, 'Continue', () => this.go('End', { result: this.outcome })));
+  }
+
+  rewardButton(placement, label, onEarned) {
+    const icon = isSupporter() ? 'paw' : 'ad_play';
+    const b = button(this, W / 2, 1630, 760, 130, label, async () => {
+      if (this.busy) return;
+      this.busy = true;
+      b.setEnabled(false);
+      const ok = await claimReward(placement);
+      this.busy = false;
+      if (!this.sys.isActive()) return;
+      if (ok) onEarned();
+      else b.setEnabled(true);
+    }, { color: C.goldHex, icon, size: 46 });
+    return b;
+  }
+
+  takeBonusTips() {
+    const n = applyBonusTips(state.run, this.stats, this.endDay);
+    saveRun();
+    audio.play('coin');
+    buzz('medium');
+    this.coinsText.setText(`Coins: ${state.run.coins}`);
+    floatText(this, W / 2, 1600, `+${n} coins`, C.gold, 60);
+    this.drawActions();
+  }
+
+  takeRentHelp() {
+    const r = applyRentHelp(state.run, state.meta, this.rent);
+    if (!r) return;
+    this.outcome = r.outcome;
+    saveRun();
+    saveMeta();
+    audio.play(r.outcome === 'win' ? 'fanfare' : 'buy');
+    buzz('medium');
+    this.coinsText.setText(`Coins: ${state.run.coins}`);
+    this.rentText.setText(`${r.rentLine} (rent help +${r.help})`).setColor(C.ink);
+    floatText(this, W / 2, 1600, `+${r.help} coins`, C.gold, 60);
+    this.drawActions();
   }
 
   go(scene, data) {

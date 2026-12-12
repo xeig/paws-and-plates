@@ -27,19 +27,23 @@ pet-cafe-tycoon/
     ├── config.js         sizes, layout positions, timing constants
     ├── ui.js             text, panel, 3-sliced kit button (MIN_TOUCH), floatText, fit
     ├── settingsUI.js     sound / music / vibration icon toggles
+    ├── supporterUI.js    Supporter Pack dialog (buy, restore) and the menu badge
     ├── sim/              game rules, no Phaser (also run by the balance bot in Node)
-    │   ├── rules.js      new run, modes, rent / settle day, multipliers, pawprints, SAVE_VERSION
+    │   ├── rules.js      new run, modes, rent / settle day, multipliers, pawprints,
+    │   │                 optional rewards, supporter grant / revoke, SAVE_VERSION
     │   ├── DaySim.js     one café day: guests, cooking + queues, tray, quirks, combos;
     │   │                 emits events ('seat', 'cooked', 'pay', 'goalDone'…) for the view
     │   └── goals.js      daily goals
     ├── data/
     │   ├── foods.js      menu dishes
     │   ├── pets.js       50 pets, quirks, trait text
-    │   ├── perks.js      perks, café themes, pawprint rewards
+    │   ├── perks.js      perks, café themes, pawprint rewards, REWARDS, SUPPORTER
     │   ├── tips.js       first-time quirk tips
     │   └── shop.js       upgrades, staff, decor, sets, rent
     ├── systems/
     │   ├── state.js      run + meta state, localStorage save/load, migrations
+    │   ├── monetise.js   rewarded ads + Supporter Pack: the only code that talks to
+    │   │                 ad / billing providers (fake one in dev, none in release for now)
     │   ├── audio.js      synthesised sound effects and music
     │   ├── haptics.js    native haptics / navigator.vibrate
     │   └── lifecycle.js  background pause, Android back button
@@ -56,23 +60,25 @@ pet-cafe-tycoon/
         │   └── fx.js         hearts, sparkles, puffs, steam, flying dishes
         ├── PerksScene.js   spend pawprints on perks and themes
         ├── PauseScene.js   overlay over the café
-        ├── ReportScene.js  day results, rent, saves the run
+        ├── ReportScene.js  day results, rent, bonus tips / rent help, saves the run
         ├── ShopScene.js    4 tabs of purchases
         ├── AlbumScene.js   50 cards, set medals, pet details
-        └── EndScene.js     win / lose
+        └── EndScene.js     win / lose, double pawprints
 ```
 
 ## Save data
 `localStorage` (kept by the Android WebView until the app's data is cleared):
 - `petcafe.run.v1`: the current run (day, coins, reputation, upgrades, menu,
-  staff, decor, mode flags, totals, pawprints already awarded). Saved after
+  staff, decor, mode flags, totals, pawprints already awarded, optional
+  rewards used). Saved after
   each Day Report and each purchase. Quitting mid-day reloads the last save.
 - `petcafe.meta.v1`: permanent progress (discovered pets, tutorial done,
   endless unlocked, wins, best day, settings, pawprints, perks, themes, quirk
-  tips seen).
+  tips seen, Supporter Pack owned). The supporter flag mirrors the store: it
+  is re-checked at start-up, so a reinstall restores it and a refund removes it.
 
 Both carry a version number `v` (`SAVE_VERSION` in `src/sim/rules.js`, now
-**2**). The key names never change. On load, `state.js` runs the migrations
+**3**; v3 added `run.rewards` and `meta.supporter`). The key names never change. On load, `state.js` runs the migrations
 (`RUN_MIGRATIONS`, `META_MIGRATIONS`) one version at a time, so old saves
 upgrade instead of resetting. A save from a *newer* version is copied to
 `<key>.newer-backup` first; one that can't be read goes to
@@ -80,6 +86,21 @@ upgrade instead of resetting. A save from a *newer* version is copied to
 
 **Changing the save shape:** bump `SAVE_VERSION`, add a migration step for
 the old version to both tables if needed, and note it in the changelog.
+
+## Monetisation providers
+`src/systems/monetise.js` picks a provider:
+- **Dev server (`npm run dev`):** a fake one. A 3-second "TEST AD" overlay
+  (✕ closes it with no reward) and a "TEST PURCHASE" dialog; ownership is
+  kept in localStorage (`pawsplates.fake-store`). Console helpers:
+  `__monetise.fake.fill = false` (no ad available), `__monetise.fake.refund()`
+  then `__monetise.store.sync()`.
+- **Release builds:** none yet. No reward buttons, no Support button, so the
+  store docs (no ads, no purchases) stay true. AdMob and Play Billing come
+  in plan steps 2 and 3 (`docs/planning/monetisation.md`).
+
+The game only calls `claimReward()`, `rewardAvailable()`, `isSupporter()`
+and `store.*`; rules for each reward are pure functions in `src/sim/rules.js`
+so the balance bot uses them too (`npm run balance -- --rewards`).
 
 ## Commands (run in `pet-cafe-tycoon/`)
 | Command | What it does |

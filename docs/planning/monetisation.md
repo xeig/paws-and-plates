@@ -1,6 +1,6 @@
 # Monetisation plan: rewarded ads + Supporter Pack
 
-Status: **planned** (decided 2026-12-12, not built). Target version: **0.7.0**.
+Status: **step 1 built** (web, fake provider); steps 2–5 to do. Target version: **0.7.0**.
 
 ## Principles
 - **Free to download and fully playable without paying or watching ads.**
@@ -17,31 +17,30 @@ Status: **planned** (decided 2026-12-12, not built). Target version: **0.7.0**.
 ## Rewarded ad placements
 | # | Where | Button | Reward | Limit |
 |---|---|---|---|---|
-| R1 | Day Report | "Bonus tips 🎬" | +50% of the day's dish and tip coins (not goal coins) | Once per day |
-| R2 | Rent can't be paid (Classic / Endless) | "Rent help 🎬" | Covers the shortfall, up to 50% of that week's rent. The run continues | Once per run |
-| R3 | Run end (win or game over) | "Double pawprints 🎬" | Pawprints earned this run ×2 | Once per run |
+| R1 | Day Report, from day 2 | "Bonus tips +N" | +15% of the day's dish and tip coins (not goal coins) | Once per day |
+| R2 | Rent can't be paid (Classic / Endless) | "Rent help +N" | Covers the shortfall, up to 50% of that week's rent. The run continues | Once per run |
+| R3 | Run end (win or game over) | "Double pawprints +N" | Pawprints earned this run ×2 | Once per run |
 
 - A button only shows when an ad is loaded. If no ad is available (offline,
   no fill), it is hidden; there is no error message.
 - The reward is given only when the ad network reports it was earned. Closing
   the ad early gives nothing.
 - Music and sound pause while the ad plays and resume after.
-- The 50% in R1 and R2 is a starting value, tuned with the balance bot (below).
+- R1 started at +50% and was cut to +15% after the balance bot (below).
+- Buttons show a small "ad" icon; for supporters a paw icon, and the reward is given at once.
 
 ## Supporter Pack (one-time purchase)
 - Product id: `supporter_pack` (non-consumable). Suggested price **US$2.99**,
   with Google's local price tiers.
 - What it gives:
-  1. **R1–R3 without ads.** The buttons say "Claim" instead of 🎬, with the same
-     limits.
+  1. **R1–R3 without ads**, with the same limits.
   2. **Golden Hour café theme**, only in the pack. It is drawn in code like
      the other themes.
-  3. **A supporter badge** (gold paw) on the menu, and a thank-you line in the
-     Report.
+  3. **A supporter badge** (gold paw "Supporter" button) on the menu.
   4. **+30 pawprints**, once.
-- Bought from a "Supporter Pack" button on the Menu and in Perks → Themes,
-  where Golden Hour shows a lock.
-- **Restore purchases** button in Settings. The game also checks ownership
+- Bought from the "Support" button in the Menu's top bar, or "See" on the
+  Golden Hour row in Perks → Themes.
+- **Restore purchase** button in the Supporter Pack dialog. The game also checks ownership
   with Google Play at start-up, so a reinstall gets the pack back.
 - The pack is remembered in `meta.supporter` (save migration to
   `SAVE_VERSION = 3`). Google Play is the source of truth. If Play says the
@@ -76,13 +75,16 @@ shop.restore()                // Promise<void>
 Add `--rewards` to `npm run balance`, so the bot takes R1 and R2 every time
 they're offered. Targets:
 
-| Skill | Without rewards (today) | With rewards (target) |
-|---|---|---|
-| 0.15 (slow) | Loses ~day 17 | Survives longer; may still lose. A win under 50% is fine |
-| 0.25 (average) | Wins 100% | Wins 100%, coins left under about +40% |
-| 0.35 (good) | Wins ~92% | No more than 100% |
+Results (12 runs per skill, Classic):
 
-If rewards make Classic too easy, lower R1 to +30% before changing rent.
+| Skill | No rewards | R1 +50% | R1 +15% (chosen) |
+|---|---|---|---|
+| 0.15 (slow) | Loses ~day 17.5 | **Wins 100%** (too easy) | Loses ~day 26 (week 4); rent help used in every run |
+| 0.25 (average) | Wins 100%, 2,284 spare | Wins 100%, 12,524 spare | Wins 100%, ~4,900 spare |
+| 0.35 (good) | Wins 92%, 3,874 spare | Wins 100%, 15,308 spare | Wins 100%, ~7,300 spare |
+
+Spare coins grow more than the bonus itself because extra coins buy
+upgrades earlier. Relaxed, slow, all rewards: wins 100% (as without).
 
 ## Store, legal and account work
 | Task | Who |
@@ -102,9 +104,10 @@ Google Play Billing only works on an app uploaded to a Play test track. The
 Supporter Pack can only be tested on a phone after the first internal-test upload.
 
 ## Build order
-1. **0.7.0-a, web only:** `monetise.js` with the fake provider, R1–R3 buttons,
+1. ✅ **0.7.0-a, web only:** `monetise.js` with the fake provider, R1–R3 buttons,
    Supporter Pack screen, Golden Hour theme, `SAVE_VERSION = 3`, the bot
-   `--rewards` flag and the balance pass. Can all be checked in the browser.
+   `--rewards` flag and the balance pass. The fake provider runs only on the
+   dev server; release builds have no provider until step 2.
 2. **0.7.0-b, ads:** AdMob plugin with test ids, UMP consent and the privacy
    options button. Test on a phone.
 3. **0.7.0-c, purchases:** native-purchases plugin, buy and restore. Test on

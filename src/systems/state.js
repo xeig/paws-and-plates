@@ -26,15 +26,19 @@ function defaultMeta() {
     theme: 'mint',
     themes: ['mint'],
     seenQuirks: {},
+    supporter: false, // Supporter Pack owned (synced with Google Play at start)
+    supporterPaw: false, // its one-time pawprints were given
   };
 }
 
 // MIGRATIONS[n] upgrades a save from version n to n + 1.
 const RUN_MIGRATIONS = {
   1: (r) => ({ ...r, relaxed: false, rentsPaid: Math.floor((r.day - 1) / 7), awarded: { days: 0, rents: 0, win: false } }),
+  2: (r) => ({ ...r, rewards: { tipsDay: 0, rentHelp: false, pawDouble: false } }),
 };
 const META_MIGRATIONS = {
   1: (m) => ({ ...m, pawprints: 0, perks: {}, theme: 'mint', themes: ['mint'], seenQuirks: {} }),
+  2: (m) => ({ ...m, supporter: false, supporterPaw: false }),
 };
 
 function migrate(data, migrations, key) {

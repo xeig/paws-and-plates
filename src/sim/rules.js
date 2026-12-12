@@ -3,10 +3,10 @@
 import { STARTER_MENU, FOODS } from '../data/foods.js';
 import { UPGRADES, SET_ORDER, SET_BONUS, DECOR_PATIENCE, rentForWeek } from '../data/shop.js';
 import { PETS } from '../data/pets.js';
-import { PAW } from '../data/perks.js';
+import { PAW, REWARDS, SUPPORTER } from '../data/perks.js';
 import { START_COINS, DAYS_PER_WEEK, RUN_WEEKS } from '../config.js';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export const has = (run, list, id) => !!run && run[list].includes(id);
 export const perk = (meta, id) => meta?.perks?.[id] || 0;
@@ -40,6 +40,7 @@ export function newRun(mode = 'classic', meta = null) {
     totalEarned: 0,
     rentsPaid: 0,
     awarded: { days: 0, rents: 0, win: false },
+    rewards: { tipsDay: 0, rentHelp: false, pawDouble: false },
   };
   if (perk(meta, 'milk')) run.menu.push('milk');
   return run;
@@ -139,4 +140,61 @@ export function awardPawprints(run, meta, won) {
   a.rents = run.rentsPaid;
   meta.pawprints = (meta.pawprints || 0) + Math.max(0, paw);
   return Math.max(0, paw);
+}
+
+// ------------------------------------------------------------------ rewards
+// Optional bonuses (rewarded ad, or free with the Supporter Pack). Each has
+// a "how much" function (0 = not offered) and an "apply" function.
+
+// R1: bonus tips on the Day Report. `day` is the day that just ended.
+export function bonusTipsAmount(run, stats, day) {
+  if (day < 2 || run.rewards.tipsDay === day) return 0;
+  return Math.round(REWARDS.bonusTips * Math.max(0, stats.earned - stats.goalCoins));
+}
+export function applyBonusTips(run, stats, day) {
+  const n = bonusTipsAmount(run, stats, day);
+  run.coins += n;
+  run.rewards.tipsDay = day;
+  return n;
+}
+
+// R2: rent help when the rent can't be paid. Call after settleDay() said
+// 'lose'; applyRentHelp() pays the shortfall and settles the day again.
+export function rentHelpAmount(run, rent) {
+  if (run.relaxed || run.rewards.rentHelp) return 0;
+  const short = rent - run.coins;
+  return short > 0 && short <= REWARDS.rentHelp * rent ? short : 0;
+}
+export function applyRentHelp(run, meta, rent) {
+  const n = rentHelpAmount(run, rent);
+  if (!n) return null;
+  run.coins += n;
+  run.rewards.rentHelp = true;
+  return { help: n, ...settleDay(run, meta) };
+}
+
+// R3: double the pawprints just awarded (`paw` from awardPawprints).
+export const canDoublePaw = (run, paw) => paw > 0 && !run.rewards.pawDouble;
+export function applyDoublePaw(run, meta, paw) {
+  if (!canDoublePaw(run, paw)) return 0;
+  const extra = paw * (REWARDS.pawMult - 1);
+  meta.pawprints += extra;
+  run.rewards.pawDouble = true;
+  return extra;
+}
+
+// ------------------------------------------------------------------ supporter pack
+// Google Play is the source of truth; these keep the save in step with it.
+export function grantSupporter(meta) {
+  meta.supporter = true;
+  if (!meta.themes.includes(SUPPORTER.theme)) meta.themes.push(SUPPORTER.theme);
+  if (!meta.supporterPaw) {
+    meta.supporterPaw = true;
+    meta.pawprints = (meta.pawprints || 0) + SUPPORTER.paw;
+  }
+}
+export function revokeSupporter(meta) {
+  meta.supporter = false;
+  meta.themes = meta.themes.filter((t) => t !== SUPPORTER.theme);
+  if (meta.theme === SUPPORTER.theme) meta.theme = 'mint';
 }

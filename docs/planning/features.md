@@ -88,13 +88,13 @@ Plan: [monetisation.md](monetisation.md).
 
 | Feature | Status | Version | Notes |
 |---|---|---|---|
-| `monetise.js` layer with a fake web provider | 📋 | — | Lets the whole flow be built and checked in the browser |
-| R1 Bonus tips (Report, +50% of day coins) | 📋 | — | Once per day; tune with the bot |
-| R2 Rent help (covers up to 50% of rent) | 📋 | — | Once per run |
-| R3 Double pawprints (run end) | 📋 | — | Once per run |
-| Supporter Pack (`supporter_pack`, ~US$2.99) | 📋 | — | Rewards without ads, Golden Hour theme, badge, +30 pawprints |
-| Restore purchases + start-up ownership check | 📋 | — | |
-| Balance bot `--rewards` flag | 📋 | — | |
+| `monetise.js` layer with a fake web provider | ✅ | 0.7.0 | Dev server only; release builds have no provider yet |
+| R1 Bonus tips (Report, +15% of day coins) | ✅ | 0.7.0 | Once per day from day 2; cut from +50% after the bot |
+| R2 Rent help (covers up to 50% of rent) | ✅ | 0.7.0 | Once per run |
+| R3 Double pawprints (run end) | ✅ | 0.7.0 | Once per run |
+| Supporter Pack (`supporter_pack`, ~US$2.99) | 🧪 | 0.7.0 | Rewards without ads, Golden Hour theme, badge, +30 pawprints. Works with the fake store; real billing in step 3 |
+| Restore purchases + start-up ownership check | 🧪 | 0.7.0 | Fake store: restore, refund removes theme and badge |
+| Balance bot `--rewards` flag | ✅ | 0.7.0 | |
 | AdMob plugin, test ids, UMP consent, privacy options | 📋 | — | `@capacitor-community/admob` 9.x |
 | Play Billing plugin | 📋 | — | `@capgo/native-purchases` 9.x; testable only on a Play test track |
 | Store docs for ads and purchases | 📋 | — | Privacy policy, data safety, listing, app-ads.txt |

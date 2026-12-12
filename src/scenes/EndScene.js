@@ -3,8 +3,11 @@ import Phaser from 'phaser';
 import { W, H, C } from '../config.js';
 import { PETS } from '../data/pets.js';
 import { state, clearRun, startRun, discoveredCount, saveMeta, saveRun } from '../systems/state.js';
-import { awardPawprints } from '../sim/rules.js';
-import { text, panel, button, fit } from '../ui.js';
+import { awardPawprints, canDoublePaw, applyDoublePaw } from '../sim/rules.js';
+import { text, panel, button, fit, floatText } from '../ui.js';
+import { claimReward, rewardAvailable, isSupporter } from '../systems/monetise.js';
+import { audio } from '../systems/audio.js';
+import { buzz } from '../systems/haptics.js';
 
 export default class EndScene extends Phaser.Scene {
   constructor() {
@@ -19,9 +22,10 @@ export default class EndScene extends Phaser.Scene {
   create() {
     const win = this.result === 'win';
     const run = state.run;
+    this.busy = false;
     this.add.image(0, 0, 'floor').setOrigin(0).setScale(1, 2);
     this.add.rectangle(0, 0, W, H, win ? 0x1e3a1b : 0x2a0f0a, 0.65).setOrigin(0);
-    panel(this, W / 2, 900, 980, 1300, 0x2e1c12, { border: C.goldHex });
+    panel(this, W / 2, 1000, 980, 1560, 0x2e1c12, { border: C.goldHex });
 
     text(this, W / 2, 360, win ? 'You saved the café!' : 'The café closed…', 72, win ? C.gold : C.red, { wrap: 900 });
     text(this, W / 2, 470, win ? 'Four weeks of rent, all paid.' : "You couldn't pay the rent.", 42, C.cream, { bold: false });
@@ -43,22 +47,41 @@ export default class EndScene extends Phaser.Scene {
       `Pets in album: ${discoveredCount()} / ${PETS.length}`,
     ];
     lines.forEach((l, i) => text(this, W / 2, 840 + i * 74, l, 44, C.cream));
-    text(this, W / 2, 1160, `+${paw} pawprints  (you have ${state.meta.pawprints})`, 44, C.gold);
-    text(this, W / 2, 1220, 'Spend them on Perks in the main menu.', 34, C.cream, { bold: false });
+    const pawText = text(this, W / 2, 1160, `+${paw} pawprints  (you have ${state.meta.pawprints})`, 44, C.gold);
+    // R3: double the pawprints (ad, or free for supporters)
+    if (canDoublePaw(run, paw) && rewardAvailable('double_paw')) {
+      const b = button(this, W / 2, 1265, 760, 120, `Double pawprints +${paw}`, async () => {
+        if (this.busy) return;
+        this.busy = true;
+        b.setEnabled(false);
+        const ok = await claimReward('double_paw');
+        this.busy = false;
+        if (!this.sys.isActive()) return;
+        if (!ok) return b.setEnabled(true);
+        const extra = applyDoublePaw(run, state.meta, paw);
+        saveMeta();
+        if (win) saveRun();
+        audio.play('buy');
+        buzz('medium');
+        pawText.setText(`+${paw + extra} pawprints  (you have ${state.meta.pawprints})`);
+        floatText(this, W / 2, 1200, `+${extra}`, C.gold, 60);
+        b.destroy();
+      }, { color: C.goldHex, icon: isSupporter() ? 'paw' : 'ad_play', size: 44 });
+    } else text(this, W / 2, 1230, 'Spend them on Perks in the main menu.', 34, C.cream, { bold: false });
 
     if (win) {
-      text(this, W / 2, 1300, 'Endless mode unlocked!', 46, C.gold);
-      button(this, W / 2, 1450, 760, 150, 'Keep going (Endless)', () => this.scene.start('Shop'), { size: 52 });
-      button(this, W / 2, 1620, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
+      text(this, W / 2, 1380, 'Endless mode unlocked!', 46, C.gold);
+      button(this, W / 2, 1520, 760, 150, 'Keep going (Endless)', () => this.scene.start('Shop'), { size: 52 });
+      button(this, W / 2, 1690, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
     } else {
       const mode = run.relaxed ? 'relaxed' : 'classic';
       clearRun();
-      text(this, W / 2, 1300, 'Your album and pawprints are kept.', 40, C.cream, { bold: false });
-      button(this, W / 2, 1450, 760, 150, 'Try again', () => {
+      text(this, W / 2, 1380, 'Your album and pawprints are kept.', 40, C.cream, { bold: false });
+      button(this, W / 2, 1520, 760, 150, 'Try again', () => {
         startRun(mode);
         this.scene.start('Cafe');
       }, { size: 56 });
-      button(this, W / 2, 1620, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
+      button(this, W / 2, 1690, 760, 140, 'Main menu', () => this.scene.start('Menu'), { color: C.blueHex });
     }
     this.cameras.main.fadeIn(400);
   }

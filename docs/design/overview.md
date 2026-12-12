@@ -87,7 +87,23 @@ every future café.
 | Bigger Room | Start with 5 tables instead of 4 | 20 |
 
 **Café themes** change the wallpaper and floor colours: Mint (free), Rose (6),
-Sunny (8), Night (10). Numbers live in `src/data/perks.js`.
+Sunny (8), Night (10). **Golden Hour** comes only with the Supporter Pack.
+Numbers live in `src/data/perks.js`.
+
+## Optional rewards and the Supporter Pack
+Three optional bonuses, each behind a "watch an ad" button (free with the
+Supporter Pack). The button only shows when an ad is ready. Plan and rules:
+[../planning/monetisation.md](../planning/monetisation.md).
+
+| Reward | Where | Effect | Limit |
+|---|---|---|---|
+| Bonus tips | Day Report, from day 2 | +15% of the day's dish and tip coins (not goal coins) | Once per day |
+| Rent help | Day Report, rent you can't pay (Classic / Endless) | Pays the shortfall if it is at most 50% of the rent | Once per run |
+| Double pawprints | End screen | Pawprints from this café ×2 | Once per run |
+
+**Supporter Pack** (one-time purchase): the three bonuses without ads, the
+Golden Hour theme, a gold "Supporter" badge on the menu and +30 pawprints
+once. Numbers: `REWARDS` and `SUPPORTER` in `src/data/perks.js`.
 
 ## Menu
 | Dish | Price | Cook | Unlock cost |
@@ -114,6 +130,12 @@ rules (`src/sim/`), 12 runs per speed, no perks (0.6.0):
 | Fast (≈1.75 taps/s) | Wins 92%, ~3,900 coins spare |
 | Average (≈1.25 taps/s) | Wins 100%, ~2,300 spare |
 | Slow (≈0.75 taps/s) | Loses around day 17–18 (week 3 rent); Relaxed lets them finish |
+
+With every optional reward taken (`npm run balance -- --rewards`, 0.7.0
+numbers): fast and average players win 100% with ~7,300 / ~4,900 coins
+spare; slow players still lose, but in week 4 (around day 26) instead of
+week 3. +50% bonus tips was tried first and let slow players win every run,
+so it was cut to +15%.
 
 Real players also misread orders and plan worse than a bot, so expect it to
 feel harder. Perks make later runs easier. Re-check with real playtests and

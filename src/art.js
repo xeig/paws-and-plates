@@ -138,6 +138,13 @@ export function makeTextures(scene, themeKey) {
   g.generateTexture('paw', 84, 80);
   g.clear();
 
+  // "Watch an ad" icon: a little screen with a play triangle
+  g.fillStyle(0x3b2416).fillRoundedRect(2, 6, 84, 64, 14);
+  g.fillStyle(0xfff6e3).fillRoundedRect(0, 2, 84, 64, 14);
+  g.fillStyle(0xe0573a).fillTriangle(32, 16, 32, 52, 60, 34);
+  g.generateTexture('ad_play', 88, 72);
+  g.clear();
+
   // Pause icon
   g.fillStyle(C.creamHex).fillRoundedRect(18, 12, 20, 66, 6).fillRoundedRect(52, 12, 20, 66, 6);
   g.generateTexture('pause_icon', 90, 90);

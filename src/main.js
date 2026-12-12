@@ -11,6 +11,7 @@ import EndScene from './scenes/EndScene.js';
 import PerksScene from './scenes/PerksScene.js';
 import { setupLifecycle } from './systems/lifecycle.js';
 import { audio } from './systems/audio.js';
+import { store } from './systems/monetise.js';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -30,6 +31,7 @@ const game = new Phaser.Game({
 window.addEventListener('pointerdown', () => audio.unlock(), { capture: true });
 
 setupLifecycle(game);
+store.sync(); // Supporter Pack: bring the save in step with the store (reinstalls, refunds)
 window.__game = game; // handy for debugging in the browser console
 
 // Store screenshots (dev server only): ?shot=menu|cafe|busy|report|album|perks

@@ -33,9 +33,8 @@ Store): listing text, privacy policy, data-safety answers and the art.
       ads (0.7.0). Purchases get added with the Supporter Pack (step 3).
 - [x] AdMob app created (not yet linked to a store; "No" at creation).
       App id is in `android/app/src/main/res/values/strings.xml`.
-- [ ] AdMob **rewarded** ad unit id into `.env.production` as
-      `VITE_ADMOB_REWARDED=...` (until then builds show Google's test ads),
-      and the GDPR consent message (Privacy & messaging).
+- [x] AdMob rewarded ad unit created; its id is in `.env.production`.
+- [ ] AdMob GDPR consent message (Privacy & messaging) published for the app.
 - [ ] After the Play listing is live: AdMob → App settings → link to the
       store listing (starts AdMob's app review; real ads are limited until then).
 - [ ] `app-ads.txt` on the developer website listed in Play Console (AdMob

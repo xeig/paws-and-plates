@@ -85,9 +85,11 @@ shop.restore()                // Promise<void>
   each show.
 - Report and End screens look for a loaded ad for 10 s after opening.
 - Ids: the real AdMob app id (`ca-app-pub-7347397887924841~6133530909`) is in
-  `android/.../values/strings.xml` (`admob_app_id`); the rewarded unit is Google's demo unit unless
-  `VITE_ADMOB_REWARDED` is set at build time. With the demo unit,
-  `isTesting` is on.
+  `android/.../values/strings.xml` (`admob_app_id`). The real rewarded unit
+  (`ca-app-pub-7347397887924841/4924070217`) is in `.env.production`
+  (`VITE_ADMOB_REWARDED`), so `npm run build` / `npm run cap:sync` use it.
+  `npm run cap:sync:testads` builds with Google's demo unit and `isTesting`
+  on: use it for APKs you install on your own phone.
 - **Never tap real ads on your own phone.** Use the demo ids, or add the phone
   as a test device in AdMob, until release.
 - The debug APK grew from 7.5 MB to 20.3 MB (debug builds aren't shrunk;

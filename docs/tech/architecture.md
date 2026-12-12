@@ -104,6 +104,10 @@ The game only calls `claimReward()`, `rewardAvailable()`, `isSupporter()`
 and `store.*`; rules for each reward are pure functions in `src/sim/rules.js`
 so the balance bot uses them too (`npm run balance -- --rewards`).
 
+Ad ids: AdMob app id in `android/app/src/main/res/values/strings.xml`;
+rewarded unit in `.env.production`. Builds for your own phone:
+`npm run cap:sync:testads` (Google's test ads).
+
 ## Commands (run in `pet-cafe-tycoon/`)
 | Command | What it does |
 |---|---|

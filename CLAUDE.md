@@ -34,7 +34,9 @@ brainstorm/
 
 ## Commands
 `npm run dev` (http://localhost:5173), `npm run build`, `npm run cap:sync`,
-`npm run cap:open`, `npm run balance`. Art: `python ../scripts/export_assets.py`,
+`npm run cap:open`, `npm run balance`. `npm run cap:sync:testads` builds the
+Android app with Google's test ads: use it for any APK installed on your own
+phone (never tap the real ads). Art: `python ../scripts/export_assets.py`,
 `python ../scripts/make_app_art.py`, `python ../scripts/make_store_art.py`.
 Store screenshots: `docs/store/make-screenshots.ps1` (dev server running).
 

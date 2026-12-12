@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "cap:sync": "vite build && cap sync android",
+    "cap:sync:testads": "vite build --mode testads && cap sync android",
     "cap:open": "cap open android",
     "balance": "node tests/balance.mjs"
   },

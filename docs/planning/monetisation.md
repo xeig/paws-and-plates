@@ -1,6 +1,6 @@
 # Monetisation plan: rewarded ads + Supporter Pack
 
-Status: **steps 1–2 built** (rewards + AdMob with test ads; untested on a phone); steps 3–5 to do. Target version: **0.7.0**.
+Status: **0.7.0 ships the rewarded ads** (steps 1, 2, 4, 5). The Supporter Pack (step 3, Play Billing) moves to **0.8.0**: it can only be tested after the first upload.
 
 ## Principles
 - **Free to download and fully playable without paying or watching ads.**
@@ -135,14 +135,18 @@ Supporter Pack can only be tested on a phone after the first internal-test uploa
 2. ✅ **0.7.0-b, ads:** AdMob plugin with Google's demo ids, UMP consent and the
    Privacy button on the menu (shown only where required). Store docs updated
    for ads. **Still to do: test on a phone** (no device or API 26+ emulator here).
-3. **0.7.0-c, purchases:** native-purchases plugin, buy and restore. Test on
-   the internal test track with a license tester.
-4. **Store docs:** privacy policy, data safety, listing, app-ads.txt.
-5. **Release:** real ad unit ids, signed `.aab`, closed test, production.
+3. **0.8.0, purchases:** native-purchases plugin, buy and restore. Test on
+   the internal test track with a license tester. Then add purchases to the
+   privacy policy, data safety and listing.
+4. ✅ **Store docs (ads):** privacy policy (hosted on chincai.com), data
+   safety, listing, app-ads.txt.
+5. ✅ **0.7.0 release:** real AdMob app and ad unit ids, signed `.aab`.
+   Upload: internal testing, then production (the owner's account already
+   has production access).
 
-A closed test of 0.6.0 (no ads) can run while this is built. Its 14 days
-then aren't spent waiting. Change the ads declaration in Play Console when
-0.7.0 is uploaded.
+In Play Console declare **Contains ads: Yes** and **Advertising ID: Yes** for
+0.7.0. After the listing is public, link it in AdMob (the app shows
+"Requires review" until then).
 
 ## Expectations
 With no marketing, an indie casual game usually earns little at first, often a

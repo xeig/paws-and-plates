@@ -136,6 +136,20 @@ Install on a USB-connected phone (USB debugging on) with
 with `npm run cap:open` and press Run. The first build downloads Gradle 9.8 and
 build-tools 36.0.0 (AGP's default). iOS needs a Mac.
 
+For your own phone use `npm run cap:sync:testads` instead of `cap:sync`
+(Google's test ads; never tap the real ones).
+
+### Release build (Play Store)
+1. One-time: the **upload key** at
+   `C:/Users/Prototype/.android-keys/pawandplate-upload.jks` (outside the repo,
+   backed up). Copy `android/keystore.properties.example` to
+   `android/keystore.properties` (git-ignored) and fill in the passwords.
+2. `npm run cap:sync` (real ad unit from `.env.production`), then
+   `cd android` and `gradlew bundleRelease`.
+3. Output: `android/app/build/outputs/bundle/release/app-release.aab`. Without
+   `keystore.properties` the bundle is built **unsigned** and Play rejects it.
+4. Upload to Play Console (Play App Signing re-signs it with Google's key).
+
 ## Gotchas
 - **Phaser reuses scene objects.** `create()` runs again on the same instance
   every day, so every per-day field must be reset there (a stale `ending`

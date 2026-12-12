@@ -83,7 +83,7 @@ order. The **Version** column is the release a feature shipped in (see
 | Balance bot as a repo script | ✅ | 0.6.0 | `npm run balance` |
 | Save-data versioning and migrations | ✅ | 0.6.0 | Old saves upgrade instead of resetting |
 
-## Milestone 5.6 — Monetisation (0.7.0)
+## Milestone 5.6 — Monetisation (0.7.0 ads, 0.8.0 Supporter Pack)
 Plan: [monetisation.md](monetisation.md).
 
 | Feature | Status | Version | Notes |
@@ -92,11 +92,11 @@ Plan: [monetisation.md](monetisation.md).
 | R1 Bonus tips (Report, +15% of day coins) | ✅ | 0.7.0 | Once per day from day 2; cut from +50% after the bot |
 | R2 Rent help (covers up to 50% of rent) | ✅ | 0.7.0 | Once per run |
 | R3 Double pawprints (run end) | ✅ | 0.7.0 | Once per run |
-| Supporter Pack (`supporter_pack`, ~US$2.99) | 🧪 | 0.7.0 | Rewards without ads, Golden Hour theme, badge, +30 pawprints. Works with the fake store; real billing in step 3 |
-| Restore purchases + start-up ownership check | 🧪 | 0.7.0 | Fake store: restore, refund removes theme and badge |
+| Supporter Pack (`supporter_pack`, ~US$2.99) | 🚧 | — | Rewards without ads, Golden Hour theme, badge, +30 pawprints. Works with the dev test store; hidden in 0.7.0; ships with Play Billing in 0.8.0 |
+| Restore purchases + start-up ownership check | 🚧 | — | Dev test store: restore, refund removes theme and badge. 0.8.0 |
 | Balance bot `--rewards` flag | ✅ | 0.7.0 | |
 | AdMob plugin, test ids, UMP consent, privacy options | 🧪 | 0.7.0 | `@capacitor-community/admob` 9.0.0; debug APK builds; not yet run on a phone |
-| Play Billing plugin | 📋 | — | `@capgo/native-purchases` 9.x; testable only on a Play test track |
+| Play Billing plugin (0.8.0) | 📋 | — | `@capgo/native-purchases` 9.x; testable only on a Play test track |
 | Store docs for ads and purchases | 🚧 | 0.7.0 | Ads done (privacy policy, data safety, listing); purchases and app-ads.txt to do |
 
 ## Milestone 6 — Release
@@ -104,5 +104,6 @@ Plan: [monetisation.md](monetisation.md).
 |---|---|---|---|
 | Store listing and screenshots | ✅ | 0.6.0 | `docs/store/`: listing, privacy policy, data safety, 6 screenshots, feature graphic |
 | Monetisation decision | ✅ | — | Rewarded ads + one-time Supporter Pack; plan in `monetisation.md` |
-| Play Store internal test | 📋 | — | |
+| Signed release build (`.aab`) | ✅ | 0.7.0 | Upload key outside the repo; `android/keystore.properties` |
+| Play Store internal test | 📋 | — | 0.7.0 |
 | iOS build | 📋 | — | Needs a Mac or cloud build |

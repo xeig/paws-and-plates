@@ -5,7 +5,7 @@ customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9
 Start with [README.md](README.md) and the docs index [docs/README.md](docs/README.md).
 Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
-**Current version:** 0.6.0 (Milestones 1–5 plus goals, combos, perks and store docs; real-device testing pending)
+**Current version:** 0.7.0 "Tip Jar" (first Play Store upload: rewarded ads; Supporter Pack in 0.8.0; real-device testing pending)
 **Folder / npm package name:** `pet-cafe-tycoon` (kept after the rename)
 **App id:** `com.chincai.pawandplate` (never change it after the first store upload)
 

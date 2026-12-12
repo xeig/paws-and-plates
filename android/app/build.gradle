@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "com.chincai.pawandplate"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 7
-        versionName "0.6.0"
+        versionCode 8
+        versionName "0.7.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,8 +22,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release signing (upload key). The key and its passwords never go in git:
+    // android/keystore.properties (git-ignored) points at the .jks file, which
+    // lives outside the repo. See docs/tech/architecture.md → Release build.
+    def keystoreFile = rootProject.file('keystore.properties')
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            def ks = new Properties()
+            keystoreFile.withInputStream { ks.load(it) }
+            release {
+                storeFile = file(ks['storeFile'])
+                storePassword = ks['storePassword']
+                keyAlias = ks['keyAlias']
+                keyPassword = ks['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystoreFile.exists()) signingConfig = signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

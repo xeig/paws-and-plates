@@ -8,7 +8,8 @@ Changed, Fixed, Removed). Versioning rules: [versioning.md](versioning.md).
 
 | Version | Date | Release name | versionCode | Store |
 |---|---|---|---|---|
-| [Unreleased → 0.7.0](versions/unreleased.md) | — | Tip Jar | 8 (planned) | Not released |
+| [Unreleased → 0.8.0](versions/unreleased.md) | — | Golden Hour | 9 (planned) | Not released |
+| [0.7.0](versions/0.7.0.md) | 2026-12-12 | Tip Jar | 8 | First Play Store upload |
 | [0.6.0](versions/0.6.0.md) | 2026-12-12 | Pawprints | 7 | Not uploaded to a store (debug builds only) |
 | [0.5.1](versions/0.5.1.md) | 2026-12-12 | Fresh Paint | 6 | Not uploaded to a store (debug builds only) |
 | [0.5.0](versions/0.5.0.md) | 2026-12-12 | Grand Opening | — | Not uploaded to a store (browser build; Android project only) |
@@ -25,5 +26,5 @@ Changed, Fixed, Removed). Versioning rules: [versioning.md](versioning.md).
 
 ## Release names
 Café-themed, one or two words, unique: Napkin Sketch, Recipe Book, Grand
-Opening, Fresh Paint, Pawprints, Tip Jar. The Play Console release name is
+Opening, Fresh Paint, Pawprints, Tip Jar, Golden Hour. The Play Console release name is
 `<versionName> (<versionCode>) <Release name>`, e.g. `0.7.0 (8) Tip Jar`.

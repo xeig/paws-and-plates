@@ -18,6 +18,7 @@ Paste into Play Console → release → Release notes:
 ```
 <en-US>
 Support the café!
+• New combo timer: see how long your combo lasts and keep the streak going.
 • New Supporter Pack: every bonus without ads, the Golden Hour café theme, a supporter badge and 30 pawprints. One-time purchase.
 </en-US>
 ```
@@ -25,6 +26,10 @@ Support the café!
 ## Changes
 
 ### Added
+- **Combo timer:** while a combo is running, a round badge next to the tray
+  shows the combo (×2, ×3…), its coin bonus and a ring that drains as time
+  runs out. The ring turns red and the badge pulses in the last moment, so
+  you know when to serve the next guest to keep it going.
 
 ### Changed
 

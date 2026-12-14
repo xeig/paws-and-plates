@@ -1,9 +1,13 @@
 // Top bar (coins, day, stars, clock, pause), the daily-goals strip and the
 // banner queue (new pets, sets, tips, combos) for the café scene.
-import { W, C, DAY_LENGTH, HUD_H } from '../../config.js';
+import { W, C, DAY_LENGTH, HUD_H, TRAY_Y } from '../../config.js';
+import { COMBO_WINDOW, COMBO_STEP, COMBO_MAX } from '../../sim/DaySim.js';
 import { audio } from '../../systems/audio.js';
 import { text, fit, MIN_TOUCH } from '../../ui.js';
 import { sparkles } from './fx.js';
+
+const COMBO_BADGE = { x: 1000, r: 62 }; // right of the tray (max tray ends at x 920)
+const COMBO_WARN = 1.5; // seconds left when the ring turns red
 
 export default class Hud {
   constructor(scene, run) {
@@ -13,6 +17,7 @@ export default class Hud {
     this.queue = [];
     this.bannerBusy = false;
     this.draw();
+    this.makeComboBadge();
   }
 
   draw() {
@@ -63,6 +68,59 @@ export default class Hud {
     this.timeBar.clear();
     this.timeBar.fillStyle(0x000000, 0.4).fillRect(0, HUD_H - 8, W, 8);
     this.timeBar.fillStyle(frac < 1 / 3 ? 0xf08a3c : 0xf0d27a).fillRect(0, HUD_H - 8, W * frac, 8);
+    this.updateComboBadge(sim.combo);
+  }
+
+  // ---------------------------------------------------------------- combo badge
+  // Round badge right of the tray while a combo (×2 or more) is running: the
+  // count, its pay bonus and a ring that drains over the combo window. The
+  // ring turns red and the badge pulses in the last COMBO_WARN seconds.
+  makeComboBadge() {
+    const s = this.s;
+    const b = s.add.container(COMBO_BADGE.x, TRAY_Y).setDepth(1650).setAlpha(0).setScale(0.6);
+    const bg = s.add.graphics();
+    bg.fillStyle(0x2e1c12, 0.85).fillCircle(0, 0, COMBO_BADGE.r);
+    this.comboRing = s.add.graphics();
+    this.comboCount = text(s, 0, -12, '', 50, C.gold);
+    this.comboBonus = text(s, 0, 28, '', 30, C.cream, { strokeThickness: 4 });
+    b.add([bg, this.comboRing, this.comboCount, this.comboBonus]);
+    this.comboBadge = b;
+    this.comboShown = 0;
+  }
+
+  updateComboBadge(combo) {
+    const s = this.s;
+    const b = this.comboBadge;
+    const live = combo.count >= 2 && combo.timer > 0;
+    if (!live) {
+      if (this.comboShown) {
+        this.comboShown = 0;
+        s.tweens.killTweensOf(b);
+        s.tweens.add({ targets: b, alpha: 0, scale: 0.6, duration: 220 });
+      }
+      return;
+    }
+    if (combo.count !== this.comboShown) {
+      const first = !this.comboShown;
+      this.comboShown = combo.count;
+      const pct = Math.round(COMBO_STEP * Math.min(COMBO_MAX, combo.count - 1) * 100);
+      this.comboCount.setText(`×${combo.count}`);
+      this.comboBonus.setText(`+${pct}%`);
+      s.tweens.killTweensOf(b);
+      b.setAlpha(1).setScale(first ? 0.6 : 1.25);
+      s.tweens.add({ targets: b, scale: 1, duration: 240, ease: 'Back.easeOut' });
+    }
+    const f = Math.min(1, Math.max(0, combo.timer / COMBO_WINDOW));
+    const warn = combo.timer <= COMBO_WARN;
+    const r = COMBO_BADGE.r - 8;
+    this.comboRing.clear();
+    this.comboRing.lineStyle(10, 0x5b3a22).strokeCircle(0, 0, r);
+    this.comboRing.lineStyle(10, warn ? C.redHex : C.goldHex);
+    this.comboRing.beginPath();
+    this.comboRing.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f, false);
+    this.comboRing.strokePath();
+    // quick heartbeat while it is about to run out
+    if (warn && !s.tweens.isTweening(b)) b.setScale(1 + 0.06 * Math.abs(Math.sin(combo.timer * Math.PI * 3)));
   }
 
   // ---------------------------------------------------------------- goals strip

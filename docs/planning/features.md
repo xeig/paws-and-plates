@@ -74,6 +74,7 @@ order. The **Version** column is the release a feature shipped in (see
 | Relaxed mode | ✅ | 0.6.0 | No game over from rent; half pawprints |
 | Daily goals for bonus coins | ✅ | 0.6.0 | 2 per day from day 2 |
 | Combo streaks | ✅ | 0.6.0 | +5% per step, max +20% |
+| Combo timer badge | ✅ | — | Round badge right of the tray while a combo runs: ×N, +bonus %, ring drains over the 5 s window, red and pulsing in the last 1.5 s |
 | Pawprints, perks and café themes | ✅ | 0.6.0 | 5 perks, 4 themes |
 | Juice: hearts, hops, steam, dish flights, angry puffs | ✅ | 0.6.0 | |
 | Café decorates itself with reputation | ✅ | 0.6.0 | Lights at 3★, plants at 4★ |

@@ -28,7 +28,9 @@ blue-bordered tip explains what it does and what to do about it (once per
 quirk, remembered between runs).
 
 **Combos:** each guest you start serving within 5 s of the previous one adds
-to a combo (shown as "Combo ×N!"). Each step adds +5% to that guest's
+to a combo (shown as "Combo ×N!", then a badge right of the tray with the
+count, the bonus and a ring that drains over the 5 s window, turning red in
+the last 1.5 s). Each step adds +5% to that guest's
 payment, up to +20% (×5). An angry guest, or one served with less than half
 their patience left, breaks the combo.
 

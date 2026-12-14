@@ -28,7 +28,7 @@ design or tech page.
 | 2026-12-12 | Release builds have no ad / store provider until the real plugins are in | Fake ads must never ship; store docs stay true meanwhile | Built |
 | 2026-12-12 | Ads: rewarded only, content rating G, not child-directed; consent via Google UMP; Privacy button on the menu when required | Store and EU rules; fits a 13+ cozy game | Built (0.7.0-b), untested on device |
 | 2026-12-12 | 0.7.0 is the first Play upload with ads only; Supporter Pack in 0.8.0 | Play Billing can only be tested after an upload; no reason to hold the ads back | Accepted |
-| 2026-12-12 | Upload key lives outside the repo (`C:/Users/Prototype/.android-keys/`); `android/keystore.properties` is git-ignored | Keys and passwords must never reach git | Built |
+| 2026-12-12 | Upload key lives outside the repo, in the workspace `keys/` folder (moved there 2026-12-14 from `C:/Users/Prototype/.android-keys/`); `android/keystore.properties` is git-ignored | Keys and passwords must never reach git; the owner wants keys kept with the workspace | Built |
 | 2026-12-12 | Plugins: `@capacitor-community/admob` + `@capgo/native-purchases` | Both support Capacitor 9; Play Billing directly, no backend. RevenueCat is the fallback | Planned |
 | 2026-12-12 | Git repo is `pet-cafe-tycoon/` only | Owner's choice: each game in the workspace gets its own repo. `../assets/` and `../scripts/` stay outside version control; the exported art is committed so the game builds alone | Accepted |
 

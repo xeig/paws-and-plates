@@ -141,7 +141,7 @@ For your own phone use `npm run cap:sync:testads` instead of `cap:sync`
 
 ### Release build (Play Store)
 1. One-time: the **upload key** at
-   `C:/Users/Prototype/.android-keys/pawandplate-upload.jks` (outside the repo,
+   `G:/claude/brainstorm/keys/pawandplate-upload.jks` (workspace `keys/`, outside the repo,
    backed up). Copy `android/keystore.properties.example` to
    `android/keystore.properties` (git-ignored) and fill in the passwords.
 2. `npm run cap:sync` (real ad unit from `.env.production`), then

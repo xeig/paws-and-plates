@@ -27,5 +27,7 @@ Support the café!
 ### Added
 
 ### Changed
+- The upload key now lives in the workspace `keys/` folder (outside the repo);
+  `android/keystore.properties` points there.
 
 ### Fixed

@@ -15,7 +15,7 @@ Re-check this page before adding any SDK.
 | Section | Answer |
 |---|---|
 | Ads | **Yes, my app contains ads** |
-| Advertising ID | **Yes**, used for **Advertising or marketing**. The AdMob SDK adds `com.google.android.gms.permission.AD_ID` |
+| Advertising ID | **Yes**, used for **Advertising or marketing**, **Analytics** and **Fraud prevention, security, and compliance** (the same purposes as "Device or other IDs" below). The AdMob SDK adds `com.google.android.gms.permission.AD_ID` |
 | Target audience | 13+ (see `listing.md`) |
 
 ## Google Play: Data safety

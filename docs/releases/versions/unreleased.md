@@ -1,7 +1,7 @@
 # Unreleased (next: 0.8.0) · "Golden Hour"
 
 - **Date:** not released
-- **Android:** versionName `0.8.0`, versionCode 9 (planned)
+- **Android:** versionName `0.8.0`, versionCode 10 (planned)
 - **Store:** Not released. Planned: the Supporter Pack through Google Play
   Billing (monetisation plan step 3).
 
@@ -9,7 +9,7 @@
 
 | Play Console field | Value |
 |---|---|
-| Release name (internal, max 50) | `0.8.0 (9) Golden Hour` |
+| Release name (internal, max 50) | `0.8.0 (10) Golden Hour` |
 
 ### What's new (en-US, draft)
 
@@ -25,13 +25,7 @@ Support the café!
 ## Changes
 
 ### Added
-- Website: a Paws & Plates landing page on chincai.com
-  (`https://www.chincai.com/paws-and-plates`) with features, screenshots
-  and the Google Play link. Update it when the listing text or store art
-  changes.
 
 ### Changed
-- The upload key now lives in the workspace `keys/` folder (outside the repo);
-  `android/keystore.properties` points there.
 
 ### Fixed

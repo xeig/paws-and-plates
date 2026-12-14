@@ -9,7 +9,7 @@ perks and café themes between runs.
 
 The project folder and npm package are still called `pet-cafe-tycoon`.
 
-**Current version:** 0.7.0 "Tip Jar" (first Play Store upload, optional rewarded ads; not yet tested on a real phone)
+**Current version:** 0.7.1 "Open Doors" (live on Google Play with optional rewarded ads; fixes the 0.7.0 launch crash)
 **Platform:** Android first, then iOS (portrait, one-thumb, offline)
 **Tech:** Phaser 3 + Vite, packaged with Capacitor 9 (app id `com.chincai.pawsandplates`)
 

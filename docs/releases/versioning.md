@@ -50,6 +50,10 @@ All places must show the same version.
    "Current version" line in `CLAUDE.md` and `README.md`.
 4. Fill the **Version** column for the shipped features in
    `docs/planning/features.md`.
-5. Commit, then tag `vx.y.z`.
-6. In Play Console use the page's release name (`0.7.0 (8) Tip Jar` style)
+5. **Test the signed release build on a real phone** before uploading
+   (`gradlew assembleRelease`, install, open, check `adb logcat -b crash`;
+   steps in `docs/tech/architecture.md` → Release build). 0.7.0 shipped
+   without this and closed on launch.
+6. Commit, then tag `vx.y.z`.
+7. In Play Console use the page's release name (`0.7.0 (8) Tip Jar` style)
    and paste its **What's new** block.

@@ -148,7 +148,16 @@ For your own phone use `npm run cap:sync:testads` instead of `cap:sync`
    `cd android` and `gradlew bundleRelease`.
 3. Output: `android/app/build/outputs/bundle/release/app-release.aab`. Without
    `keystore.properties` the bundle is built **unsigned** and Play rejects it.
-4. Upload to Play Console (Play App Signing re-signs it with Google's key).
+4. **Test the release build on a phone first** (shrinking can break things
+   the debug build never shows): `gradlew assembleRelease`, then
+   `adb install -r app/build/outputs/apk/release/app-release.apk`, open it and
+   check `adb logcat -b crash`. A Play-installed copy has Google's signature,
+   so uninstall it first. Wireless debugging works: `adb pair <ip>:<pair port>`
+   once, then `adb connect <ip>:<port>`.
+5. Upload to Play Console (Play App Signing re-signs it with Google's key).
+
+Shrinker rules for libraries that need extra keeps live in
+`android/app/proguard-rules.pro` (WorkManager/Room for the ads SDK).
 
 ## Gotchas
 - **Phaser reuses scene objects.** `create()` runs again on the same instance

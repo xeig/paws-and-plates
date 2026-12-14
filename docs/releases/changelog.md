@@ -8,8 +8,9 @@ Changed, Fixed, Removed). Versioning rules: [versioning.md](versioning.md).
 
 | Version | Date | Release name | versionCode | Store |
 |---|---|---|---|---|
-| [Unreleased → 0.8.0](versions/unreleased.md) | — | Golden Hour | 9 (planned) | Not released |
-| [0.7.0](versions/0.7.0.md) | 2026-12-12 | Tip Jar | 8 | First Play Store upload |
+| [Unreleased → 0.8.0](versions/unreleased.md) | — | Golden Hour | 10 (planned) | Not released |
+| [0.7.1](versions/0.7.1.md) | 2026-12-14 | Open Doors | 9 | Fixes the launch crash |
+| [0.7.0](versions/0.7.0.md) | 2026-12-12 | Tip Jar | 8 | First Play Store upload (closed on launch: fixed in 0.7.1) |
 | [0.6.0](versions/0.6.0.md) | 2026-12-12 | Pawprints | 7 | Not uploaded to a store (debug builds only) |
 | [0.5.1](versions/0.5.1.md) | 2026-12-12 | Fresh Paint | 6 | Not uploaded to a store (debug builds only) |
 | [0.5.0](versions/0.5.0.md) | 2026-12-12 | Grand Opening | — | Not uploaded to a store (browser build; Android project only) |

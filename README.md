@@ -11,7 +11,7 @@ The project folder and npm package are still called `pet-cafe-tycoon`.
 
 **Current version:** 0.7.0 "Tip Jar" (first Play Store upload, optional rewarded ads; not yet tested on a real phone)
 **Platform:** Android first, then iOS (portrait, one-thumb, offline)
-**Tech:** Phaser 3 + Vite, packaged with Capacitor 9 (app id `com.chincai.pawandplate`)
+**Tech:** Phaser 3 + Vite, packaged with Capacitor 9 (app id `com.chincai.pawsandplates`)
 
 ## Status
 Milestones 1–5 are built: the café day, tutorial, shop, rent, endless mode, all

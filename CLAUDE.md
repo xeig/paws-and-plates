@@ -7,7 +7,7 @@ Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
 **Current version:** 0.7.0 "Tip Jar" (first Play Store upload: rewarded ads; Supporter Pack in 0.8.0; real-device testing pending)
 **Folder / npm package name:** `pet-cafe-tycoon` (kept after the rename)
-**App id:** `com.chincai.pawandplate` (never change it after the first store upload)
+**App id:** `com.chincai.pawsandplates` (fixed by the Play Console app; never change it)
 
 ## Folder layout
 ```

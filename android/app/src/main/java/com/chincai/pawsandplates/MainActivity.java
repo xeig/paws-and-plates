@@ -1,4 +1,4 @@
-package com.chincai.pawandplate;
+package com.chincai.pawsandplates;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

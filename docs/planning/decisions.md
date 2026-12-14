@@ -12,7 +12,8 @@ design or tech page.
 | 2026-12-12 | Real-time pace, 100 s days | Suits a tycoon game; quirks pay off more | Built; needs owner playtest |
 | 2026-12-12 | Phaser 3 + Vite, wrapped with Capacitor | Fast browser iteration; one codebase for Android and iOS | Built |
 | 2026-12-12 | Capacitor 9 (Node 26) | Owner installed Node 26; was Capacitor 7 on Node 22 in 0.5.0 | Built (0.5.1) |
-| 2026-12-12 | App id `com.chincai.pawandplate` (was `com.chincai.petcafe.tycoon`) | Owner's choice, to match the new name before the first upload | Accepted. Never change it after the first store upload |
+| 2026-12-12 | App id `com.chincai.pawandplate` (was `com.chincai.petcafe.tycoon`) | Owner's choice, to match the new name before the first upload | Superseded 2026-12-14 |
+| 2026-12-14 | App id `com.chincai.pawsandplates` (was `com.chincai.pawandplate`) | The Play Console app was created with this package name, which can't change; nothing was published yet | Accepted. Never change it again |
 | 2026-12-12 | Asset packs may be used commercially | Owner confirmed all packs allow commercial release | Accepted |
 | 2026-12-12 | Synthesised sound and music (Web Audio) | No audio assets exist; keeps the download small | Built; replace with real audio if wanted |
 | 2026-12-12 | Café room drawn in code | No room art in the packs | Built |

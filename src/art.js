@@ -145,6 +145,40 @@ export function makeTextures(scene, themeKey) {
   g.generateTexture('ad_play', 88, 72);
   g.clear();
 
+  // Potted plant (café decoration at 4 stars; room.js 'room_plant').
+  // Leaves are rotated ellipses drawn as polygons, dark outline first.
+  const leaf = (cx, cy, len, wid, ang, col, grow = 0, alpha = 1) => {
+    const pts = [];
+    for (let i = 0; i < 20; i++) {
+      const t = (i / 20) * Math.PI * 2;
+      const x = Math.cos(t) * (len / 2 + grow);
+      const y = Math.sin(t) * (wid / 2 + grow);
+      pts.push({
+        x: cx + x * Math.cos(ang) - y * Math.sin(ang),
+        y: cy + x * Math.sin(ang) + y * Math.cos(ang),
+      });
+    }
+    g.fillStyle(col, alpha).fillPoints(pts, true);
+  };
+  const leaves = [ // [angle (rad from right), length, colour]
+    [-2.55, 58, 0x4f9a3e], [-0.6, 58, 0x4f9a3e], [-2.15, 66, 0x5fb04a],
+    [-1.0, 66, 0x5fb04a], [-1.85, 72, 0x6cc255], [-1.3, 72, 0x6cc255], [-1.57, 76, 0x7ed264],
+  ];
+  const at = (a, l) => [60 + Math.cos(a) * l * 0.5, 90 + Math.sin(a) * l * 0.5];
+  for (const [a, l] of leaves) { const [x, y] = at(a, l); leaf(x, y, l, 26, a, 0x2e4a1e, 3); }
+  for (const [a, l, col] of leaves) {
+    const [x, y] = at(a, l);
+    leaf(x, y, l, 26, a, col);
+    leaf(x + Math.cos(a) * 4, y + Math.sin(a) * 4, l * 0.55, 5, a, 0xffffff, 0, 0.35); // vein highlight
+  }
+  // clay pot: outline, body, rim, shine
+  g.fillStyle(0x3b2416).fillPoints([{ x: 14, y: 94 }, { x: 106, y: 94 }, { x: 94, y: 149 }, { x: 26, y: 149 }], true);
+  g.fillStyle(0xc4673d).fillPoints([{ x: 22, y: 104 }, { x: 98, y: 104 }, { x: 89, y: 145 }, { x: 31, y: 145 }], true);
+  g.fillStyle(0xdd8150).fillRoundedRect(17, 97, 86, 14, 5);
+  g.fillStyle(0xffffff, 0.22).fillRect(34, 114, 9, 26);
+  g.generateTexture('room_plant', 120, 150);
+  g.clear();
+
   // Pause icon
   g.fillStyle(C.creamHex).fillRoundedRect(18, 12, 20, 66, 6).fillRoundedRect(52, 12, 20, 66, 6);
   g.generateTexture('pause_icon', 90, 90);

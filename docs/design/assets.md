@@ -27,8 +27,8 @@ handles that.
 
 ## Made in code (no files)
 - Café room: floor planks with a rug, themed wallpaper (4 colour themes), door,
-  tables, stations, eggs, stars, hearts, steam puffs, fairy-light bulbs and the
-  pawprint icon are drawn at start-up (`src/art.js`). Switching theme redraws
+  tables, stations, eggs, stars, hearts, steam puffs, fairy-light bulbs, the
+  potted plants (4 stars), the ad icon and the pawprint icon are drawn at start-up (`src/art.js`). Switching theme redraws
   the room textures.
 - Sound effects and music are synthesised with Web Audio (`src/systems/audio.js`).
 - Font: the device's system font (Trebuchet MS / Segoe UI / Roboto).

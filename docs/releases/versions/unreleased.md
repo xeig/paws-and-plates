@@ -34,3 +34,6 @@ Support the café!
 ### Changed
 
 ### Fixed
+- The potted plants that appear at 4 stars used the Herb Tea picture, so they
+  looked like two stray dishes on the floor. They are now real clay pots
+  with leaves.

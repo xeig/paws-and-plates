@@ -25,6 +25,10 @@ Support the café!
 ## Changes
 
 ### Added
+- Website: a Paws & Plates landing page on chincai.com
+  (`https://www.chincai.com/paws-and-plates`) with features, screenshots
+  and the Google Play link. Update it when the listing text or store art
+  changes.
 
 ### Changed
 - The upload key now lives in the workspace `keys/` folder (outside the repo);

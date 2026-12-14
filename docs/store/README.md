@@ -23,6 +23,7 @@ on Vercel). Pushing its `main` branch deploys chincai.com.
 |---|---|---|
 | `docs/store/privacy-policy.md` | `src/app/paws-and-plates/privacy/page.tsx` (same text as a page) | https://www.chincai.com/paws-and-plates/privacy |
 | `docs/store/app-ads.txt` | `public/app-ads.txt` | https://www.chincai.com/app-ads.txt |
+| `listing.md` text + store art (WebP copies) | `src/app/paws-and-plates/page.tsx`, `public/paws-and-plates/` | https://www.chincai.com/paws-and-plates (landing page) |
 
 Use them in:
 - Play Console: App content → Privacy policy, and the store listing

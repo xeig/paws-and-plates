@@ -5,7 +5,7 @@ customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9
 Start with [README.md](README.md) and the docs index [docs/README.md](docs/README.md).
 Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
-**Current version:** 0.7.1 "Open Doors" (live on Google Play: rewarded ads, launch-crash fix; Supporter Pack in 0.8.0)
+**Current version:** 0.7.2 "Keep It Going" (live on Google Play: rewarded ads, combo timer; Supporter Pack in 0.8.0)
 **Folder / npm package name:** `pet-cafe-tycoon` (kept after the rename)
 **App id:** `com.chincai.pawsandplates` (fixed by the Play Console app; never change it)
 

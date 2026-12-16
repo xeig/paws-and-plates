@@ -81,7 +81,8 @@ function act(sim) {
 }
 
 function playDay(run, meta, rng, skill) {
-  const sim = new DaySim({ run, meta, rng });
+  const menu = run.menu;
+  const sim = new DaySim({ run, meta, rng, special: menu[Math.floor(rng() * menu.length)] });
   let guard = 0;
   while (!sim.finished && guard++ < 20000) {
     if (rng() < skill) act(sim);

@@ -13,3 +13,7 @@ export const FOODS = {
 
 export const FOOD_ORDER = ['fish', 'carrot', 'berries', 'tea', 'milk', 'grain', 'stew', 'roast', 'potion'];
 export const STARTER_MENU = ['fish', 'carrot', 'berries', 'tea'];
+
+// Daily special: one dish a calendar day pays more; the first cafÃ© day played
+// each calendar day gives bonus coins (see rules.dailySpecial / dailyBonus).
+export const DAILY = { specialMult: 1.3, bonusBase: 15, bonusPerDay: 5 };

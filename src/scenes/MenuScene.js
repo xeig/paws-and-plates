@@ -3,7 +3,9 @@
 import Phaser from 'phaser';
 import { W, H, C } from '../config.js';
 import { PETS } from '../data/pets.js';
-import { state, startRun } from '../systems/state.js';
+import { state, startRun, saveMeta } from '../systems/state.js';
+import { checkTrophies } from '../sim/achievements.js';
+import { trophyToasts } from '../trophyUI.js';
 import { exitApp } from '../systems/lifecycle.js';
 import { text, panel, button, fit } from '../ui.js';
 import { settingsToggles } from '../settingsUI.js';
@@ -23,6 +25,13 @@ export default class MenuScene extends Phaser.Scene {
     this.add.image(0, 1330, 'floor').setOrigin(0);
     this.add.image(0, 150, 'wall').setOrigin(0);
     this.add.rectangle(0, 0, W, 150, 0x2e1c12).setOrigin(0);
+    // Trophies already reached (e.g. album or wins from before 0.8.0) pay out here.
+    const trophies = checkTrophies(state.meta);
+    if (trophies.length) {
+      saveMeta();
+      trophyToasts(this, trophies, 900);
+    }
+
     supporterBadge(this, W - 200, 75, () => this.scene.restart());
     // Ad consent form (only where required) and ad loading start here, once.
     initMonetise().then(() => {
@@ -54,8 +63,10 @@ export default class MenuScene extends Phaser.Scene {
     }
     button(this, W / 2, y, 760, 150, 'New café', () => this.newRun(), { color: state.run ? C.goldHex : C.greenHex, size: 56 });
     y += 180;
-    button(this, 300, y, 440, 140, 'Album', () => this.scene.start('Album', { from: 'Menu' }), { color: C.blueHex, size: 46, icon: 'ui_book_icon' });
-    button(this, 780, y, 440, 140, `Perks · ${state.meta.pawprints}`, () => this.scene.start('Perks'), { color: C.blueHex, size: 42, icon: 'paw' });
+    // Album · Perks · Trophies in one row
+    button(this, 190, y, 320, 140, 'Album', () => this.scene.start('Album', { from: 'Menu' }), { color: C.blueHex, size: 40, icon: 'ui_book_icon' });
+    button(this, 540, y, 320, 140, `Perks ${state.meta.pawprints}`, () => this.scene.start('Perks'), { color: C.blueHex, size: 38, icon: 'paw' });
+    button(this, 890, y, 320, 140, 'Trophies', () => this.scene.start('Trophies'), { color: C.blueHex, size: 38, icon: 'trophy' });
 
     settingsToggles(this, 1690);
     const wins = state.meta.wins ? `  ·  Cafés saved: ${state.meta.wins}` : '';

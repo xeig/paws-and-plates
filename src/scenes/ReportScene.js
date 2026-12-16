@@ -7,6 +7,8 @@ import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
 import { ink, button, fit, floatText } from '../ui.js';
 import { claimReward, rewardAvailable, isSupporter } from '../systems/monetise.js';
+import { recordDay, checkTrophies } from '../sim/achievements.js';
+import { trophyToasts } from '../trophyUI.js';
 
 export default class ReportScene extends Phaser.Scene {
   constructor() {
@@ -29,6 +31,9 @@ export default class ReportScene extends Phaser.Scene {
     this.endDay = day;
     this.outcome = outcome;
     this.rent = rent;
+    // --- lifetime stats and trophies (once per day, saved with the meta) ---
+    recordDay(state.meta, s, outcome !== 'lose' && rent > 0);
+    const trophies = checkTrophies(state.meta);
     if (outcome !== 'lose') saveRun();
     saveMeta();
 
@@ -50,6 +55,7 @@ export default class ReportScene extends Phaser.Scene {
       s.stolen && ['Stolen by the Imp', `-${s.stolen}`],
       s.eggs && ['Eggs found', s.eggs],
       s.bestCombo >= 2 && ['Best combo', `×${s.bestCombo}`],
+      s.specials && ['Daily specials served', s.specials],
       ['Tips', s.tips],
       ['Coins earned', s.earned],
     ].filter(Boolean);
@@ -99,6 +105,7 @@ export default class ReportScene extends Phaser.Scene {
     }
     this.actions = this.add.container(0, 0);
     this.drawActions();
+    trophyToasts(this, trophies);
     // An ad may finish loading just after the page opens: look again for 10 s.
     this.time.addEvent({ delay: 1000, repeat: 9, callback: () => {
       if (!this.rewardShown && !this.busy && this.rewardWanted && this.rewardWanted()) this.drawActions();
@@ -162,8 +169,11 @@ export default class ReportScene extends Phaser.Scene {
     const r = applyRentHelp(state.run, state.meta, this.rent);
     if (!r) return;
     this.outcome = r.outcome;
+    state.meta.life.rents++;
+    const trophies = checkTrophies(state.meta);
     saveRun();
     saveMeta();
+    trophyToasts(this, trophies, 900);
     audio.play(r.outcome === 'win' ? 'fanfare' : 'buy');
     buzz('medium');
     this.coinsText.setText(`Coins: ${state.run.coins}`);

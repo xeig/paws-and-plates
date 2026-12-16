@@ -3,7 +3,7 @@
 // through emit(type, data). The balance bot (tests/balance.mjs) drives the
 // same class in Node.
 import { DAY_LENGTH, BASE_PATIENCE, BASE_EAT, TABLE_SLOTS } from '../config.js';
-import { FOODS, FOOD_ORDER } from '../data/foods.js';
+import { FOODS, FOOD_ORDER, DAILY } from '../data/foods.js';
 import { PETS, PET_BY_ID } from '../data/pets.js';
 import { SETS } from '../data/shop.js';
 import {
@@ -22,11 +22,12 @@ export const COMBO_MAX = 4;
 const STINK_RANGE = 420;
 
 export default class DaySim {
-  constructor({ run, meta, rng = Math.random, emit = () => {} }) {
+  constructor({ run, meta, rng = Math.random, emit = () => {}, special = null }) {
     this.run = run;
     this.meta = meta;
     this.rng = rng;
     this.emit = emit;
+    this.special = special && run.menu.includes(special) ? special : null; // daily special dish
     this.timeLeft = DAY_LENGTH;
     this.closing = false;
     this.finished = false;
@@ -39,7 +40,7 @@ export default class DaySim {
     this.combo = { count: 0, timer: 0, best: 0 };
     this.stats = {
       served: 0, angry: 0, earned: 0, tips: 0, eggs: 0, dashed: 0, burnt: 0, stolen: 0,
-      goalCoins: 0, bestCombo: 0, newPets: [], setsCompleted: [], repStart: run.rep,
+      goalCoins: 0, bestCombo: 0, specials: 0, newPets: [], setsCompleted: [], repStart: run.rep,
     };
     this.tables = TABLE_SLOTS.slice(0, run.tables).map(([x, y], i) => ({ i, x, y, pet: null, burnt: 0 }));
     this.stations = FOOD_ORDER.filter((f) => run.menu.includes(f))
@@ -283,7 +284,9 @@ export default class DaySim {
       this.leave(c);
       return;
     }
-    const base = c.served.reduce((s, f) => s + FOODS[f].price, 0);
+    const specials = c.served.filter((f) => f === this.special).length;
+    this.stats.specials += specials;
+    const base = c.served.reduce((s, f) => s + FOODS[f].price * (f === this.special ? DAILY.specialMult : 1), 0);
     const comboMult = 1 + COMBO_STEP * Math.min(COMBO_MAX, Math.max(0, (c.combo || 1) - 1));
     const pay = Math.round(base * c.def.tip * (c.def.quirk === 'dragon' ? 3 : 1) * this.coinMult * comboMult);
     const tip = Math.round(base * 0.5 * c.payFrac * c.def.tip);

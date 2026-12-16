@@ -6,7 +6,10 @@ import { W, C, TRAY_Y } from '../config.js';
 import { SETS } from '../data/shop.js';
 import { QUIRK_TIPS } from '../data/tips.js';
 import DaySim from '../sim/DaySim.js';
-import { state, saveMeta } from '../systems/state.js';
+import { dailySpecial, dailyBonus } from '../sim/rules.js';
+import { FOODS, DAILY } from '../data/foods.js';
+import { state, saveMeta, saveRun } from '../systems/state.js';
+import { todayKey } from '../systems/daily.js';
 import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
 import { fit, floatText } from '../ui.js';
@@ -27,7 +30,11 @@ export default class CafeScene extends Phaser.Scene {
     this.meta = state.meta;
     this.ended = false;
     this.ending = false;
-    this.sim = new DaySim({ run: this.run, meta: this.meta, emit: (type, data) => this.onSim(type, data) });
+    const tutorialDay = !this.meta.tutorialDone && this.run.day === 1;
+    const today = todayKey();
+    // no special on the tutorial day: it has enough going on
+    const special = tutorialDay ? null : dailySpecial(this.run, today);
+    this.sim = new DaySim({ run: this.run, meta: this.meta, special, emit: (type, data) => this.onSim(type, data) });
 
     this.room = new Room(this, this.run);
     this.guests = new Guests(this, this.sim);
@@ -35,7 +42,8 @@ export default class CafeScene extends Phaser.Scene {
     this.hud = new Hud(this, this.run);
     this.hud.makeGoals(this.sim.goals);
 
-    this.tutorial = !this.meta.tutorialDone && this.run.day === 1 ? new Tutorial(this) : null;
+    this.tutorial = tutorialDay ? new Tutorial(this) : null;
+    if (!tutorialDay) this.dailyBanners(today);
 
     this.cameras.main.fadeIn(350);
     audio.play('bell');
@@ -152,6 +160,22 @@ export default class CafeScene extends Phaser.Scene {
         }
         break;
       default:
+    }
+  }
+
+  // First café day of each calendar day: bonus coins. Every day: the special.
+  dailyBanners(today) {
+    if (this.meta.lastDaily !== today) {
+      const n = dailyBonus(this.run);
+      this.run.coins += n;
+      this.meta.lastDaily = today;
+      saveRun();
+      saveMeta();
+      this.hud.banner(`Daily bonus! +${n} coins`, 'icon_gold', { sound: 'fanfareSmall' });
+    }
+    if (this.sim.special) {
+      const pct = Math.round((DAILY.specialMult - 1) * 100);
+      this.hud.banner(`Today's special: ${FOODS[this.sim.special].name} pays +${pct}%`, `food_${this.sim.special}`, { sound: 'tip' });
     }
   }
 

@@ -145,6 +145,20 @@ export function makeTextures(scene, themeKey) {
   g.generateTexture('ad_play', 88, 72);
   g.clear();
 
+  // Trophy cup (Trophies screen, menu button, trophy pop-ups)
+  g.fillStyle(0x3b2416);
+  g.fillRoundedRect(14, 6, 72, 54, { tl: 6, tr: 6, bl: 30, br: 30 }); // cup outline
+  g.fillCircle(14, 24, 16).fillCircle(86, 24, 16); // handles
+  g.fillRect(40, 56, 20, 20).fillRoundedRect(24, 72, 52, 22, 6); // stem, base
+  g.fillStyle(0xf0b62e);
+  g.fillRoundedRect(19, 10, 62, 46, { tl: 4, tr: 4, bl: 26, br: 26 });
+  g.fillStyle(0x3b2416).fillCircle(14, 24, 8).fillCircle(86, 24, 8); // handle holes
+  g.fillStyle(0xf0b62e).fillRect(44, 56, 12, 18).fillRoundedRect(28, 76, 44, 14, 4);
+  g.fillStyle(0xffe08a).fillRoundedRect(27, 14, 12, 30, 5); // shine
+  g.fillStyle(0xfff6e3).fillCircle(50, 32, 9);
+  g.generateTexture('trophy', 100, 96);
+  g.clear();
+
   // Potted plant (café decoration at 4 stars; room.js 'room_plant').
   // Leaves are rotated ellipses drawn as polygons, dark outline first.
   const leaf = (cx, cy, len, wid, ang, col, grow = 0, alpha = 1) => {

@@ -1,7 +1,7 @@
 // Kitchen stations (with cooking bars, queue badges and napping cats) and the
 // tray. Taps are forwarded to the simulation; drawing follows its events.
 import { W, C, STATION_H, stationPos, TRAY_Y } from '../../config.js';
-import { FOODS } from '../../data/foods.js';
+import { FOODS, DAILY } from '../../data/foods.js';
 import { text, fit, MIN_TOUCH } from '../../ui.js';
 import { steam, flyDish } from './fx.js';
 
@@ -27,6 +27,13 @@ export default class Kitchen {
     bg.fillStyle(C.redHex).fillCircle(0, 0, 30).lineStyle(4, C.darkHex).strokeCircle(0, 0, 30);
     v.badgeText = text(s, 0, 0, '', 32, C.cream, { strokeThickness: 3 });
     v.badge.add([bg, v.badgeText]);
+    if (st.food === this.sim.special) {
+      const tag = s.add.container(x - 58, y - 92).setDepth(1621);
+      const tg = s.add.graphics();
+      tg.fillStyle(C.goldHex).fillRoundedRect(-56, -24, 112, 48, 18).lineStyle(4, C.darkHex).strokeRoundedRect(-56, -24, 112, 48, 18);
+      tag.add([tg, text(s, 0, 0, `+${Math.round((DAILY.specialMult - 1) * 100)}%`, 30, C.cream, { strokeThickness: 4 })]);
+      s.tweens.add({ targets: tag, scale: 1.08, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
     v.img.on('pointerdown', () => s.tapStation(st.i));
     return v;
   }

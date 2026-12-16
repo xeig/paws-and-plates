@@ -9,6 +9,7 @@ import ShopScene from './scenes/ShopScene.js';
 import AlbumScene from './scenes/AlbumScene.js';
 import EndScene from './scenes/EndScene.js';
 import PerksScene from './scenes/PerksScene.js';
+import TrophiesScene from './scenes/TrophiesScene.js';
 import { setupLifecycle } from './systems/lifecycle.js';
 import { audio } from './systems/audio.js';
 import { store } from './systems/monetise.js';
@@ -24,7 +25,7 @@ const game = new Phaser.Game({
     height: H,
   },
   input: { activePointers: 2 },
-  scene: [BootScene, MenuScene, CafeScene, PauseScene, ReportScene, ShopScene, AlbumScene, EndScene, PerksScene],
+  scene: [BootScene, MenuScene, CafeScene, PauseScene, ReportScene, ShopScene, AlbumScene, EndScene, PerksScene, TrophiesScene],
 });
 
 // Browsers only allow audio after a user gesture.

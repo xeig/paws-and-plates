@@ -1,12 +1,12 @@
 // Pure game rules: everything here depends only on the run / meta objects
 // passed in, so it runs in the game, in Node (balance bot) and in tests.
-import { STARTER_MENU, FOODS } from '../data/foods.js';
+import { STARTER_MENU, FOODS, FOOD_ORDER, DAILY } from '../data/foods.js';
 import { UPGRADES, SET_ORDER, SET_BONUS, DECOR_PATIENCE, rentForWeek } from '../data/shop.js';
 import { PETS } from '../data/pets.js';
 import { PAW, REWARDS, SUPPORTER } from '../data/perks.js';
 import { START_COINS, DAYS_PER_WEEK, RUN_WEEKS } from '../config.js';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 export const has = (run, list, id) => !!run && run[list].includes(id);
 export const perk = (meta, id) => meta?.perks?.[id] || 0;
@@ -80,6 +80,18 @@ export function orderSize(run, rng) {
   if (d <= 13) return r < 0.55 ? 2 : 1;
   return r < 0.25 ? 3 : r < 0.7 ? 2 : 1;
 }
+
+// ------------------------------------------------------------------ daily special
+// `dateKey` is the player's local date, e.g. '2026-12-16'. The same date picks
+// the same dish from the café's menu; a bigger menu can move the pick.
+export function dailySpecial(run, dateKey) {
+  if (!dateKey) return null;
+  const menu = FOOD_ORDER.filter((f) => run.menu.includes(f));
+  let h = 7;
+  for (const ch of dateKey) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return menu[h % menu.length];
+}
+export const dailyBonus = (run) => DAILY.bonusBase + DAILY.bonusPerDay * run.day;
 
 // ------------------------------------------------------------------ end of day
 // Applies rent (every 7th day) and advances the day. Returns what happened.

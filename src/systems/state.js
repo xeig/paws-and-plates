@@ -7,6 +7,7 @@
 // newer version (or one that can't be read) is copied to a backup key first.
 import { PETS } from '../data/pets.js';
 import * as rules from '../sim/rules.js';
+import { emptyLife } from '../sim/achievements.js';
 
 const { SAVE_VERSION } = rules;
 const RUN_KEY = 'petcafe.run.v1'; // key names stay fixed; the version is inside
@@ -28,6 +29,9 @@ function defaultMeta() {
     seenQuirks: {},
     supporter: false, // Supporter Pack owned (synced with Google Play at start)
     supporterPaw: false, // its one-time pawprints were given
+    life: emptyLife(), // lifetime counters for trophies (sim/achievements.js)
+    trophies: {}, // trophy id -> true once earned
+    lastDaily: '', // local date (YYYY-MM-DD) of the last daily bonus
   };
 }
 
@@ -35,10 +39,14 @@ function defaultMeta() {
 const RUN_MIGRATIONS = {
   1: (r) => ({ ...r, relaxed: false, rentsPaid: Math.floor((r.day - 1) / 7), awarded: { days: 0, rents: 0, win: false } }),
   2: (r) => ({ ...r, rewards: { tipsDay: 0, rentHelp: false, pawDouble: false } }),
+  3: (r) => r, // v4 only changed the meta save
 };
 const META_MIGRATIONS = {
   1: (m) => ({ ...m, pawprints: 0, perks: {}, theme: 'mint', themes: ['mint'], seenQuirks: {} }),
   2: (m) => ({ ...m, supporter: false, supporterPaw: false }),
+  // v4: trophies. Past wins, the rents of saved cafés and the album count at
+  // once; the other counters start now.
+  3: (m) => ({ ...m, life: { ...emptyLife(), rents: 4 * (m.wins || 0) }, trophies: {}, lastDaily: '' }),
 };
 
 function migrate(data, migrations, key) {
@@ -71,6 +79,7 @@ function read(key, migrations) {
 function loadMeta() {
   const m = { ...defaultMeta(), ...(read(META_KEY, META_MIGRATIONS) || {}) };
   m.settings = { ...defaultMeta().settings, ...m.settings };
+  m.life = { ...emptyLife(), ...m.life };
   // drop album entries for pets that no longer exist
   m.discovered = Object.fromEntries(Object.entries(m.discovered).filter(([id]) => PETS.some((p) => p.id === id)));
   return m;

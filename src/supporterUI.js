@@ -6,6 +6,7 @@ import { store, isSupporter } from './systems/monetise.js';
 import { audio } from './systems/audio.js';
 import { buzz } from './systems/haptics.js';
 import { text, panel, button, fit } from './ui.js';
+import { t } from './i18n.js';
 
 // onChange() runs after the pack was bought or restored (scenes redraw).
 export function openSupporter(scene, onChange = () => {}) {
@@ -21,21 +22,21 @@ export function openSupporter(scene, onChange = () => {}) {
   const lines = owned
     ? ['Thank you for supporting Paws & Plates!', '', 'Bonus rewards are free for you, no ads.', 'Golden Hour theme is in Perks → Themes.']
     : [
-        `• Bonus tips (+${Math.round(REWARDS.bonusTips * 100)}%), rent help and ×${REWARDS.pawMult} pawprints with no ads`,
+        t('• Bonus tips (+{pct}%), rent help and ×{mult} pawprints with no ads', { pct: Math.round(REWARDS.bonusTips * 100), mult: REWARDS.pawMult }),
         '• Golden Hour café theme',
         '• Gold supporter badge',
-        `• +${SUPPORTER.paw} pawprints right away`,
+        t('• +{n} pawprints right away', { n: SUPPORTER.paw }),
         '',
         'One-time purchase. Helps keep the café open!',
       ];
-  layer.add(text(scene, owned ? W / 2 : 120, top + 330, lines.join('\n'), 40, C.cream, {
+  layer.add(text(scene, owned ? W / 2 : 120, top + 330, lines.map((l) => t(l)).join('\n'), 40, C.cream, {
     ox: owned ? 0.5 : 0, oy: 0, bold: false, align: owned ? 'center' : 'left', lineSpacing: 12, wrap: 840,
   }));
 
   const close = () => layer.destroy();
   let by = top + PH - 400;
   if (!owned) {
-    const buy = button(scene, W / 2, by, 760, 150, `Buy · ${store.price()}`, async () => {
+    const buy = button(scene, W / 2, by, 760, 150, t('Buy · {price}', { price: store.price() }), async () => {
       buy.setEnabled(false);
       const ok = await store.buy();
       if (!scene.sys.isActive()) return;

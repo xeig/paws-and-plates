@@ -18,6 +18,7 @@ import Kitchen from './cafe/kitchen.js';
 import Guests from './cafe/guests.js';
 import Hud from './cafe/hud.js';
 import Tutorial from './cafe/tutorial.js';
+import { t } from '../i18n.js';
 
 export default class CafeScene extends Phaser.Scene {
   constructor() {
@@ -171,18 +172,18 @@ export default class CafeScene extends Phaser.Scene {
       this.meta.lastDaily = today;
       saveRun();
       saveMeta();
-      this.hud.banner(`Daily bonus! +${n} coins`, 'icon_gold', { sound: 'fanfareSmall' });
+      this.hud.banner(t('Daily bonus! +{n} coins', { n }), 'icon_gold', { sound: 'fanfareSmall' });
     }
     if (this.sim.special) {
       const pct = Math.round((DAILY.specialMult - 1) * 100);
-      this.hud.banner(`Today's special: ${FOODS[this.sim.special].name} pays +${pct}%`, `food_${this.sim.special}`, { sound: 'tip' });
+      this.hud.banner(t("Today's special: {food} pays +{pct}%", { food: t(FOODS[this.sim.special].name), pct }), `food_${this.sim.special}`, { sound: 'tip' });
     }
   }
 
   discovered(def, setDone) {
     saveMeta();
-    this.hud.banner(`New pet: ${def.name}!`, `pet_${def.id}`, { sound: 'discover' });
-    if (setDone) this.hud.banner(`${SETS[def.set].name} set complete! +5% coins`, `medal_${def.set}`, { sound: 'fanfareSmall' });
+    this.hud.banner(t('New pet: {name}!', { name: def.name }), `pet_${def.id}`, { sound: 'discover' });
+    if (setDone) this.hud.banner(t('{set} set complete! +5% coins', { set: t(SETS[def.set].name) }), `medal_${def.set}`, { sound: 'fanfareSmall' });
   }
 
   // Explain a quirk the first time a pet with it visits (after the tutorial).

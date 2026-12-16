@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n.js';
 // All 50 customers.
 // p = patience multiplier, tip = pay multiplier, eat = eating-time multiplier,
 // size = sprite scale, unlock = first run day the pet can visit.
@@ -88,10 +89,10 @@ export const QUIRKS = {
 
 export function traitText(pet) {
   const t = [];
-  if (pet.quirk) t.push(QUIRKS[pet.quirk]);
-  if (pet.p >= 1.25 && pet.quirk !== 'snail') t.push('Patient.');
-  if (pet.p <= 0.8 && pet.quirk !== 'royal') t.push('Impatient.');
-  if (pet.eat <= 0.6) t.push('Fast eater.');
-  if (pet.tip >= 1.2 && !['royal', 'slow', 'devil'].includes(pet.quirk)) t.push('Good tipper.');
-  return t.join(' ') || 'An easy-going regular.';
+  if (pet.quirk) t.push(tr(QUIRKS[pet.quirk]));
+  if (pet.p >= 1.25 && pet.quirk !== 'snail') t.push(tr('Patient.'));
+  if (pet.p <= 0.8 && pet.quirk !== 'royal') t.push(tr('Impatient.'));
+  if (pet.eat <= 0.6) t.push(tr('Fast eater.'));
+  if (pet.tip >= 1.2 && !['royal', 'slow', 'devil'].includes(pet.quirk)) t.push(tr('Good tipper.'));
+  return t.join(' ') || tr('An easy-going regular.');
 }

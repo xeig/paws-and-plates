@@ -4,6 +4,7 @@ import Phaser from 'phaser';
 import { C, DOOR, PET_H } from '../../config.js';
 import { text, fit, floatText } from '../../ui.js';
 import { hearts, puffs, sparkles } from './fx.js';
+import { t } from '../../i18n.js';
 
 const BUBBLE_ICON = 74;
 
@@ -149,7 +150,7 @@ export default class Guests {
   paid(c, pay, tip) {
     const s = this.s;
     const { x, y } = c.table;
-    const label = tip > 0 ? `+${pay + tip}  (tip ${tip})` : `+${pay}`;
+    const label = tip > 0 ? t('+{n}  (tip {tip})', { n: pay + tip, tip }) : `+${pay}`;
     floatText(s, x, y - 280, label, C.gold, tip > 0 ? 42 : 46);
     sparkles(s, x, y - 140, 6);
     // happy little jump before leaving
@@ -163,7 +164,7 @@ export default class Guests {
     floatText(s, c.table.x, c.table.y - 220, 'Hmph!', C.red, 50);
     puffs(s, c.table.x, c.table.y - 170, 6, 0xd9d0c7);
     if (v) s.tweens.add({ targets: v.sprite, x: v.sprite.x + 10, duration: 45, yoyo: true, repeat: 4 });
-    if (stolen) floatText(s, c.table.x, c.table.y - 300, `Imp stole ${stolen} coins!`, C.red, 42);
+    if (stolen) floatText(s, c.table.x, c.table.y - 300, t('Imp stole {n} coins!', { n: stolen }), C.red, 42);
   }
 
   dash(c) {

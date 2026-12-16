@@ -13,6 +13,11 @@ import TrophiesScene from './scenes/TrophiesScene.js';
 import { setupLifecycle } from './systems/lifecycle.js';
 import { audio } from './systems/audio.js';
 import { store } from './systems/monetise.js';
+import { state } from './systems/state.js';
+import { setLang, deviceLang, installTextHook } from './i18n.js';
+
+installTextHook(Phaser);
+setLang(state.meta.settings.lang || deviceLang());
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

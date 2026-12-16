@@ -100,7 +100,8 @@ export default class Kitchen {
     const g = s.add.graphics().setDepth(1600);
     const w = 160 + n * 150;
     g.fillStyle(0x2e1c12, 0.6).fillRoundedRect(W / 2 - w / 2, TRAY_Y - 75, w, 150, 30);
-    text(s, W / 2 - w / 2 + 75, TRAY_Y, 'Tray', 36).setDepth(1601);
+    const label = text(s, W / 2 - w / 2 + 75, TRAY_Y, 'Tray', 36).setDepth(1601);
+    if (label.width > 120) label.setScale(120 / label.width); // longer translations
     this.slots = [];
     for (let i = 0; i < n; i++) {
       const x = W / 2 - w / 2 + 185 + i * 150;

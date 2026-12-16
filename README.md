@@ -9,7 +9,7 @@ perks and café themes between runs.
 
 The project folder and npm package are still called `pet-cafe-tycoon`.
 
-**Current version:** 0.7.2 "Keep It Going" (live on Google Play with optional rewarded ads; combo timer)
+**Current version:** 0.7.2 "Keep It Going" (live on Google Play with optional rewarded ads; combo timer). Next: 0.8.0 with trophies, a daily special and Bahasa Indonesia
 **Platform:** Android first, then iOS (portrait, one-thumb, offline)
 **Tech:** Phaser 3 + Vite, packaged with Capacitor 9 (app id `com.chincai.pawsandplates`)
 

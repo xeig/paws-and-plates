@@ -6,9 +6,10 @@ import { state, saveMeta } from '../systems/state.js';
 import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
 import { makeRoomTextures } from '../art.js';
-import { text, ink, panel, button, fit, floatText } from '../ui.js';
+import { text, ink, panel, button, fit, floatText, shrinkToFit } from '../ui.js';
 import { openSupporter } from '../supporterUI.js';
 import { store } from '../systems/monetise.js';
+import { t } from '../i18n.js';
 
 const TABS = ['Perks', 'Themes'];
 const ROW_H = 170;
@@ -28,7 +29,7 @@ export default class PerksScene extends Phaser.Scene {
     text(this, 40, 70, 'Perks', 72, C.cream, { ox: 0 });
     fit(this.add.image(700, 70, 'paw'), 80, 80);
     this.pawText = text(this, 750, 70, '', 60, C.gold, { ox: 0 });
-    text(this, 40, 170, `Earn pawprints: ${PAW.perDay} per day, ${PAW.perRent} per rent paid, ${PAW.win} for a win.`, 34, C.cream, { ox: 0, bold: false });
+    text(this, 40, 170, t('Earn pawprints: {day} per day, {rent} per rent paid, {win} for a win.', { day: PAW.perDay, rent: PAW.perRent, win: PAW.win }), 34, C.cream, { ox: 0, bold: false });
     this.tabBtns = TABS.map((t, i) => button(this, 280 + i * 520, 320, 480, 110, t, () => this.showTab(t), { size: 42 }));
     this.list = this.add.container(0, 0);
     button(this, W / 2, 1800, 520, 140, 'Back', () => this.scene.start('Menu'), { color: C.redHex });
@@ -52,7 +53,7 @@ export default class PerksScene extends Phaser.Scene {
         const lvl = m.perks[id] || 0;
         const max = p.costs.length;
         return {
-          icon: 'paw', name: max > 1 ? `${p.name} (${lvl}/${max})` : p.name, desc: p.desc,
+          icon: 'paw', name: max > 1 ? `${t(p.name)} (${lvl}/${max})` : p.name, desc: p.desc,
           cost: lvl >= max ? null : p.costs[lvl], status: lvl >= max ? (max > 1 ? 'Max' : 'Owned') : null,
           buy: () => { m.perks[id] = lvl + 1; },
         };
@@ -85,7 +86,7 @@ export default class PerksScene extends Phaser.Scene {
       items.push(g);
     } else items.push(fit(this.add.image(96, y, row.icon), 100, 100));
     items.push(ink(this, 180, y - 38, row.name, 42, { ox: 0 }));
-    items.push(ink(this, 180, y + 2, row.desc, 33, { ox: 0, oy: 0, bold: false, wrap: 560, align: 'left', lineSpacing: 0 }));
+    items.push(shrinkToFit(ink(this, 180, y + 2, row.desc, 33, { ox: 0, oy: 0, bold: false, wrap: 560, align: 'left', lineSpacing: 0 }), 70));
     if (row.status) items.push(ink(this, 905, y, row.status, 36, { color: '#3f7f32' }));
     else if (row.use) items.push(button(this, 905, y, 220, 104, 'Use', row.use, { size: 40, color: C.blueHex }));
     else if (row.get) items.push(button(this, 905, y, 220, 104, 'See', row.get, { size: 40, color: C.goldHex, icon: 'heart' }));

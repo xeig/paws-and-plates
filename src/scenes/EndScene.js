@@ -8,6 +8,7 @@ import { text, panel, button, fit, floatText } from '../ui.js';
 import { claimReward, rewardAvailable, isSupporter } from '../systems/monetise.js';
 import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
+import { t } from '../i18n.js';
 
 export default class EndScene extends Phaser.Scene {
   constructor() {
@@ -42,13 +43,13 @@ export default class EndScene extends Phaser.Scene {
     saveMeta();
     if (win) saveRun();
     const lines = [
-      `Days open: ${this.day}`,
-      `Customers served: ${run.totalServed}`,
-      `Coins earned: ${run.totalEarned}`,
-      `Pets in album: ${discoveredCount()} / ${PETS.length}`,
+      t('Days open: {n}', { n: this.day }),
+      t('Customers served: {n}', { n: run.totalServed }),
+      t('Coins earned: {n}', { n: run.totalEarned }),
+      t('Pets in album: {n} / {total}', { n: discoveredCount(), total: PETS.length }),
     ];
     lines.forEach((l, i) => text(this, W / 2, 840 + i * 74, l, 44, C.cream));
-    const pawText = text(this, W / 2, 1160, `+${paw} pawprints  (you have ${state.meta.pawprints})`, 44, C.gold);
+    const pawText = text(this, W / 2, 1160, t('+{n} pawprints  (you have {have})', { n: paw, have: state.meta.pawprints }), 44, C.gold);
     const hint = text(this, W / 2, 1230, 'Spend them on Perks in the main menu.', 34, C.cream, { bold: false });
     // R3: double the pawprints (ad, or free for supporters). An ad may load a
     // moment after the screen opens, so look again for 10 s.
@@ -56,7 +57,7 @@ export default class EndScene extends Phaser.Scene {
       if (this.doubleShown || !canDoublePaw(run, paw) || !rewardAvailable('double_paw')) return;
       this.doubleShown = true;
       hint.setVisible(false);
-      const b = button(this, W / 2, 1265, 760, 120, `Double pawprints +${paw}`, async () => {
+      const b = button(this, W / 2, 1265, 760, 120, t('Double pawprints +{n}', { n: paw }), async () => {
         if (this.busy) return;
         this.busy = true;
         b.setEnabled(false);
@@ -69,7 +70,7 @@ export default class EndScene extends Phaser.Scene {
         if (win) saveRun();
         audio.play('buy');
         buzz('medium');
-        pawText.setText(`+${paw + extra} pawprints  (you have ${state.meta.pawprints})`);
+        pawText.setText(t('+{n} pawprints  (you have {have})', { n: paw + extra, have: state.meta.pawprints }));
         floatText(this, W / 2, 1200, `+${extra}`, C.gold, 60);
         b.destroy();
       }, { color: C.goldHex, icon: isSupporter() ? 'paw' : 'ad_play', size: 44 });

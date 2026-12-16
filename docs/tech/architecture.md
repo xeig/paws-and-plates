@@ -27,22 +27,28 @@ pet-cafe-tycoon/
     ├── devShots.js       dev-only store-screenshot set-ups (never in release builds)
     ├── config.js         sizes, layout positions, timing constants
     ├── ui.js             text, panel, 3-sliced kit button (MIN_TOUCH), floatText, fit
-    ├── settingsUI.js     sound / music / vibration icon toggles
+    ├── settingsUI.js     sound / music / vibration toggles, language switch (menu)
+    ├── trophyUI.js       "Trophy earned" pop-ups
+    ├── i18n.js           t(), language choice, the Phaser setText hook (see Translations)
+    ├── lang/id.js        Bahasa Indonesia dictionary (English text → Indonesian)
     ├── supporterUI.js    Supporter Pack dialog (buy, restore) and the menu badge
     ├── sim/              game rules, no Phaser (also run by the balance bot in Node)
     │   ├── rules.js      new run, modes, rent / settle day, multipliers, pawprints,
     │   │                 optional rewards, supporter grant / revoke, SAVE_VERSION
     │   ├── DaySim.js     one café day: guests, cooking + queues, tray, quirks, combos;
     │   │                 emits events ('seat', 'cooked', 'pay', 'goalDone'…) for the view
-    │   └── goals.js      daily goals
+    │   ├── goals.js      daily goals
+    │   └── achievements.js trophies: lifetime counters (recordDay), unlock + pay (checkTrophies)
     ├── data/
-    │   ├── foods.js      menu dishes
+    │   ├── foods.js      menu dishes, DAILY (daily special and bonus numbers)
+    │   ├── achievements.js the 19 trophies
     │   ├── pets.js       50 pets, quirks, trait text
     │   ├── perks.js      perks, café themes, pawprint rewards, REWARDS, SUPPORTER
     │   ├── tips.js       first-time quirk tips
     │   └── shop.js       upgrades, staff, decor, sets, rent
     ├── systems/
     │   ├── state.js      run + meta state, localStorage save/load, migrations
+    │   ├── daily.js      the local date key (daily special and bonus)
     │   ├── monetise.js   rewarded ads + Supporter Pack: the only code that talks to
     │   │                 ad / billing providers (AdMob on Android, fake on the dev server)
     │   ├── audio.js      synthesised sound effects and music
@@ -50,7 +56,7 @@ pet-cafe-tycoon/
     │   └── lifecycle.js  background pause, Android back button
     └── scenes/
         ├── BootScene.js    load art, draw generated textures (art.js)
-        ├── MenuScene.js    title, continue / new café (mode choice), album, perks, settings
+        ├── MenuScene.js    title, continue / new café (mode choice), album, perks, trophies, settings
         ├── CafeScene.js    the day: runs DaySim, turns its events into pictures and sound
         ├── cafe/           the café view, split by area:
         │   ├── room.js       floor, wall, decor, lights / plants by reputation
@@ -60,6 +66,7 @@ pet-cafe-tycoon/
         │   ├── tutorial.js   guided first day
         │   └── fx.js         hearts, sparkles, puffs, steam, flying dishes
         ├── PerksScene.js   spend pawprints on perks and themes
+        ├── TrophiesScene.js trophy list with progress, three tabs
         ├── PauseScene.js   overlay over the café
         ├── ReportScene.js  day results, rent, bonus tips / rent help, saves the run
         ├── ShopScene.js    4 tabs of purchases
@@ -79,7 +86,9 @@ pet-cafe-tycoon/
   is re-checked at start-up, so a reinstall restores it and a refund removes it.
 
 Both carry a version number `v` (`SAVE_VERSION` in `src/sim/rules.js`, now
-**3**; v3 added `run.rewards` and `meta.supporter`). The key names never change. On load, `state.js` runs the migrations
+**4**; v3 added `run.rewards` and `meta.supporter`; v4 added `meta.life`
+(lifetime counters), `meta.trophies`, `meta.lastDaily` (date of the last
+daily bonus) and `settings.lang` (`''` = follow the phone)). The key names never change. On load, `state.js` runs the migrations
 (`RUN_MIGRATIONS`, `META_MIGRATIONS`) one version at a time, so old saves
 upgrade instead of resetting. A save from a *newer* version is copied to
 `<key>.newer-backup` first; one that can't be read goes to
@@ -87,6 +96,22 @@ upgrade instead of resetting. A save from a *newer* version is copied to
 
 **Changing the save shape:** bump `SAVE_VERSION`, add a migration step for
 the old version to both tables if needed, and note it in the changelog.
+
+## Translations
+`src/i18n.js` holds `t(text, vars)`, `setLang`, `deviceLang` and a hook on
+Phaser's `Text.setText`, installed in `main.js`. The English text is the
+key: every Phaser text is looked up in the current dictionary
+(`src/lang/id.js`) as it is set, so plain strings need no code change.
+Strings built from values must call `t()` with `{name}` slots
+(`t('Earn {n} coins', { n })`), because a finished sentence has no entry.
+Missing keys fall back to English. On the dev server, untranslated text seen
+on screen collects in `missing` (`[...(await import('/src/i18n.js')).missing]`
+in the console). `i18n.js` has no Phaser import, so the sim and the balance
+bot can use it. Long translations: `button()` shrinks its label and
+`shrinkToFit()` (ui.js) fits list descriptions into their rows.
+
+**Adding a language:** copy `lang/id.js`, add it to `LANGS` and `DICTS` in
+`i18n.js`, and teach `deviceLang()` its code.
 
 ## Monetisation providers
 `src/systems/monetise.js` picks a provider:

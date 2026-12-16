@@ -9,6 +9,7 @@ import { ink, button, fit, floatText } from '../ui.js';
 import { claimReward, rewardAvailable, isSupporter } from '../systems/monetise.js';
 import { recordDay, checkTrophies } from '../sim/achievements.js';
 import { trophyToasts } from '../trophyUI.js';
+import { t } from '../i18n.js';
 
 export default class ReportScene extends Phaser.Scene {
   constructor() {
@@ -43,7 +44,7 @@ export default class ReportScene extends Phaser.Scene {
     const page = this.add.image(W / 2, 860, 'ui_page');
     page.setDisplaySize(1000, 1420);
 
-    ink(this, W / 2, 250, `Day ${day}`, 84);
+    ink(this, W / 2, 250, t('Day {n}', { n: day }), 84);
     ink(this, W / 2, 330, 'Café Journal', 44, { bold: false });
     this.add.image(W / 2, 385, 'ui_divider').setDisplaySize(700, 50).setTint(0x4a2e1c);
 
@@ -81,7 +82,7 @@ export default class ReportScene extends Phaser.Scene {
     y += 80;
 
     if (s.newPets.length) {
-      ink(this, W / 2, y, `New friends (${s.newPets.length})`, 42);
+      ink(this, W / 2, y, t('New friends ({n})', { n: s.newPets.length }), 42);
       y += 90;
       const shown = s.newPets.slice(0, 6);
       shown.forEach((id, i) => {
@@ -94,7 +95,7 @@ export default class ReportScene extends Phaser.Scene {
 
     this.add.image(W / 2, y, 'ui_divider').setDisplaySize(700, 50).setTint(0x4a2e1c);
     y += 60;
-    this.coinsText = ink(this, W / 2, y, `Coins: ${run.coins}`, 52);
+    this.coinsText = ink(this, W / 2, y, t('Coins: {n}', { n: run.coins }), 52);
     y += 70;
     this.rentText = ink(this, W / 2, y, rentLine, 38, { color: outcome === 'lose' ? '#a8321f' : C.ink, wrap: 820 });
 
@@ -124,14 +125,14 @@ export default class ReportScene extends Phaser.Scene {
     if (this.outcome === 'lose') {
       const help = rentHelpAmount(run, this.rent);
       this.rewardWanted = help ? () => rewardAvailable('rent_help') : null;
-      if (help && rewardAvailable('rent_help')) add(this.rewardButton('rent_help', `Rent help +${help}`, () => this.takeRentHelp()));
+      if (help && rewardAvailable('rent_help')) add(this.rewardButton('rent_help', t('Rent help +{n}', { n: help }), () => this.takeRentHelp()));
       add(button(this, W / 2, BY, 600, 140, 'Continue', () => this.go('End', { result: this.outcome }), { color: help ? C.redHex : C.greenHex }));
       return;
     }
     const tips = bonusTipsAmount(run, this.stats, this.endDay);
     this.rewardWanted = tips && state.meta.tutorialDone ? () => rewardAvailable('bonus_tips') : null;
     if (tips && state.meta.tutorialDone && rewardAvailable('bonus_tips')) {
-      add(this.rewardButton('bonus_tips', `Bonus tips +${tips}`, () => this.takeBonusTips()));
+      add(this.rewardButton('bonus_tips', t('Bonus tips +{n}', { n: tips }), () => this.takeBonusTips()));
     }
     if (this.outcome === 'next') {
       add(button(this, 290, BY, 400, 140, 'Shop', () => this.go('Shop'), { color: C.blueHex, icon: 'icon_chest' }));
@@ -160,8 +161,8 @@ export default class ReportScene extends Phaser.Scene {
     saveRun();
     audio.play('coin');
     buzz('medium');
-    this.coinsText.setText(`Coins: ${state.run.coins}`);
-    floatText(this, W / 2, 1600, `+${n} coins`, C.gold, 60);
+    this.coinsText.setText(t('Coins: {n}', { n: state.run.coins }));
+    floatText(this, W / 2, 1600, t('+{n} coins', { n }), C.gold, 60);
     this.drawActions();
   }
 
@@ -176,9 +177,9 @@ export default class ReportScene extends Phaser.Scene {
     trophyToasts(this, trophies, 900);
     audio.play(r.outcome === 'win' ? 'fanfare' : 'buy');
     buzz('medium');
-    this.coinsText.setText(`Coins: ${state.run.coins}`);
-    this.rentText.setText(`${r.rentLine} (rent help +${r.help})`).setColor(C.ink);
-    floatText(this, W / 2, 1600, `+${r.help} coins`, C.gold, 60);
+    this.coinsText.setText(t('Coins: {n}', { n: state.run.coins }));
+    this.rentText.setText(`${r.rentLine} ${t('(rent help +{n})', { n: r.help })}`).setColor(C.ink);
+    floatText(this, W / 2, 1600, t('+{n} coins', { n: r.help }), C.gold, 60);
     this.drawActions();
   }
 

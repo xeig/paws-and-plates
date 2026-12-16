@@ -7,6 +7,7 @@ import { SETS, SET_ORDER } from '../data/shop.js';
 import { state, setProgress, discoveredCount } from '../systems/state.js';
 import { audio } from '../systems/audio.js';
 import { text, ink, panel, button, fit } from '../ui.js';
+import { t } from '../i18n.js';
 
 const PER_PAGE = 9;
 const PAGES = Math.ceil(PETS.length / PER_PAGE);
@@ -36,7 +37,7 @@ export default class AlbumScene extends Phaser.Scene {
       if (!p.done) m.setAlpha(0.35);
       else this.add.circle(x, 210, 64).setStrokeStyle(6, C.goldHex);
       text(this, x, 305, `${p.found}/${p.total}`, 32, p.done ? C.gold : C.cream);
-      m.setInteractive().on('pointerdown', () => this.toast(`${SETS[set].name}: ${p.found}/${p.total}. Complete it for +5% coins.`));
+      m.setInteractive().on('pointerdown', () => this.toast(t('{set}: {found}/{total}. Complete it for +5% coins.', { set: t(SETS[set].name), found: p.found, total: p.total })));
     });
 
     this.grid = this.add.container(0, 0);
@@ -54,7 +55,7 @@ export default class AlbumScene extends Phaser.Scene {
 
   drawPage() {
     this.grid.removeAll(true);
-    this.pageText.setText(`Page ${this.page + 1} / ${PAGES}`);
+    this.pageText.setText(t('Page {n} / {total}', { n: this.page + 1, total: PAGES }));
     PETS.slice(this.page * PER_PAGE, (this.page + 1) * PER_PAGE).forEach((pet, i) => {
       const x = 200 + (i % 3) * 340;
       const y = 640 + Math.floor(i / 3) * 400;

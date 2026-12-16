@@ -5,6 +5,7 @@ import { COMBO_WINDOW, COMBO_STEP, COMBO_MAX } from '../../sim/DaySim.js';
 import { audio } from '../../systems/audio.js';
 import { text, fit, MIN_TOUCH } from '../../ui.js';
 import { sparkles } from './fx.js';
+import { t as tr } from '../../i18n.js';
 
 const COMBO_BADGE = { x: 1000, r: 62 }; // right of the tray (max tray ends at x 920)
 const COMBO_WARN = 1.5; // seconds left when the ring turns red
@@ -27,8 +28,8 @@ export default class Hud {
     g.fillStyle(0x5b3a22).fillRect(0, HUD_H - 8, W, 8);
     this.coinIcon = fit(s.add.image(62, 75, 'icon_gold'), 84, 84).setDepth(6001);
     this.coinText = text(s, 116, 75, `${this.run.coins}`, 60, C.gold, { ox: 0 }).setDepth(6001);
-    const mode = this.run.relaxed ? ' · Relaxed' : '';
-    this.dayText = text(s, 540, 46, `Day ${this.run.day}${mode}`, mode ? 40 : 48).setDepth(6001);
+    const mode = this.run.relaxed ? ` · ${tr('Relaxed')}` : '';
+    this.dayText = text(s, 540, 46, tr('Day {n}', { n: this.run.day }) + mode, mode ? 40 : 48).setDepth(6001);
     this.stars = [];
     for (let i = 0; i < 5; i++) this.stars.push(s.add.image(460 + i * 40, 108, 'star_off').setScale(0.75).setDepth(6001));
     this.drawStars();
@@ -153,7 +154,7 @@ export default class Hud {
     this.refreshGoals();
     const item = this.goalItems.find((i) => i.goal === goal);
     if (item) sparkles(this.s, item.x + 200, HUD_H + 27, 8);
-    this.banner(`Goal complete! +${goal.reward} coins`, 'icon_chest', { sound: 'fanfareSmall' });
+    this.banner(tr('Goal complete! +{n} coins', { n: goal.reward }), 'icon_chest', { sound: 'fanfareSmall' });
   }
 
   // ---------------------------------------------------------------- banners
@@ -200,7 +201,7 @@ export default class Hud {
   combo(n) {
     const s = this.s;
     this.comboText?.destroy();
-    const t = text(s, W / 2, 1000, `Combo ×${n}!`, 64 + Math.min(4, n) * 6, C.gold).setDepth(6800).setScale(0.3);
+    const t = text(s, W / 2, 1000, tr('Combo ×{n}!', { n }), 64 + Math.min(4, n) * 6, C.gold).setDepth(6800).setScale(0.3);
     this.comboText = t;
     s.tweens.add({ targets: t, scale: 1, duration: 220, ease: 'Back.easeOut' });
     s.tweens.add({ targets: t, alpha: 0, y: 930, delay: 650, duration: 350, onComplete: () => t.destroy() });

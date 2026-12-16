@@ -19,6 +19,14 @@ export function text(scene, x, y, str, size = 48, color = C.cream, o = {}) {
   return t;
 }
 
+// Shrink a (wrapped) text's font until it is at most maxH tall. Longer
+// translations use this to stay inside fixed-height list rows.
+export function shrinkToFit(t, maxH, minSize = 24) {
+  let size = parseInt(t.style.fontSize, 10);
+  while (t.height > maxH && size > minSize) t.setFontSize(--size);
+  return t;
+}
+
 // Ink text for drawing on parchment (no stroke).
 export const ink = (scene, x, y, str, size = 44, o = {}) =>
   text(scene, x, y, str, size, o.color || C.ink, { stroke: null, ...o });
@@ -61,6 +69,10 @@ export function button(scene, x, y, w, h, label, onClick, o = {}) {
   items.push(t);
   // lay out icon + label side by side
   const gap = 14;
+  // A label too long for the button (often a translation) gets a smaller font.
+  const room = w - h * 0.5 - (items.length > 1 ? items[0].displayWidth + gap : 0);
+  let size = parseInt(t.style.fontSize, 10);
+  while (t.width > room && size > 24) t.setFontSize(--size);
   const total = items.reduce((s, i) => s + i.displayWidth, 0) + gap * (items.length - 1);
   let cx = -total / 2;
   for (const i of items) {

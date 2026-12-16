@@ -21,7 +21,7 @@ function defaultMeta() {
     endlessUnlocked: false,
     wins: 0,
     bestDay: 0,
-    settings: { sound: true, music: true, haptics: true },
+    settings: { sound: true, music: true, haptics: true, lang: '' }, // lang '' = follow the phone
     pawprints: 0,
     perks: {},
     theme: 'mint',

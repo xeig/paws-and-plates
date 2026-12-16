@@ -62,9 +62,11 @@ chincai-portal so Vercel redeploys.
 - [ ] `https://www.chincai.com` set as the website in the Play store listing.
 - [ ] For the Supporter Pack (step 3): merchant profile, `supporter_pack`
       product, license testers.
-- [ ] 0.8.0 Play Console answers to change: App access (note that the
+- [ ] 0.9.0 (Supporter Pack) Play Console answers to change: App access (note that the
       Supporter Pack is optional and needs no login), content rating
       "Digital purchases" → **Yes**, data safety → add purchase history.
+- [ ] 0.8.0: add the Indonesian (id-ID) store listing from `listing.md`
+      (Store presence → Main store listing → Manage translations).
 - [x] Play Console developer account (owner already publishes apps).
 - [x] Contact email filled in (customer_service@chincai.com).
 - [x] Privacy policy live at https://www.chincai.com/paws-and-plates/privacy

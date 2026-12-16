@@ -7,7 +7,8 @@ import { UPGRADES, STAFF, DECOR, rentForWeek } from '../data/shop.js';
 import { state, saveRun } from '../systems/state.js';
 import { audio } from '../systems/audio.js';
 import { buzz } from '../systems/haptics.js';
-import { text, ink, panel, button, fit, floatText } from '../ui.js';
+import { text, ink, panel, button, fit, floatText, shrinkToFit } from '../ui.js';
+import { t } from '../i18n.js';
 
 const TABS = ['Upgrades', 'Menu', 'Staff', 'Decor'];
 const ROW_H = 146;
@@ -33,7 +34,7 @@ export default class ShopScene extends Phaser.Scene {
     this.coinText = text(this, 750, 70, '', 60, C.gold, { ox: 0 });
     const week = Math.ceil(this.run.day / DAYS_PER_WEEK);
     const rentDay = week * DAYS_PER_WEEK;
-    text(this, 40, 170, `Next: Day ${this.run.day}  ·  Rent ${rentForWeek(week)} due after day ${rentDay}`, 38, C.cream, { ox: 0, bold: false });
+    text(this, 40, 170, t('Next: Day {day}  ·  Rent {rent} due after day {due}', { day: this.run.day, rent: rentForWeek(week), due: rentDay }), 38, C.cream, { ox: 0, bold: false });
 
     this.tabBtns = TABS.map((t, i) => button(this, 140 + i * 267, 320, 250, 110, t, () => this.showTab(t), { size: 38 }));
     this.list = this.add.container(0, 0);
@@ -60,9 +61,9 @@ export default class ShopScene extends Phaser.Scene {
         const level = r[key];
         const idx = level - u.base;
         const max = key === 'tables' ? u.max : u.base + u.costs.length;
-        const shown = key === 'oven' ? `Level ${level}/${max}` : `${level}/${max}`;
+        const shown = key === 'oven' ? t('Level {n}/{max}', { n: level, max }) : `${level}/${max}`;
         return {
-          icon: `icon_${u.icon}`, name: u.name, desc: `${u.desc} (${shown})`,
+          icon: `icon_${u.icon}`, name: u.name, desc: `${t(u.desc)} (${shown})`,
           cost: level >= max ? null : u.costs[idx], status: level >= max ? 'Max' : null,
           buy: () => { r[key]++; },
         };
@@ -73,7 +74,7 @@ export default class ShopScene extends Phaser.Scene {
         const fans = PETS.filter((p) => p.likes.includes(f)).length;
         const owned = r.menu.includes(f);
         return {
-          icon: `food_${f}`, name: FOODS[f].name, desc: `Sells for ${FOODS[f].price}. ${fans} pets love it.`,
+          icon: `food_${f}`, name: FOODS[f].name, desc: t('Sells for {price}. {fans} pets love it.', { price: FOODS[f].price, fans }),
           cost: owned ? null : FOODS[f].cost, status: owned ? 'On menu' : null,
           buy: () => { r.menu.push(f); },
         };
@@ -92,7 +93,7 @@ export default class ShopScene extends Phaser.Scene {
     return Object.entries(DECOR).map(([key, d]) => {
       const owned = r.decor.includes(key);
       return {
-        icon: `decor_${key}`, name: d.name, desc: `${d.desc} +4% patience.`,
+        icon: `decor_${key}`, name: d.name, desc: `${t(d.desc)} ${t('+4% patience.')}`,
         cost: owned ? null : d.cost, status: owned ? 'Placed' : null,
         buy: () => { r.decor.push(key); },
       };
@@ -103,8 +104,14 @@ export default class ShopScene extends Phaser.Scene {
     const items = [];
     items.push(panel(this, W / 2, y, 1020, ROW_H - 14, 0xf6e7c8, { r: 24, borderWidth: 4 }));
     items.push(fit(this.add.image(100, y, row.icon), 112, 112));
-    items.push(ink(this, 180, y - 34, row.name, 42, { ox: 0 }));
-    items.push(ink(this, 180, y + 6, row.desc, 33, { ox: 0, oy: 0, bold: false, wrap: 560, align: 'left', lineSpacing: 0 }));
+    const name = ink(this, 180, y - 34, row.name, 42, { ox: 0 });
+    const desc = ink(this, 180, y + 6, row.desc, 33, { ox: 0, oy: 0, bold: false, wrap: 560, align: 'left', lineSpacing: 0 });
+    if (desc.height > 50) { // two lines: lift the text and fit it in the row
+      name.y = y - 44;
+      desc.y = y - 20;
+      shrinkToFit(desc, 78);
+    }
+    items.push(name, desc);
     if (row.status) {
       items.push(ink(this, 905, y, row.status, 36, { color: '#3f7f32' }));
     } else {

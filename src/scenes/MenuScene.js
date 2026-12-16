@@ -12,6 +12,7 @@ import { settingsToggles } from '../settingsUI.js';
 import { supporterBadge } from '../supporterUI.js';
 import { initMonetise, privacyOptions } from '../systems/monetise.js';
 import pkg from '../../package.json';
+import { t } from '../i18n.js';
 
 export const GAME_NAME = 'Paws & Plates';
 
@@ -57,19 +58,19 @@ export default class MenuScene extends Phaser.Scene {
 
     let y = 1060;
     if (state.run) {
-      const mode = state.run.relaxed ? ' (Relaxed)' : state.run.endless ? ' (Endless)' : '';
-      button(this, W / 2, y, 760, 150, `Continue · Day ${state.run.day}${mode}`, () => this.continueRun(), { size: 50 });
+      const mode = state.run.relaxed ? ` (${t('Relaxed')})` : state.run.endless ? ` (${t('Endless')})` : '';
+      button(this, W / 2, y, 760, 150, t('Continue · Day {n}', { n: state.run.day }) + mode, () => this.continueRun(), { size: 50 });
       y += 180;
     }
     button(this, W / 2, y, 760, 150, 'New café', () => this.newRun(), { color: state.run ? C.goldHex : C.greenHex, size: 56 });
     y += 180;
     // Album · Perks · Trophies in one row
     button(this, 190, y, 320, 140, 'Album', () => this.scene.start('Album', { from: 'Menu' }), { color: C.blueHex, size: 40, icon: 'ui_book_icon' });
-    button(this, 540, y, 320, 140, `Perks ${state.meta.pawprints}`, () => this.scene.start('Perks'), { color: C.blueHex, size: 38, icon: 'paw' });
+    button(this, 540, y, 320, 140, t('Perks {n}', { n: state.meta.pawprints }), () => this.scene.start('Perks'), { color: C.blueHex, size: 38, icon: 'paw' });
     button(this, 890, y, 320, 140, 'Trophies', () => this.scene.start('Trophies'), { color: C.blueHex, size: 38, icon: 'trophy' });
 
-    settingsToggles(this, 1690);
-    const wins = state.meta.wins ? `  ·  Cafés saved: ${state.meta.wins}` : '';
+    settingsToggles(this, 1690, { lang: true });
+    const wins = state.meta.wins ? `  ·  ${t('Cafés saved: {n}', { n: state.meta.wins })}` : '';
     text(this, W / 2, 1860, `v${pkg.version}${wins}`, 30, C.cream, { bold: false });
     this.cameras.main.fadeIn(300);
   }

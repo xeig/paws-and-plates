@@ -5,7 +5,7 @@ customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9
 Start with [README.md](README.md) and the docs index [docs/README.md](docs/README.md).
 Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
-**Current version:** 0.7.2 "Keep It Going" (live on Google Play: rewarded ads, combo timer; Supporter Pack in 0.8.0)
+**Current version:** 0.7.2 "Keep It Going" (live on Google Play: rewarded ads, combo timer). Next: 0.8.0 (trophies, daily special, Bahasa Indonesia); Supporter Pack in 0.9.0
 **Folder / npm package name:** `pet-cafe-tycoon` (kept after the rename)
 **App id:** `com.chincai.pawsandplates` (fixed by the Play Console app; never change it)
 
@@ -59,6 +59,11 @@ Store screenshots: `docs/store/make-screenshots.ps1` (dev server running).
   table in `docs/design/overview.md`.
 - **Never wipe saves.** Changing the save shape means bumping `SAVE_VERSION`
   (`src/sim/rules.js`) and adding a migration in `src/systems/state.js`.
+- **Every player-facing text is translated.** English is the key; add each
+  new string to `src/lang/id.js`. Strings built from values use
+  `t('… {n} …', { n })` from `src/i18n.js` (plain strings in Phaser texts are
+  translated by themselves). Check new screens in Indonesian at 375×812:
+  long text must fit.
 - **Store docs stay true:** adding ads, purchases, analytics or any SDK that
   sends data means updating `docs/store/privacy-policy.*`, `data-safety.md`
   and `listing.md` in the same change.

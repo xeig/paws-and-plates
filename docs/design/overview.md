@@ -123,20 +123,35 @@ once. Numbers: `REWARDS` and `SUPPORTER` in `src/data/perks.js`.
 Pets only order dishes they love that are on your menu; if none are, they order
 any menu dish.
 
+## Daily special and trophies (0.8.0)
+- **Daily special:** each calendar day (the phone's date) one dish on the
+  café's menu pays +30% (`DAILY.specialMult` in `src/data/foods.js`). The same
+  date always picks the same dish for the same menu; buying dishes can move
+  it. A gold "+30%" tag marks its station. Not on the tutorial day.
+- **Daily bonus:** the first café day played each calendar day gives
+  15 + 5 × run day coins (`DAILY.bonusBase`, `bonusPerDay`).
+- **Trophies:** 19 lifetime goals (`src/data/achievements.js`), checked after
+  every café day and when the menu opens. Each pays 2–10 pawprints once
+  (79 in total). Progress counts every café, in every mode.
+
 ## Balance (simulated)
 `npm run balance` plays full Classic runs with a bot through the real game
 rules (`src/sim/`), 12 runs per speed, no perks (0.6.0):
 
 | Player speed | Result |
 |---|---|
-| Fast (≈1.75 taps/s) | Wins 92%, ~3,900 coins spare |
-| Average (≈1.25 taps/s) | Wins 100%, ~2,300 spare |
-| Slow (≈0.75 taps/s) | Loses around day 17–18 (week 3 rent); Relaxed lets them finish |
+| Fast (≈1.75 taps/s) | Wins 100%, ~4,700 coins spare |
+| Average (≈1.25 taps/s) | Wins 100%, ~2,900 spare |
+| Slow (≈0.75 taps/s) | Loses around day 18–19 (week 3 rent); Relaxed lets them finish |
 
-With every optional reward taken (`npm run balance -- --rewards`, 0.7.0
-numbers): fast and average players win 100% with ~7,300 / ~4,900 coins
-spare; slow players still lose, but in week 4 (around day 26) instead of
-week 3. +50% bonus tips was tried first and let slow players win every run,
+0.8.0 numbers, with a random daily special each day (+30%). Before it
+(0.6.0–0.7.2) fast players won 92% with ~3,900 spare and average players
+had ~2,300; +50% was tried first and gave ~3,200 / ~5,500, so it was cut.
+Trophy pawprints are not counted by the bot.
+
+With every optional reward taken (`npm run balance -- --rewards`): fast and
+average players win 100% with ~8,000 / ~6,100 coins spare; slow players
+still lose, but in week 4 (around day 27) instead of week 3. +50% bonus tips was tried first and let slow players win every run,
 so it was cut to +15%.
 
 Real players also misread orders and plan worse than a bot, so expect it to

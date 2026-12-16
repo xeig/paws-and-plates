@@ -36,11 +36,59 @@ Endless mode. Prefer to relax? Relaxed mode never closes your café.
 
 **Keep growing between cafés**
 Earn pawprints every run and spend them on lasting perks and new café colours.
+Chase 19 trophies across all your cafés.
 
+- A new daily special every day, plus a daily coin bonus
 - Daily goals for bonus coins
 - Combos, tips and surprise eggs
 - Works offline, no account needed
 - Optional ads only: watch one for a bonus if you like, never forced
+- In English and Bahasa Indonesia
+
+## Bahasa Indonesia (id-ID)
+Play Console → Store presence → Main store listing → Manage translations →
+Indonesian. The app name stays **Paws & Plates**. Screenshots can be the
+English ones.
+
+**Short description (80)**
+Kelola kafe untuk hewan: masak, sajikan cepat, kumpulkan 50 tamu unik!
+
+**Full description (4000)**
+Selamat datang di **Paws & Plates**, kafe nyaman tempat setiap pelanggan adalah hewan.
+
+Katak, kucing, panda, rubah, bahkan naga mampir untuk makan. Masak pesanan
+mereka, bawa dengan nampan dan sajikan sebelum mereka kehilangan kesabaran.
+Sajikan cepat untuk membangun kombo dan mendapat tip lebih besar.
+
+**Mudah dimainkan dengan satu jempol**
+Ketuk stasiun untuk memasak, ketuk tamu untuk menyajikan. Satu ronde kurang
+dari dua menit, pas untuk mengisi waktu istirahat.
+
+**50 tamu dengan keunikan**
+Sigung membuat tetangganya tak sabar, kambing makan apa saja, burung beo
+berubah pikiran, dan kucing tidur di atas kompor. Pelajari semua triknya dan
+lengkapi Album Hewan, set demi set.
+
+**Kembangkan kafemu**
+Belanjakan koin untuk meja tambahan, nampan lebih besar, kompor lebih cepat,
+menu baru, staf yang membantu, dan dekorasi yang mendatangkan tamu baru.
+Kumpulkan bintang dan lihat kafemu makin ramai dan cerah.
+
+**Bayar sewa**
+Setiap minggu sewa harus dibayar. Bayar empat minggu untuk menyelamatkan
+kafemu, lalu coba mode Tanpa Akhir. Ingin santai? Mode Santai tak pernah
+menutup kafemu.
+
+**Terus berkembang antar kafe**
+Dapatkan jejak kaki setiap permainan dan belanjakan untuk perk permanen dan
+warna kafe baru. Kejar 19 trofi dari semua kafemu.
+
+- Menu spesial baru setiap hari, plus bonus koin harian
+- Target harian untuk bonus koin
+- Kombo, tip, dan telur kejutan
+- Bisa dimainkan offline, tanpa akun
+- Iklan hanya opsional: tonton untuk bonus kalau mau, tidak pernah dipaksa
+- Dalam Bahasa Inggris dan Bahasa Indonesia
 
 ## Category and tags
 - Category: **Games → Simulation** (alternative: Casual)

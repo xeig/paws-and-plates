@@ -5,6 +5,7 @@ import { UPGRADES, SET_ORDER, SET_BONUS, DECOR_PATIENCE, rentForWeek } from '../
 import { PETS } from '../data/pets.js';
 import { PAW, REWARDS, SUPPORTER } from '../data/perks.js';
 import { START_COINS, DAYS_PER_WEEK, RUN_WEEKS } from '../config.js';
+import { t } from '../i18n.js';
 
 export const SAVE_VERSION = 4;
 
@@ -106,7 +107,7 @@ export function settleDay(run, meta) {
     if (run.coins >= rent) {
       run.coins -= rent;
       run.rentsPaid++;
-      rentLine = `Week ${week} rent paid: -${rent} coins`;
+      rentLine = t('Week {week} rent paid: -{rent} coins', { week, rent });
       if (week === RUN_WEEKS && !run.endless) {
         outcome = 'win';
         run.endless = true;
@@ -114,7 +115,7 @@ export function settleDay(run, meta) {
         meta.wins++;
       }
     } else if (run.relaxed) {
-      rentLine = `Week ${week} rent was ${rent}. The landlord took your ${run.coins} coins and let the rest slide.`;
+      rentLine = t('Week {week} rent was {rent}. The landlord took your {coins} coins and let the rest slide.', { week, rent, coins: run.coins });
       run.coins = 0;
       run.rentsPaid++;
       if (week === RUN_WEEKS && !run.endless) {
@@ -125,12 +126,12 @@ export function settleDay(run, meta) {
       }
     } else {
       outcome = 'lose';
-      rentLine = `Rent due: ${rent} coins. You only have ${run.coins}!`;
+      rentLine = t('Rent due: {rent} coins. You only have {coins}!', { rent, coins: run.coins });
     }
   } else {
     const week = Math.floor(day / DAYS_PER_WEEK) + 1;
     const left = DAYS_PER_WEEK - (day % DAYS_PER_WEEK);
-    rentLine = `Rent ${rentForWeek(week)} coins due in ${left} day${left > 1 ? 's' : ''}`;
+    rentLine = t(left > 1 ? 'Rent {rent} coins due in {n} days' : 'Rent {rent} coins due in 1 day', { rent: rentForWeek(week), n: left });
   }
   meta.bestDay = Math.max(meta.bestDay || 0, day);
   if (outcome !== 'lose') run.day++;

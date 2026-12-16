@@ -1,6 +1,6 @@
 # Monetisation plan: rewarded ads + Supporter Pack
 
-Status: **0.7.0 ships the rewarded ads** (steps 1, 2, 4, 5). The Supporter Pack (step 3, Play Billing) moves to **0.8.0**: it can only be tested after the first upload.
+Status: **0.7.0 ships the rewarded ads** (steps 1, 2, 4, 5). The Supporter Pack (step 3, Play Billing) moves to **0.9.0**: it can only be tested after the first upload, and 0.8.0 adds trophies, the daily special and Bahasa Indonesia first.
 
 ## Principles
 - **Free to download and fully playable without paying or watching ads.**
@@ -135,7 +135,7 @@ Supporter Pack can only be tested on a phone after the first internal-test uploa
 2. ✅ **0.7.0-b, ads:** AdMob plugin with Google's demo ids, UMP consent and the
    Privacy button on the menu (shown only where required). Store docs updated
    for ads. **Still to do: test on a phone** (no device or API 26+ emulator here).
-3. **0.8.0, purchases:** native-purchases plugin, buy and restore. Test on
+3. **0.9.0, purchases:** native-purchases plugin, buy and restore. Test on
    the internal test track with a license tester. Then add purchases to the
    privacy policy, data safety and listing.
 4. ✅ **Store docs (ads):** privacy policy (hosted on chincai.com), data

@@ -32,6 +32,11 @@ design or tech page.
 | 2026-12-12 | Upload key lives outside the repo, in the workspace `keys/` folder (moved there 2026-12-14 from `C:/Users/Prototype/.android-keys/`); `android/keystore.properties` is git-ignored | Keys and passwords must never reach git; the owner wants keys kept with the workspace | Built |
 | 2026-12-12 | Plugins: `@capacitor-community/admob` + `@capgo/native-purchases` | Both support Capacitor 9; Play Billing directly, no backend. RevenueCat is the fallback | Planned |
 | 2026-12-12 | Git repo is `pet-cafe-tycoon/` only | Owner's choice: each game in the workspace gets its own repo. `../assets/` and `../scripts/` stay outside version control; the exported art is committed so the game builds alone | Accepted |
+| 2026-12-16 | 0.8.0 adds trophies, a daily special and Bahasa Indonesia; the Supporter Pack moves to 0.9.0 | Owner's choice: more to play (and a second language) before asking for money | Rate-the-game prompt was offered and not picked |
+| 2026-12-16 | Daily special pays +30%, not +50% | Bot: +50% raised an average player's spare coins at the win from ~2,300 to ~3,200; +30% gives ~2,900 | |
+| 2026-12-16 | Daily special and bonus use the phone's local date | Works offline, no server. Changing the clock only changes the dish or gives one more small bonus | Accepted: the bonus is small and single-player |
+| 2026-12-16 | Translations: the English text is the key; one `setText` hook translates every Phaser text | Plain strings need no code change; built strings use `t('… {n} …', { n })`; missing keys fall back to English | Pet names stay in English (they are names) |
+| 2026-12-16 | Language follows the phone (`id`/`in` → Indonesian), with a switch on the menu only | Switching mid-day would leave old text on screen | |
 
 ## Open
 | Question | Options | Notes |

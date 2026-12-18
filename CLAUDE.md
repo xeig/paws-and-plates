@@ -1,4 +1,4 @@
-﻿# Paws & Plates
+# Paws & Plates
 
 Mobile-first (portrait, one-thumb) café management game where animals are the
 customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9.

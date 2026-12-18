@@ -5,7 +5,7 @@ customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9
 Start with [README.md](README.md) and the docs index [docs/README.md](docs/README.md).
 Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 
-**Current version:** 0.7.2 "Keep It Going" (live on Google Play: rewarded ads, combo timer). Next: 0.8.0 (trophies, daily special, Bahasa Indonesia); Supporter Pack in 0.9.0
+**Current version:** 0.8.0 "Daily Specials" (on Google Play: rewarded ads, trophies, daily special, English + Bahasa Indonesia). Next: Supporter Pack in 0.9.0
 **Folder / npm package name:** `pet-cafe-tycoon` (kept after the rename)
 **App id:** `com.chincai.pawsandplates` (fixed by the Play Console app; never change it)
 
@@ -69,6 +69,8 @@ Store screenshots: `docs/store/make-screenshots.ps1` (dev server running).
   and `listing.md` in the same change.
 
 ## Git
+- Remote: private GitHub repo `git@github.com:xeig/paws-and-plates.git`
+  (`origin`, SHA-1). Push `main` and release tags after each release.
 - The repository is **this folder only** (`pet-cafe-tycoon/`). The workspace
   (`../assets/`, `../scripts/`) is outside it and not version-controlled;
   other games in the workspace get their own repositories.

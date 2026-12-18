@@ -18,6 +18,9 @@ The game uses **semantic versioning**: `MAJOR.MINOR.PATCH`.
 | `0.4.0` | Milestone 4 — depth |
 | `0.5.0` | Milestone 5 — polish |
 | `0.6.0` | Deeper play (goals, combos, perks, modes), kit UI, rename, store docs |
+| `0.7.x` | First Play Store releases: rewarded ads, fixes, combo timer |
+| `0.8.0` | Trophies, daily special, Bahasa Indonesia |
+| `0.9.0` | Supporter Pack (Play Billing) |
 | `1.0.0` | Milestone 6 — store release |
 
 A milestone version may ship with items still marked 🧪 (built, waiting for a
@@ -55,5 +58,10 @@ All places must show the same version.
    steps in `docs/tech/architecture.md` → Release build). 0.7.0 shipped
    without this and closed on launch.
 6. Commit, then tag `vx.y.z`.
-7. In Play Console use the page's release name (`0.7.0 (8) Tip Jar` style)
-   and paste its **What's new** block.
+7. Upload from `brainstorm/` with `node scripts/play_publish.mjs release
+   --dry-run` (uploads into a throw-away edit and has Google validate it),
+   then without `--dry-run`. It takes the release name and the **What's new**
+   blocks (every `<xx-XX>` language) from this version's page. Store text
+   changes: `node scripts/play_publish.mjs listing --dry-run`, then without.
+   By hand instead: in Play Console use the page's release name
+   (`0.7.0 (8) Tip Jar` style) and paste its **What's new** block.

@@ -65,7 +65,7 @@ chincai-portal so Vercel redeploys.
 - [ ] 0.9.0 (Supporter Pack) Play Console answers to change: App access (note that the
       Supporter Pack is optional and needs no login), content rating
       "Digital purchases" → **Yes**, data safety → add purchase history.
-- [ ] 0.8.0: add the Indonesian (id-ID) store listing from `listing.md`
+- [x] 0.8.0: Indonesian store listing (Play code `id`) and the "Paws & Plates" title sent with `scripts/play_publish.mjs listing` on 2026-12-18
       (Store presence → Main store listing → Manage translations).
 - [x] Play Console developer account (owner already publishes apps).
 - [x] Contact email filled in (customer_service@chincai.com).

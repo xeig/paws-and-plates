@@ -45,7 +45,7 @@ Chase 19 trophies across all your cafés.
 - Optional ads only: watch one for a bonus if you like, never forced
 - In English and Bahasa Indonesia
 
-## Bahasa Indonesia (id-ID)
+## Bahasa Indonesia (id-ID; Play code `id`)
 Play Console → Store presence → Main store listing → Manage translations →
 Indonesian. The app name stays **Paws & Plates**. Screenshots can be the
 English ones.

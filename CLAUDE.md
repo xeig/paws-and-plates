@@ -1,4 +1,4 @@
-# Paws & Plates
+﻿# Paws & Plates
 
 Mobile-first (portrait, one-thumb) café management game where animals are the
 customers. Built with Phaser 3 + Vite, packaged for Android/iOS with Capacitor 9.
@@ -13,7 +13,8 @@ Workspace-wide rules (assets, scripts, other games) are in `../CLAUDE.md`.
 ```
 brainstorm/
 ├── assets/            Source art packs (read-only, never edit or ship directly)
-├── scripts/           Tooling: export_assets.py, make_app_art.py
+├── scripts/           Tooling: export_assets.py, make_app_art.py, make_store_art.py,
+│                      play_publish.mjs (Google Play uploads via the API)
 └── pet-cafe-tycoon/   The game only (this folder)
     ├── CLAUDE.md      Rules for working on the game (this file)
     ├── README.md      Project front page, run/build commands
